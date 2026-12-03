@@ -1,0 +1,38 @@
+
+{
+    "id": "/",
+    "name": "Северный пульс",
+    "short_name": "Северный пульс",
+    "description": "Интерактивные прогулки по Мурманску с картой, GPS-навигацией и цифровым аудиогидом.",
+    "lang": "ru",
+    "dir": "ltr",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
+    "orientation": "portrait",
+    "theme_color": "#07182b",
+    "background_color": "#07182b",
+    "categories": [
+        "travel",
+        "navigation",
+        "education"
+    ],
+    "icons": [
+        {
+            "src": "/images/icons/severny_puls_icon_192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/icons/severny_puls_icon_512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
