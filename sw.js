@@ -1,52 +1,143 @@
 
-const CACHE_NAME = "severny-puls-v2";
+const CACHE_NAME = "severny-puls-v4";
+const CACHE_PREFIX = "severny-puls-";
+
+// Только заранее разрешённые статические файлы.
+// API, персональные данные, платный контент и видео сюда не добавлять.
 
 const APP_FILES = [
     "/",
     "/index.html",
     "/manifest.json",
+
+    // Основные стили и скрипты
     "/css/style.css",
     "/js/app.js",
+    "/js/data/intro-route.js",
+
+    // Страница бесплатной прогулки
+    "/routes/intro.html",
+
+    // Сохранённая геометрия пешеходного маршрута
+    "/routes/data/intro-route.geojson",
+
+    // Локальная библиотека Leaflet
+    "/vendor/leaflet/leaflet.css",
+    "/vendor/leaflet/leaflet.js",
+
+    // Изображения Leaflet
+    "/vendor/leaflet/images/layers.png",
+    "/vendor/leaflet/images/layers-2x.png",
+    "/vendor/leaflet/images/marker-icon.png",
+    "/vendor/leaflet/images/marker-icon-2x.png",
+    "/vendor/leaflet/images/marker-shadow.png",
+
+    // Изображения карточек маршрутов
     "/images/murmansk-center-optimized.jpg",
     "/images/murmansk-view-optimized.jpg",
+
+    // Иконки приложения
     "/images/icons/severny_puls_icon_192x192.png",
     "/images/icons/severny_puls_icon_512x512.png"
 ];
 
-// Установка Service Worker
+// Быстрый список разрешённых путей
+const ALLOWED_PATHS = new Set(APP_FILES);
+
+
+// =====================================
+// 1. УСТАНОВКА SERVICE WORKER
+// =====================================
+
 self.addEventListener("install", (event) => {
+
     event.waitUntil(
+
         caches.open(CACHE_NAME)
-            .then((cache) => cache.addAll(APP_FILES))
-            .then(() => self.skipWaiting())
+
+            .then((cache) => {
+
+                return cache.addAll(APP_FILES);
+
+            })
+
+            .then(() => {
+
+                return self.skipWaiting();
+
+            })
+
     );
+
 });
 
-// Активация и очистка старого кеша
+
+// =====================================
+// 2. АКТИВАЦИЯ И ОЧИСТКА СТАРЫХ КЕШЕЙ
+// =====================================
+
 self.addEventListener("activate", (event) => {
+
     event.waitUntil(
-        caches.keys().then((keys) =>
-            Promise.all(
-                keys
-                    .filter((key) => key !== CACHE_NAME)
-                    .map((key) => caches.delete(key))
-            )
-        ).then(() => self.clients.claim())
+
+        caches.keys()
+
+            .then((cacheNames) => {
+
+                const oldCaches = cacheNames.filter((name) => {
+
+                    return (
+                        name.startsWith(CACHE_PREFIX) &&
+                        name !== CACHE_NAME
+                    );
+
+                });
+
+                return Promise.all(
+
+                    oldCaches.map((name) => {
+
+                        return caches.delete(name);
+
+                    })
+
+                );
+
+            })
+
+            .then(() => {
+
+                return self.clients.claim();
+
+            })
+
     );
+
 });
 
-// Сеть в приоритете, кеш при отсутствии интернета
+
+// =====================================
+// 3. ОБРАБОТКА ЗАПРОСОВ
+// =====================================
+
 self.addEventListener("fetch", (event) => {
+
     const request = event.request;
 
-    if (request.method !== "GET") return;
+    // Не обрабатываем POST, PUT, DELETE и другие методы
+    if (request.method !== "GET") {
+        return;
+    }
 
     const url = new URL(request.url);
 
-    // Не перехватываем внешние запросы
-    if (url.origin !== self.location.origin) return;
+    // Не обрабатываем внешние запросы:
+    // OpenStreetMap, Valhalla и другие сервисы
+    if (url.origin !== self.location.origin) {
+        return;
+    }
 
-    // Не вмешиваемся в потоковую загрузку видео
+    // Не обрабатываем потоковое видео
     if (
         request.headers.has("range") ||
         url.pathname.endsWith(".mp4")
@@ -54,8 +145,15 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
+    // Проверяем точное совпадение пути с белым списком
+    if (!ALLOWED_PATHS.has(url.pathname)) {
+        return;
+    }
+
     event.respondWith(
+
         fetch(request)
+
             .then(async (response) => {
 
                 // Сохраняем только полные успешные ответы
@@ -64,28 +162,53 @@ self.addEventListener("fetch", (event) => {
                     response.status === 200 &&
                     response.type === "basic"
                 ) {
+
                     const cache = await caches.open(CACHE_NAME);
 
+                    // Используем чистый путь без query-параметров
                     await cache.put(
-                        request,
+                        url.pathname,
                         response.clone()
                     );
+
                 }
 
                 return response;
+
             })
+
             .catch(async () => {
-                const cached = await caches.match(request);
 
-                if (cached) return cached;
+                // При отсутствии сети ищем только разрешённый файл
+                const cache = await caches.open(CACHE_NAME);
 
-                if (request.mode === "navigate") {
-                    return (
-                        await caches.match("/index.html")
-                    ) || Response.error();
+                const cached = await cache.match(url.pathname);
+
+                if (cached) {
+                    return cached;
+                }
+
+                // Для главной страницы используем запасной вариант
+                if (
+                    request.mode === "navigate" &&
+                    (
+                        url.pathname === "/" ||
+                        url.pathname === "/index.html"
+                    )
+                ) {
+
+                    const fallback = await cache.match("/index.html");
+
+                    if (fallback) {
+                        return fallback;
+                    }
+
                 }
 
                 return Response.error();
+
             })
+
     );
+
 });

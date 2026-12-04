@@ -76,10 +76,14 @@ a {
 
 .background-video-container {
     position: fixed;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
     width: 100%;
-    height: 100%;
-    height: 100dvh;
+    height: auto;
+
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
@@ -90,12 +94,26 @@ a {
     position: absolute;
     top: 50%;
     left: 50%;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: center center;
+
     transform: translate(-50%, -50%);
     pointer-events: none;
+}
+
+
+/* ДОПОЛНИТЕЛЬНАЯ АДАПТАЦИЯ SAFARI НА iOS */
+
+@supports (-webkit-touch-callout: none) and (height: 100lvh) {
+
+    .background-video-container {
+        bottom: auto;
+        height: 100lvh;
+    }
 }
 
 
@@ -146,6 +164,7 @@ a {
     z-index: 1;
 }
 
+
 /* НАЗВАНИЕ ПРОЕКТА */
 
 .logo {
@@ -169,6 +188,7 @@ a {
         0 2px 12px rgba(0,0,0,0.65);
 }
 
+
 /* ПОДЗАГОЛОВОК */
 
 .hero-subtitle {
@@ -191,6 +211,7 @@ a {
         0 0 12px rgba(100,195,255,0.30),
         0 2px 10px rgba(0,0,0,0.65);
 }
+
 
 /* ГЛАВНЫЙ ЗАГОЛОВОК */
 
@@ -218,6 +239,7 @@ a {
         0 3px 20px rgba(0,0,0,0.65),
         0 1px 3px rgba(0,0,0,0.8);
 }
+
 
 /* ОПИСАНИЕ */
 
@@ -409,11 +431,13 @@ button:focus-visible {
 }
 
 /* Бесплатный ознакомительный маршрут */
+
 .intro-image {
     background-image: url("../images/murmansk-center-optimized.jpg");
 }
 
 /* Платный маршрут — оптимизированная фотография */
+
 .main-image {
     background-image: url("../images/murmansk-view-optimized.jpg");
 }
