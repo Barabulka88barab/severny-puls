@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05T19:22:00Z",
+  "placeId": "place-five-corners",
+  "status": "published",
+  "coordinates": {
+    "lat": 68.97052086548486,
+    "lng": 33.07495114832695
+  },
+  "title": {
+    "ru": "Площадь Пять Углов",
+    "en": "Five Corners Square",
+    "zh-CN": "五角广场",
+    "hi": "फाइव कॉर्नर्स स्क्वायर"
+  },
+  "shortDescription": {
+    "ru": "Главная площадь Мурманска и сердце заполярной столицы.",
+    "en": "The main square of Murmansk and the heart of the Arctic capital.",
+    "zh-CN": "摩尔曼斯克的主广场，北极之都的心脏。",
+    "hi": "मर्मान्स्क का मुख्य चौक और आर्कटिक राजधानी का हृदय।"
+  },
+  "fullText": {
+    "ru": {
+      "status": "ready",
+      "content": "Вы сейчас стоите в самом сердце Мурманска — на площади Пяти Углов. Если прислушаетесь, город будто шепчет здесь свои главные истории. Давайте пройдёмся по кругу — и я покажу, как Мурманск складывал себя по кирпичику, по улице, по эпохе.\n\nНачнём с названия — оно само по себе загадка. Когда-то здесь действительно сходились пять улиц, и на их пересечении рождались те самые пять углов. Отсюда и имя, которое сначала было просто народным, а в 1990 году стало официальным. Но вот что интересно: сегодня пятого угла не найти. После войны участок улицы Самойловой исчез, а на его месте вырос отель «Меридиан». Площадь потеряла угол, но имя сохранила — потому что в Мурманске к таким словам относятся бережно. До этого площадь успела сменить несколько имён, будто примеряла разные судьбы: «Пролетарская Смычка», «Красная», «Площадь Покорителей Арктики», «Площадь Советской Конституции». С 1977 года она официально носила имя Конституции, но люди упрямо говорили: «Встретимся на Пяти Углах». И в итоге победил народ — имя, которое шло от сердца города, победило формальные таблички. «Встретимся у Пяти Углах» — фраза, которая в Мурманске работает лучше любого адреса.\n\nЛетом здесь гуляют под незаходящим солнцем, зимой площадь укутывают гирлянды, и в полярную ночь она становится островком света. В сквере можно сфотографироваться с памятником треске — да-да, треске, ведь рыба — это тоже часть городской судьбы. А ещё здесь спрятана капсула с посланием потомкам — её вскроют в 2066 году. Интересно, что напишут о нас?\n\nТеперь посмотрите вокруг — обойти площадь по кругу всё равно что пролистать учебник истории XX века. Слева — Дворец культуры имени Кирова, который в городе ласково зовут «Высоткой». Его построили в 1930-х, и он похож на огромный корабль, вставший на якорь посреди сопок. Это был первый капитальный дом площади, символ того, что город собирается жить всерьёз и надолго.\n\nРядом — гостиница «Арктика». Мурманчане иногда шутят, что она похожа на свадебный торт: ярусные этажи, строгие линии и в то же время какая-то праздничность. Долгое время это было самое высокое здание за Полярным кругом. Рядом — почтамт, здания Думы, универмаг «Волна». В этих фасадах читается и сталинский ампир, и послевоенная уверенность, и даже немного северного минимализма — будто архитектура решила: здесь не до излишеств, но и без красоты нельзя.\n\nИ напоследок — маленькая городская игра. Попробуйте найти пятый угол. Где он мог быть? Может, растворился в шуме города, а может, живёт в памяти тех, кто помнит старые карты.\n\nЕсли все успели сделать фото, предлагаю двигаться дальше. Направляемся к точке номер два."
+    },
+    "en": {
+      "status": "ready",
+      "content": "You’re standing right in the heart of Murmansk — at Five Corners Square. If you listen closely, the city seems to whisper its most important stories right here. Let’s walk around the square — I’ll show you how Murmansk built itself, brick by brick, street by street, era by era.\n\nLet’s start with the name — it’s a little mystery in itself. Once upon a time, five streets really did meet here, creating those very five corners. That’s where the name came from — first it was just a popular nickname, and in 1990 it finally became official. But here’s the interesting part: today, you won’t find the fifth corner. After the war, the section of Samoilova Street that led here disappeared, and the Meridian Hotel rose in its place. The square lost a corner, but it kept its name — because in Murmansk, people treat such words with care.\n\nBefore that, the square went through several names, as if trying on different fates: Proletarian Smychka, Red Square, Square of the Arctic Conquerors, Square of the Soviet Constitution. From 1977, it officially bore the name of the Constitution, but people stubbornly kept saying, ‘Let’s meet at Five Corners.’ In the end, the people won — the name that came from the city’s heart beat the formal signs. ‘Let’s meet at Five Corners’ — this phrase works better than any address in Murmansk.\n\nIn summer, people stroll here under the never-setting sun; in winter, the square is wrapped in fairy lights, becoming a little island of light in the polar night. In the park, you can take a photo with the cod monument — yes, cod, because fish is also part of the city’s destiny. And nearby, there’s a time capsule with a message for future generations — it will be opened in 2066. I wonder what they’ll write about us?\n\nNow, look around — walking around the square is like flipping through a 20th‑century history book. To your left is the Kirov Palace of Culture, affectionately called ‘the High-Rise’ by locals. It was built in the 1930s and looks like a huge ship dropping anchor among the hills. It was the first major building on the square, a symbol that the city was here to stay.\n\nNext to it is the Arktika Hotel. Murmansk residents sometimes joke that it looks like a wedding cake — tiered floors, strict lines, and yet a certain festive feel. For a long time, it was the tallest building north of the Arctic Circle. Nearby, you’ll see the post office, the Duma building, and the Volna department store. Their facades tell stories of Stalinist Empire style, post‑war confidence, and even a touch of northern minimalism — as if the architecture decided: no frills here, but we still need beauty.\n\nAnd finally, here’s a little city game. Try to find the fifth corner. Where could it have been? Maybe it dissolved into the city’s noise, or maybe it lives on in the memories of those who remember the old maps.\n\nIf everyone’s had a chance to take photos, let’s move on. We’re heading to point number two."
+    },
+    "zh-CN": {
+      "status": "ready",
+      "content": "您现在正站在摩尔曼斯克的最中心——五角广场（Pyat Uglov）。如果仔细聆听，这座城市仿佛正在这里低声诉说着它最主要的故事。让我们绕着广场走一圈，我来为您展示摩尔曼斯克是如何一砖一瓦、一街一巷、历经不同时代逐步建立起来的。\n\n我们先从名字说起——这本身就是一个谜。曾经这里确实有五条街道交汇，在它们的交叉口形成了那著名的“五个角”。这个名字最初只是民间的俗称，直到1990年才成为官方名称。但有趣的是，今天您已经找不到第五个角了。二战后，萨莫伊洛娃街的一段消失了，原址上建起了“子午线”酒店（Меридиан）。广场虽然少了一个角，却保留了原来的名字——因为在摩尔曼斯克，人们对这样的词汇格外珍视。在此之前，广场曾多次更名，仿佛在试穿不同的命运：“无产阶级联合广场”、“红场”、“北极征服者广场”、“苏联宪法广场”。自1977年起，它的官方名称是“宪法广场”，但人们依然固执地说：“我们在五角广场见。”最终，民意胜出了——这个源自城市心底的名字战胜了正式的路牌。“在五角广场碰面”——这句话在摩尔曼斯克比任何地址都管用。\n\n夏天，人们在永不落山的极昼阳光下漫步于此；冬天，广场被彩灯环绕，在极夜中化作一座光之岛。在街心花园里，您还可以和鳕鱼纪念碑合影——没错，就是鳕鱼，因为鱼也是这座城市命运的一部分。此外，这里还埋藏着一个写给后人的时间胶囊，它将于2066年开启。真好奇，那时候的人们会怎么评价我们呢？\n\n现在请环顾四周——绕广场走一圈，就像翻阅一部20世纪的历史教科书。左手边是基洛夫文化宫，当地人亲切地称它为“高楼”（Vysotka）。它建于20世纪30年代，外观就像一艘停泊在群山之间的巨轮。这是广场上的第一座永久性建筑，象征着这座城市决心在此扎根、长久发展。\n\n旁边是“北极”酒店（Arktika）。摩尔曼斯克人有时开玩笑说它像一个婚礼蛋糕：层层叠叠的楼层、严谨的线条，同时又带着几分节日般的喜庆。在很长一段时间里，它都是北极圈内最高的建筑。附近还有邮政总局、杜马大楼和“海浪”百货商场（Volna）。从这些建筑立面上，既能读出斯大林式帝国风格，也能看到战后的自信，甚至还有一丝北欧极简主义的韵味——仿佛建筑本身做出了决定：在这里无需奢华铺张，但也绝不能缺少美感。\n\n最后，我们来玩一个小小的城市游戏。试着找找看，第五个角在哪里？它可能已经消融在城市的喧嚣中，也可能依然活在那些记得旧地图的人们的记忆里。\n\n如果大家都拍好照了，我建议我们继续往前走。现在出发前往第二站。"
+    },
+    "hi": {
+      "status": "ready",
+      "content": "आप अभी मर्मान्स्क के बिल्कुल केंद्र — पांच कोनों वाले चौक (Five Corners Square) पर खड़े हैं। यदि आप ध्यान से सुनें, तो शहर मानो यहाँ अपनी मुख्य कहानियाँ फुसफुसाता है। आइए एक चक्कर लगाएँ — और मैं आपको दिखाता हूँ कि कैसे मर्मान्स्क ने ईंट-दर-ईंट, गली-दर-गली, युग-दर-युग खुद को गढ़ा।\n\nशुरुआत नाम से करते हैं — यह अपने आप में एक पहेली है। कभी यहाँ सचमुच पाँच सड़कें मिलती थीं, और उनके चौराहे पर वही पाँच कोने बनते थे। यहीं से यह नाम आया, जो पहले केवल लोगों की बोलचाल में था, और 1990 में आधिकारिक बन गया। लेकिन एक दिलचस्प बात यह है: आज पाँचवाँ कोना कहीं नहीं मिलता। युद्ध के बाद समोइलोवा स्ट्रीट (Samoilova street) का एक हिस्सा गायब हो गया, और उसकी जगह “मेरिडियन” (“Meridian Hotel”) होटल खड़ा हो गया। चौक ने अपना एक कोना खो दिया, लेकिन नाम बचाए रखा — क्योंकि मर्मान्स्क में ऐसे शब्दों को संभालकर रखा जाता है। इससे पहले चौक ने कई नाम बदले, मानो अलग-अलग नियतियाँ आज़मा रहा हो: “प्रोलेतारस्काया स्म्यचका” (“Proletarian Smychka”), “क्रास्नाया” (“Red”), “आर्कटिक विजेताओं का चौक” (“Square of the Arctic Conquerors”), “सोवियत संविधान का चौक” (“Square of the Soviet Constitution”)। 1977 से इसका आधिकारिक नाम संविधान के नाम पर था, लेकिन लोग ज़िद के साथ कहते थे: “पांच कोनों पर मिलते हैं।” और अंततः जनता की जीत हुई — शहर के दिल से निकला नाम औपचारिक पट्टियों पर भारी पड़ा। “पांच कोनों के पास मिलते हैं” — यह वाक्य मर्मान्स्क में किसी भी पते से बेहतर काम करता है।\n\nगर्मियों में यहाँ कभी न अस्त होने वाले सूरज के नीचे लोग घूमते हैं, सर्दियों में चौक को लड़ियों से सजा दिया जाता है, और ध्रुवीय रात में यह रोशनी का एक छोटा-सा टापू बन जाता है। बगीचे में आप कॉड मछली (треска) की मूर्ति के साथ फ़ोटो खिंचवा सकते हैं — जी हाँ, कॉड मछली, क्योंकि मछली भी शहर की नियति का हिस्सा है। और यहाँ भावी पीढ़ियों के लिए एक संदेश वाला कैप्सूल भी छिपाया गया है — इसे 2066 में खोला जाएगा। दिलचस्प है कि वे हमारे बारे में क्या लिखेंगे?\n\nअब चारों ओर देखिए — चौक का एक चक्कर लगाना मानो बीसवीं सदी के इतिहास की किताब के पन्ने पलटने जैसा है। बाईं ओर — किरोव संस्कृति महल (Kirov Palace of Culture), जिसे शहर में प्यार से “हाई-राइज़” (“Vysotka”) कहते हैं। इसे 1930 के दशक में बनाया गया था, और यह पहाड़ियों के बीच लंगर डाले एक विशाल जहाज़ जैसा दिखता है। यह चौक का पहला पक्का भवन था, इस बात का प्रतीक कि शहर गंभीरता से और लंबे समय तक बसने जा रहा है।\n\nपास ही है “आर्कटिक” (“Arktika”) होटल। मुरमंस्कवासी कभी-कभी मज़ाक में कहते हैं कि यह वेडिंग केक जैसा दिखता है: सीढ़ीदार मंज़िलें, सख्त रेखाएँ और साथ ही एक तरह का उत्सव का भाव। लंबे समय तक यह आर्कटिक सर्कल के पार सबसे ऊँची इमारत थी। पास ही डाकघर, ड्यूमा की इमारतें, “वोल्ना” (“Волна”) डिपार्टमेंटल स्टोर हैं। इन मुखौटों में स्टालिनवादी एम्पायर शैली, युद्ध के बाद का आत्मविश्वास और थोड़ा उत्तरी मिनिमलिज़्म भी पढ़ा जा सकता है — मानो वास्तुकला ने तय किया हो: यहाँ फिजूलखर्ची की गुंजाइश नहीं है, लेकिन सुंदरता के बिना भी काम नहीं चल सकता।\n\nऔर अंत में — एक छोटा-सा शहरी खेल। पाँचवाँ कोना खोजने की कोशिश कीजिए। वह कहाँ हो सकता है? शायद शहर के शोर में घुल गया हो, या शायद उन लोगों की यादों में जीवित हो जिन्हें पुराने नक्शे याद हैं।\n\nयदि सभी ने फ़ोटो ले ली है, तो मैं आगे बढ़ने का प्रस्ताव रखता हूँ। हम दूसरे पड़ाव की ओर चलते हैं।"
+    }
+  },
+  "audio": {
+    "ru": { "status": "planned", "src": null, "version": 1 },
+    "en": { "status": "planned", "src": null, "version": 1 },
+    "zh-CN": { "status": "planned", "src": null, "version": 1 },
+    "hi": { "status": "planned", "src": null, "version": 1 }
+  },
+  "photos": [
+    {
+      "photoId": "photo-5c-1",
+      "order": 1,
+      "isMain": true,
+      "src": "images/points/five-corners/5conersmain.jpg",
+      "version": 1,
+      "caption": {
+        "ru": "Площадь Пять Углов",
+        "en": "Five Corners Square",
+        "zh-CN": "五角广场",
+        "hi": "फाइव कॉर्नर्स स्क्वायर"
+      }
+    },
+    {
+      "photoId": "photo-5c-2",
+      "order": 2,
+      "isMain": false,
+      "src": "images/points/five-corners/5conerarctikaold.jpg",
+      "version": 1,
+      "caption": {
+        "ru": "Гостиница «Арктика» (архивный кадр)",
+        "en": "Arktika Hotel (archival view)",
+        "zh-CN": "“北极”酒店（历史照片）",
+        "hi": "आर्कटिका होटल (ऐतिहासिक दृश्य)"
+      }
+    },
+    {
+      "photoId": "photo-5c-3",
+      "order": 3,
+      "isMain": false,
+      "src": "images/points/five-corners/5conersold.jpg",
+      "version": 1,
+      "caption": {
+        "ru": "Площадь Пять Углов в прошлом",
+        "en": "Five Corners Square in the past",
+        "zh-CN": "往昔的五角广场",
+        "hi": "अतीत में फाइव कॉर्नर्स स्क्वायर"
+      }
+    },
+    {
+      "photoId": "photo-5c-4",
+      "order": 4,
+      "isMain": false,
+      "src": "images/points/five-corners/5conersview.jpg",
+      "version": 1,
+      "caption": {
+        "ru": "Вид на площадь",
+        "en": "View of the square",
+        "zh-CN": "广场景观",
+        "hi": "चौक का दृश्य"
+      }
+    }
+  ],
+  "innerPoints": []
+}

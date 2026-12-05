@@ -1,0 +1,22 @@
+{
+  "walks": [
+    {
+      "slug": "intro",
+      "file": "data/walks/intro.json"
+    }
+  ],
+  "places": [
+    {
+      "id": "five-corners",
+      "file": "data/places/five-corners.json"
+    },
+    {
+      "id": "intervention-victims",
+      "file": "data/places/intervention-victims.json"
+    },
+    {
+      "id": "cod-monument",
+      "file": "data/places/cod-monument.json"
+    }
+  ]
+}

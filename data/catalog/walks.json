@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05T19:22:00Z",
+  "walks": [
+    {
+      "walkId": "walk-murmansk-intro",
+      "slug": "intro",
+      "walkVersion": 1,
+      "status": "published",
+      "accessType": "free",
+      "price": 0,
+      "currency": "RUB",
+      "format": "walk",
+      "durationMinutes": 10,
+      "distanceMeters": 871.27,
+      "coverImage": "images/murmansk-center-optimized.jpg",
+      "supportedLanguages": ["ru", "en", "zh-CN", "hi"],
+      "title": {
+        "ru": "Ознакомительный",
+        "en": "Introductory Walk",
+        "zh-CN": "入门导览步行",
+        "hi": "परिचयात्मक सैर"
+      },
+      "shortDescription": {
+        "ru": "Короткая прогулка по центру Мурманска на 3 остановки.",
+        "en": "A short 3-stop walk through central Murmansk.",
+        "zh-CN": "摩尔曼斯克市中心3站短途步行。",
+        "hi": "मर्मान्स्क के केंद्र में 3 पड़ावों की छोटी सैर।"
+      },
+      "dataPath": "data/walks/intro/walk.json"
+    },
+    {
+      "walkId": "walk-murmansk-2h",
+      "slug": "murmansk-2h",
+      "walkVersion": 1,
+      "status": "coming_soon",
+      "accessType": "paid",
+      "price": 990,
+      "currency": "RUB",
+      "format": "walk",
+      "durationMinutes": 120,
+      "distanceMeters": null,
+      "coverImage": "images/murmansk-view-optimized.jpg",
+      "supportedLanguages": ["ru", "en", "zh-CN", "hi"],
+      "title": {
+        "ru": "Мурманск за 2 часа",
+        "en": "Murmansk in 2 Hours",
+        "zh-CN": "两小时游摩尔曼斯克",
+        "hi": "2 घंटे में मर्मान्स्क"
+      },
+      "shortDescription": {
+        "ru": "Главные достопримечательности, история города и лучшие фотолокации Мурманска.",
+        "en": "Main landmarks, city history, and best photo spots in Murmansk.",
+        "zh-CN": "摩尔曼斯克的主要地标、城市历史和最佳拍照地点。",
+        "hi": "मर्मान्स्क के प्रमुख स्थल, शहर का इतिहास और बेहतरीन फ़ोटो लोकेशन।"
+      },
+      "dataPath": null
+    }
+  ]
+}

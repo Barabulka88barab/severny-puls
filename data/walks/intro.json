@@ -1,0 +1,61 @@
+{
+  "id": "murmansk-intro",
+  "slug": "intro",
+  "type": "walking",
+  "title": {
+    "ru": "Знакомство с Мурманском"
+  },
+  "shortDescription": {
+    "ru": "Короткая ознакомительная прогулка по центральной части Мурманска."
+  },
+  "languages": [
+    "ru",
+    "en",
+    "zh-CN",
+    "hi"
+  ],
+  "settings": {
+    "gpsEnabled": true,
+    "audioAutoplay": false,
+    "defaultGpsRadius": 100,
+    "showAllPoints": true
+  },
+  "stops": [
+    {
+      "id": "intro-five-corners",
+      "placeId": "five-corners",
+      "order": 1,
+      "gpsRadius": 30,
+      "fullTextOverride": null,
+      "audioOverride": null
+    },
+    {
+      "id": "intro-intervention-victims",
+      "placeId": "intervention-victims",
+      "order": 2,
+      "gpsRadius": 30,
+      "fullTextOverride": null,
+      "audioOverride": null
+    },
+    {
+      "id": "intro-cod-monument",
+      "placeId": "cod-monument",
+      "order": 3,
+      "gpsRadius": 30,
+      "fullTextOverride": null,
+      "audioOverride": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "intro-walking-route",
+      "type": "walking",
+      "geometry": "routes/data/intro-route.geojson",
+      "stopIds": [
+        "intro-five-corners",
+        "intro-intervention-victims",
+        "intro-cod-monument"
+      ]
+    }
+  ]
+}

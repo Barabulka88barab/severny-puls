@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 
@@ -64,11 +63,72 @@
             playsinline
             webkit-playsinline
             preload="auto"
-            
         >
             <source src="images/backlive.mp4" type="video/mp4">
         </video>
 
+    </div>
+
+
+    <!-- ЭКРАН ВЫБОРА ЯЗЫКА ПРИ ПЕРВОМ ВИЗИТЕ -->
+
+    <div
+        id="language-gate"
+        class="language-gate"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="language-gate-title"
+        hidden
+    >
+        <div class="language-gate-card">
+            <div class="language-gate-brand" id="language-gate-title">
+                СЕВЕРНЫЙ ПУЛЬС
+            </div>
+
+            <p class="language-gate-welcome" id="language-gate-welcome">
+                Выберите язык · Choose language · 选择语言 · भाषा चुनें
+            </p>
+
+            <div class="language-gate-grid" id="language-gate-options">
+                <button type="button" class="language-choice-btn" data-lang="ru">
+                    <span class="language-choice-native">Русский</span>
+                    <span class="language-choice-code">RU</span>
+                </button>
+
+                <button type="button" class="language-choice-btn" data-lang="en">
+                    <span class="language-choice-native">English</span>
+                    <span class="language-choice-code">EN</span>
+                </button>
+
+                <button type="button" class="language-choice-btn" data-lang="zh-CN">
+                    <span class="language-choice-native">中文</span>
+                    <span class="language-choice-code">zh-CN</span>
+                </button>
+
+                <button type="button" class="language-choice-btn" data-lang="hi">
+                    <span class="language-choice-native">हिन्दी</span>
+                    <span class="language-choice-code">HI</span>
+                </button>
+            </div>
+
+            <p class="language-gate-hint" id="language-gate-hint">
+                Вы сможете изменить язык в любой момент
+            </p>
+        </div>
+    </div>
+
+
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА НА ГЛАВНОЙ -->
+
+    <div class="home-lang-bar">
+        <button
+            type="button"
+            id="open-language-gate"
+            class="lang-switch-pill"
+            aria-label="Сменить язык"
+        >
+            🌐 <span id="current-lang-badge">RU</span>
+        </button>
     </div>
 
 
@@ -78,25 +138,25 @@
 
         <div class="hero-content">
 
-            <div class="logo">
+            <div class="logo" id="home-logo">
                 СЕВЕРНЫЙ ПУЛЬС
             </div>
 
-            <div class="hero-subtitle">
+            <div class="hero-subtitle" id="home-subtitle">
                 ТВОЁ ПУТЕШЕСТВИЕ НА СЕВЕР
             </div>
 
-            <h1>
+            <h1 id="home-hero-title">
                 Открой<br>
                 Мурманск
             </h1>
 
-            <p class="hero-description">
+            <p class="hero-description" id="home-hero-description">
                 Город за Полярным кругом.
                 Истории, места и впечатления.
             </p>
 
-            <a href="#routes" class="start-button">
+            <a href="#routes" class="start-button" id="home-start-button">
                 Начать путешествие →
             </a>
 
@@ -111,84 +171,13 @@
 
         <section id="routes" class="routes-section">
 
-            <h2>Выбери свой маршрут</h2>
+            <h2 id="home-routes-heading">Выбери свой маршрут</h2>
 
-            <p class="section-description">
+            <p class="section-description" id="home-routes-description">
                 Исследуй Мурманск в своём темпе
             </p>
 
-            <!-- Бесплатная прогулка -->
-
-            <article class="route-card">
-
-                <div class="route-image intro-image"></div>
-
-                <div class="route-content">
-
-                    <div class="route-label free">
-                        БЕСПЛАТНО
-                    </div>
-
-                    <h3>Ознакомительный</h3>
-
-                    <p>
-                        Небольшая прогулка по центру
-                        Мурманска. Познакомься с городом
-                        и попробуй наш аудиогид.
-                    </p>
-
-                    <div class="route-info">
-                        🚶 Пешком · 2–3 точки · 🎧 Аудио
-                    </div>
-
-                    <button
-                        class="route-button"
-                        id="free-route"
-                        type="button"
-                    >
-                        Начать бесплатно →
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <!-- Платная прогулка -->
-
-            <article class="route-card">
-
-                <div class="route-image main-image"></div>
-
-                <div class="route-content">
-
-                    <div class="route-label paid">
-                        ПЛАТНЫЙ МАРШРУТ
-                    </div>
-
-                    <h3>Мурманск за 2 часа</h3>
-
-                    <p>
-                        Главные достопримечательности,
-                        история города и лучшие
-                        фотолокации Мурманска.
-                    </p>
-
-                    <div class="route-info">
-                        🚶 Пешком · 2 часа · 🎧 Аудио
-                    </div>
-
-                    <button
-                        class="route-button"
-                        id="paid-route"
-                        type="button"
-                    >
-                        Посмотреть маршрут →
-                    </button>
-
-                </div>
-
-            </article>
+            <div id="routes-list"></div>
 
         </section>
 
@@ -199,16 +188,16 @@
 
     <footer>
 
-        <p>Северный пульс © 2026</p>
+        <p id="home-footer-copyright">Северный пульс © 2026</p>
 
-        <p>Мурманск · Россия</p>
+        <p id="home-footer-location">Мурманск · Россия</p>
 
     </footer>
 
 
     <!-- ОСНОВНОЙ JAVASCRIPT -->
 
-    <script src="js/app.js"></script>
+    <script type="module" src="js/app.js"></script>
 
 </body>
 </html>

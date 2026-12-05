@@ -1,4 +1,3 @@
-
 /* =========================================
    СЕВЕРНЫЙ ПУЛЬС
    ULTRA TRANSPARENT APPLE LIQUID GLASS
@@ -133,6 +132,172 @@ a {
         );
 
     pointer-events: none;
+}
+
+
+/* 3.1. ЭКРАН ВЫБОРА ЯЗЫКА (LIQUID GLASS) */
+
+.language-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        max(24px, env(safe-area-inset-top))
+        20px
+        max(24px, env(safe-area-inset-bottom));
+
+    background: rgba(4, 17, 34, 0.72);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+}
+
+.language-gate[hidden] {
+    display: none;
+}
+
+.language-gate-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px 24px;
+    border-radius: 30px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 255, 255, 0.05) 50%,
+            rgba(30, 85, 138, 0.14) 100%
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+
+    box-shadow:
+        0 22px 54px rgba(0, 0, 0, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.language-gate-brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #b8eaff;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.language-gate-welcome {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #f3f9ff;
+    margin-bottom: 24px;
+}
+
+.language-gate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.language-choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-height: 68px;
+    padding: 12px 10px;
+    border-radius: 20px;
+
+    color: #ffffff;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.13),
+            rgba(105, 190, 255, 0.08)
+        );
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.language-choice-btn:active {
+    transform: scale(0.97);
+}
+
+.language-choice-btn.is-active {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(117, 202, 255, 0.30),
+            rgba(56, 145, 235, 0.24)
+        );
+    border-color: #8fd4ff;
+    box-shadow:
+        0 0 18px rgba(117, 202, 255, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.language-choice-native {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.language-choice-code {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #bce6ff;
+}
+
+.language-gate-hint {
+    font-size: 12px;
+    color: #cbe3f7;
+}
+
+.home-lang-bar {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 100;
+}
+
+.lang-switch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    min-height: 38px;
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 650;
+    color: #ffffff;
+
+    background: rgba(11, 35, 60, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    cursor: pointer;
 }
 
 
@@ -315,6 +480,8 @@ a {
 
 .start-button:focus-visible,
 .route-button:focus-visible,
+.language-choice-btn:focus-visible,
+.lang-switch-pill:focus-visible,
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid #a9e8ff;
@@ -719,6 +886,10 @@ footer {
     .route-content {
         padding: 16px;
     }
+
+    .language-gate-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 
@@ -783,7 +954,9 @@ footer {
 
 @media (hover: hover) and (pointer: fine) {
 
-    .start-button:hover {
+    .start-button:hover,
+    .language-choice-btn:hover,
+    .lang-switch-pill:hover {
         background:
             linear-gradient(
                 135deg,
@@ -830,11 +1003,13 @@ footer {
 
 @supports not (backdrop-filter: blur(10px)) {
 
-    .route-card {
+    .route-card,
+    .language-gate-card {
         background: rgba(9,29,52,0.94);
     }
 
-    .start-button {
+    .start-button,
+    .language-choice-btn {
         background: rgba(35,91,145,0.94);
     }
 

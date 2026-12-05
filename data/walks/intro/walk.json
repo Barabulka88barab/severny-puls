@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05T19:22:00Z",
+  "walkId": "walk-murmansk-intro",
+  "slug": "intro",
+  "walkVersion": 1,
+  "status": "published",
+  "accessType": "free",
+  "title": {
+    "ru": "Ознакомительный",
+    "en": "Introductory Walk",
+    "zh-CN": "入门导览步行",
+    "hi": "परिचयात्मक सैर"
+  },
+  "shortDescription": {
+    "ru": "Короткая прогулка по центру Мурманска на 3 остановки.",
+    "en": "A short 3-stop walk through central Murmansk.",
+    "zh-CN": "摩尔曼斯克市中心3站短途步行。",
+    "hi": "मर्मान्स्क के केंद्र में 3 पड़ावों की छोटी सैर।"
+  },
+  "settings": {
+    "gpsEnabled": true,
+    "defaultTriggerRadius": 100,
+    "showAnimalTracks": false,
+    "hidePassedTrack": true,
+    "repeatArrivalNotification": false
+  },
+  "mapDefaults": {
+    "center": [68.97052086548486, 33.07495114832695],
+    "zoom": 15
+  },
+  "stops": [
+    {
+      "stopId": "stop-intro-1",
+      "placeId": "place-five-corners",
+      "order": 1,
+      "triggerRadius": 5,
+      "hasInnerPoints": false,
+      "overrideText": null,
+      "overrideAudio": null
+    },
+    {
+      "stopId": "stop-intro-2",
+      "placeId": "place-intervention-victims",
+      "order": 2,
+      "triggerRadius": 5,
+      "hasInnerPoints": false,
+      "overrideText": null,
+      "overrideAudio": null
+    },
+    {
+      "stopId": "stop-intro-3",
+      "placeId": "place-cod-monument",
+      "order": 3,
+      "triggerRadius": 5,
+      "hasInnerPoints": false,
+      "overrideText": null,
+      "overrideAudio": null
+    }
+  ],
+  "segments": [
+    {
+      "segmentId": "seg-intro-full",
+      "type": "walk",
+      "fromStopId": "stop-intro-1",
+      "toStopId": "stop-intro-3",
+      "distanceMeters": 871.27,
+      "durationSeconds": 623.301,
+      "geometryRef": "routes/data/intro-route.geojson",
+      "instructions": null
+    }
+  ]
+}

@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "severny-puls-v4";
+const CACHE_NAME = "severny-puls-v12";
 const CACHE_PREFIX = "severny-puls-";
 
 // Только заранее разрешённые статические файлы.
@@ -13,7 +12,22 @@ const APP_FILES = [
     // Основные стили и скрипты
     "/css/style.css",
     "/js/app.js",
-    "/js/data/intro-route.js",
+    "/js/i18n.js",
+    "/js/walk-progress.js",
+    "/js/data/walk-loader.js",
+
+    // Словари локализации
+    "/data/locales/ru.json",
+    "/data/locales/en.json",
+    "/data/locales/zh-CN.json",
+    "/data/locales/hi.json",
+
+    // Каталог, данные прогулки и библиотека Place
+    "/data/catalog/walks.json",
+    "/data/walks/intro/walk.json",
+    "/data/places/five-corners.json",
+    "/data/places/intervention-victims.json",
+    "/data/places/cod-monument.json",
 
     // Страница бесплатной прогулки
     "/routes/intro.html",
@@ -35,6 +49,17 @@ const APP_FILES = [
     // Изображения карточек маршрутов
     "/images/murmansk-center-optimized.jpg",
     "/images/murmansk-view-optimized.jpg",
+
+    // Фотографии точек бесплатной прогулки
+    "/images/points/five-corners/5conersmain.jpg",
+    "/images/points/five-corners/5conerarctikaold.jpg",
+    "/images/points/five-corners/5conersold.jpg",
+    "/images/points/five-corners/5conersview.jpg",
+    "/images/points/intervention-victims/pzimain.jpg",
+    "/images/points/intervention-victims/pziold.jpg",
+    "/images/points/intervention-victims/pziview.jpg",
+    "/images/points/cod-monument/treskamain.jpg",
+    "/images/points/cod-monument/treskaipalo.jpg",
 
     // Иконки приложения
     "/images/icons/severny_puls_icon_192x192.png",

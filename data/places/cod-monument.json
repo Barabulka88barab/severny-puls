@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05T19:22:00Z",
+  "placeId": "place-cod-monument",
+  "status": "published",
+  "coordinates": {
+    "lat": 68.96946652560827,
+    "lng": 33.078144121511954
+  },
+  "title": {
+    "ru": "Памятник треске",
+    "en": "Cod Monument",
+    "zh-CN": "鳕鱼纪念碑",
+    "hi": "कॉड स्मारक"
+  },
+  "shortDescription": {
+    "ru": "Бронзовый памятник треске — символу морского промысла и спасения города.",
+    "en": "Bronze monument to cod — symbol of northern fishing and the city’s lifeline.",
+    "zh-CN": "青铜鳕鱼纪念碑——北方渔业与城市生命线的象征。",
+    "hi": "कॉड का कांस्य स्मारक — उत्तरी मत्स्य पालन और शहर की जीवनरेखा का प्रतीक।"
+  },
+  "fullText": {
+    "ru": {
+      "status": "ready",
+      "content": "Остановитесь. Слышите? Среди всех строгих памятников этого города — кораблям, героям, знаменитым горнорудным инженерам — есть один, к которому люди приходят улыбаясь. Сюда подходит по крайности всякая публика: свадебные кортежи, дети, туристы с картами, серьёзные мужчины с рюкзаками. Все они хотят погладить рыбу на счастье — поймать волну везения за самый нос. «Секрет счастливого дня — вовремя потереть нос правильной рыбе». Да-да, самую что ни на есть настоящей треске — только бронзовой.\n\nВы находитесь в сквере у площади Пять Углов, а перед вами — памятник треске. И прежде, чем мы его рассмотрим, я попрошу вас поверить: в Мурманске это не шутка. Это, пожалуй, один из самых честных памятников в России. Потому что здесь, за Полярным кругом, помнят, кому обязаны жизнью. И это — не полководцы и не вожди. Это рыба.\n\nНачнём издалека. Мурманск — город, рождённый морем. Всю свою столетнюю историю он жил промыслом: трюмы уходили в океан за треской, палтусом, сельдью, а обратно возвращались с грузом, который кормил и город, и полстраны. Треска — главный объект промысла Северного рыбохозяйственного бассейна, и мурманчане говорят о ней с особым уважением. Не случайно она изображена на гербе города — рядом с кораблём, бьющимся через волны. А теперь — самая сильная страница этой истории. Идёт Великая Отечественная. Город бомбят, хлеб в дефиците, зима за Полярным кругом неумолима. И именно рыба становится основой рациона военного Мурманска: без трески, без сёмги, без сельди город мог попросту не выстоять. Но самое поразительное — мурманчане, сами недоедая, поделились с умирающим Ленинградом. Отсюда в блокадный город ушли три эшелона с рыбными продуктами. Первый отправился 29 января 1942 года: в его состав вошла соль — точнее, сто одна тонна солёной трески, пятьдесят две тонны сельди, тридцать семь тонн сёмги и семь с половиной тонн рыбьего жира. Треска спасала не только Мурманск — она спасала голодный Ленинград.\n\nВот почему для мурманчан треска — не просто рыба. Это кормилица. Спасительница. Почти член семьи.\n\nПотерли нос нашей рыбке попробуйте найти хранит голос нашего поколения — здесь заложена капсула времени, которая откроется жителям города ровно через сорок лет, 4 октября 2066 года. Оглянитесь вокруг она рядышком.\n\n«Ну что, познакомились с главной рыбой города? И капсулу тоже наши. Молодцы. А дальше — всё в ваших руках. Вернитесь на главный экран приложения и нажмите «Начать путешествие»: там есть маршруты, которые понравятся и взрослым, и детям. Можно пойти кормить уток у Семёновского озера, подняться к «Алёше», чтобы увидеть весь залив, а также посетить символ освоения Арктики Атомный ледокол «Ленин».\n\nПусть эта прогулка станет началом большого знакомства с Мурманском. Спасибо, что были с нами. До новых приключений!»"
+    },
+    "en": {
+      "status": "ready",
+      "content": "Stop for a moment. Do you hear that? Among all the solemn monuments in this city — to ships, heroes, famous mining engineers — there’s one that draws people with smiles. All kinds of visitors come here: wedding processions, children, tourists with maps, serious men with backpacks. They all want to stroke the fish for good luck — to catch a wave of fortune by the nose. The secret to a good day is to rub the right fish’s nose at the right time. Yes, it’s real cod — only made of bronze.\n\nYou’re in the park near Five Corners Square, and in front of you is the Cod Monument. Before we look at it more closely, I’d like you to believe this: in Murmansk, it’s not a joke. This is perhaps one of the most honest monuments in Russia. Because here, north of the Arctic Circle, people remember who they owe their lives to. And it’s not generals or leaders. It’s fish.\n\nLet’s go back a bit. Murmansk is a city born of the sea. For its entire hundred‑year history, it has lived by fishing: holds went out to the ocean for cod, halibut, herring, and returned with cargo that fed both the city and half the country. Cod is the main catch in the Northern Fisheries Basin, and Murmansk people speak of it with special respect. It’s no accident that cod appears on the city’s coat of arms — next to a ship battling the waves.\n\nNow comes the most powerful part of this story. It’s the Great Patriotic War. The city is under bombardment, bread is scarce, and the winter above the Arctic Circle is relentless. And it was fish that became the staple of Murmansk’s wartime diet: without cod, salmon, and herring, the city might simply not have survived. But the most remarkable thing is that the people of Murmansk, while going hungry themselves, shared with the dying city of Leningrad. Three trainloads of fish products were sent from here to the besieged city. The first left on 29 January 1942 and included salt — more precisely, 101 tons of salted cod, 52 tons of herring, 37 tons of salmon, and 7.5 tons of fish oil. Cod saved not only Murmansk — it saved hungry Leningrad.\n\nThat’s why, for the people of Murmansk, cod isn’t just fish. It’s a provider. A saviour. Almost a member of the family.\n\nGo ahead — rub the nose of our fish. Then try to find the voice of our generation: there’s a time capsule here, to be opened for the city’s residents exactly forty years later, on 4 October 2066. Take a look around — it’s right nearby.\n\n“Well, have you met the city’s main fish? And we found the time capsule too — great job. Now, the rest is up to you. Return to the main screen of the app and tap ‘Start Journey’: there are routes here that will appeal to both adults and children. You can go feed the ducks at Semyonovskoye Lake, climb up to Alyosha to see the whole bay spread out below, or visit the symbol of Arctic exploration — the nuclear icebreaker Lenin.\n\nMay this walk be the beginning of a great acquaintance with Murmansk. Thank you for walking with us. Until our next adventures!”"
+    },
+    "zh-CN": {
+      "status": "ready",
+      "content": "请停下脚步。听到了吗？在这座城市所有庄严肃穆的纪念碑之中——纪念军舰的、英雄的、著名采矿工程师的——唯独有一座，人们总是面带微笑地走向它。来这里的可谓形形色色：婚礼车队、孩童、手持地图的游客、背着双肩包的神情严肃的男士。他们都想摸一摸这条鱼以求好运——想捏住幸运之浪的鼻尖。“开启幸运一天的秘诀，就是及时摸一摸对的鱼鼻子。”没错，就是一条如假包换的鳕鱼——只不过是青铜铸造的。\n\n您现在正身处五角广场旁的小花园里，您的面前就是鳕鱼纪念碑。在我们仔细端详它之前，请您相信我：在摩尔曼斯克，这绝不是一个玩笑。这或许是俄罗斯最真诚的纪念碑之一。因为在这里，在北极圈以北，人们铭记着自己将生命归功于谁。那不是统帅，也不是领袖，而是一条鱼。\n\n让我们从头说起。摩尔曼斯克是一座因海而生的城市。在其整个百年历史中，它都以捕捞业为生：船舱驶向大洋去捕捞鳕鱼、大比目鱼和鲱鱼，满载而归的货物不仅养活了这座城市，也养活了半个国家。鳕鱼是北方渔业流域的主要捕捞对象，摩尔曼斯克人提起它时总是怀着特别的敬意。它被绘入城市徽章绝非偶然——就在那艘劈波斩浪的船只旁边。而现在，是这段历史中最震撼人心的篇章。卫国战争爆发了。城市遭到轰炸，面包极度短缺，北极圈内的冬天冷酷无情。正是鱼类成为了战时摩尔曼斯克的主要口粮：如果没有鳕鱼、没有大马哈鱼、没有鲱鱼，这座城市根本无法挺过来。但最令人动容的是，摩尔曼斯克人自己食不果腹，却与濒临绝境的列宁格勒分享了食物。三列满载鱼制品的专列从这里开往被围困的列宁格勒。第一列于一九四二年一月二十九日出发：其中装载了盐——更准确地说，是一百零一吨腌鳕鱼、五十二吨鲱鱼、三十七吨大马哈鱼以及七点五吨鱼油。鳕鱼不仅拯救了摩尔曼斯克，它还拯救了饥饿中的列宁格勒。\n\n正因如此，对摩尔曼斯克人而言，鳕鱼不仅仅是一条鱼。它是衣食父母，是救命恩人，几乎就像是家里的一员。\n\n摸过了我们小鱼的鼻子，试着找找保存着我们这一代人声音的地方吧——这里埋藏着一个时间胶囊，它将于整整四十年后，即二零六六年十月向城市居民开启。环顾四周，它就在近旁。\n\n“怎么样，认识这座城市的主角鱼了吗？时间胶囊也找到了吧。真棒。接下来的旅程就全在你们手中了。请返回应用程序主屏幕并点击‘开始旅程’：那里有大人和小孩都会喜欢的路线。你们可以去谢苗诺夫斯基湖喂鸭子，登上‘阿廖沙’纪念碑俯瞰整个海湾，还可以参观北极开发的象征——‘列宁号’核动力破冰船。\n\n愿这次漫步成为深入了解摩尔曼斯克的开端。感谢您的一路陪伴。期待下一次冒险，再见！”"
+    },
+    "hi": {
+      "status": "ready",
+      "content": "रुकिए। क्या आप सुन रहे हैं? इस शहर के सभी गंभीर स्मारकों के बीच — जहाज़ों, नायकों, प्रसिद्ध खनन इंजीनियरों के बीच — एक ऐसा है जिसके पास लोग मुस्कुराते हुए आते हैं। यहाँ हर तरह के लोग आते हैं: शादी के काफ़िले, बच्चे, नक्शों के साथ पर्यटक, पीठ पर बैग लादे गंभीर पुरुष। वे सभी भाग्य के लिए मछली को सहलाना चाहते हैं — सौभाग्य की लहर को बिल्कुल नाक से पकड़ना चाहते हैं। “खुशहाल दिन का रहस्य — सही मछली की नाक को सही समय पर सहलाना।” जी हाँ, बिल्कुल असली कॉड मछली — बस काँसे की बनी हुई।\n\nआप पांच कोनों वाले चौक के पास स्थित बगीचे में हैं, और आपके सामने — कॉड मछली का स्मारक है। और इससे पहले कि हम इसे देखें, मैं आपसे विश्वास करने का अनुरोध करूँगा: मुरमंस्क में यह कोई मज़ाक नहीं है। यह, शायद, रूस के सबसे ईमानदार स्मारकों में से एक है। क्योंकि यहाँ, आर्कटिक सर्कल के पार, लोग याद रखते हैं कि वे किसके जीवन के ऋणी हैं। और वे — सेनापति या नेता नहीं हैं। वह एक मछली है।\n\nशुरुआत दूर से करते हैं। मुरमंस्क — समुद्र से जन्मा शहर है। अपने पूरे सौ साल के इतिहास में यह मत्स्य पालन से जीता रहा: मालवाहक जहाज़ कॉड, हैलिबट, हेरिंग के लिए महासागर में जाते थे, और ऐसा सामान लेकर लौटते थे जो शहर और आधे देश का पेट भरता था। कॉड उत्तरी मत्स्य पालन क्षेत्र का मुख्य शिकार है, और मुरमंस्कवासी इसके बारे में विशेष सम्मान से बात करते हैं। संयोग नहीं है कि यह शहर के राजचिह्न पर चित्रित है — लहरों से जूझते एक जहाज़ के पास। और अब — इस इतिहास का सबसे सशक्त पन्ना। महान देशभक्तिपूर्ण युद्ध चल रहा है। शहर पर बमबारी हो रही है, रोटी की कमी है, आर्कटिक सर्कल के पार सर्दी निर्मम है। और यही मछली युद्धकालीन मुरमंस्क के भोजन का आधार बनती है: कॉड, सैल्मन, हेरिंग के बिना शहर शायद टिक ही न पाता। लेकिन सबसे चौंकाने वाली बात यह है — मुरमंस्कवासियों ने, खुद भूखे रहते हुए, मरते हुए लेनिनग्राद के साथ हिस्सा बाँटा। यहाँ से घिरे हुए शहर के लिए मछली उत्पादों की तीन रेलगाड़ियाँ भेजी गईं। पहली 29 जनवरी 1942 को रवाना हुई: इसमें नमक शामिल था — अधिक सटीक कहें तो, एक सौ एक टन नमकीन कॉड, बावन टन हेरिंग, सैंतीस टन सैल्मन और साढ़े सात टन मछली का तेल। कॉड न केवल मुरमंस्क को बचा रही थी — वह भूखे लेनिनग्राद को भी बचा रही थी।\n\nयही कारण है कि मुरमंस्कवासियों के लिए कॉड — केवल एक मछली नहीं है। यह अन्नदाता है। रक्षक है। लगभग परिवार का सदस्य है।\n\nहमारी मछली की नाक सहला ली, तो उस चीज़ को खोजने की कोशिश कीजिए जो हमारी पीढ़ी की आवाज़ संजोए रखती है — यहाँ एक टाइम कैप्सूल रखा गया है, जो शहर के निवासियों के लिए ठीक चालीस साल बाद, 4 अक्तूबर 2066 को खुलेगा। चारों ओर नज़र दौड़ाइए, वह बिल्कुल पास ही है।\n\n“तो क्या, शहर की मुख्य मछली से पहचान हो गई? और कैप्सूल भी मिल गया। शाबाश। और आगे — सब कुछ आपके हाथों में है। ऐप की मुख्य स्क्रीन पर वापस जाएं और “यात्रा शुरू करें” (“Начать путешествие”) दबाएँ: वहाँ ऐसे मार्ग हैं जो बड़ों और बच्चों दोनों को पसंद आएंगे। आप सेम्योनोव्स्कोये झील (Semenovskoe Lake) के पास बत्तखों को दाना खिलाने जा सकते हैं, “अल्‍योशा” (“Alyosha”) तक चढ़ सकते हैं ताकि पूरी खाड़ी देख सकें, और साथ ही आर्कटिक के दोहन के प्रतीक परमाणु आइसब्रेकर “लेनिन” (“nuclear icebreaker Lenin”) को भी देख सकते हैं।\n\nयह सैर मुरमंस्क से बड़े परिचय की शुरुआत बने। हमारे साथ रहने के लिए धन्यवाद। अगले रोमांचक सफ़र तक!”"
+    }
+  },
+  "audio": {
+    "ru": { "status": "planned", "src": null, "version": 1 },
+    "en": { "status": "planned", "src": null, "version": 1 },
+    "zh-CN": { "status": "planned", "src": null, "version": 1 },
+    "hi": { "status": "planned", "src": null, "version": 1 }
+  },
+  "photos": [
+    {
+      "photoId": "photo-cod-1",
+      "order": 1,
+      "isMain": true,
+      "src": "images/points/cod-monument/treskamain.jpg",
+      "version": 1,
+      "caption": {
+        "ru": "Памятник треске",
+        "en": "Cod Monument",
+        "zh-CN": "鳕鱼纪念碑",
+        "hi": "कॉड स्मारक"
+      }
+    },
+    {
+      "photoId": "photo-cod-2",
+      "order": 2,
+      "isMain": false,
+      "src": "images/points/cod-monument/treskaipalo.jpg",
+      "version": 1,
+      "caption": {
+        "ru": "Сквер у памятника треске",
+        "en": "Park by the Cod Monument",
+        "zh-CN": "鳕鱼纪念碑旁的小花园",
+        "hi": "कॉड स्मारक के पास पार्क"
+      }
+    }
+  ],
+  "innerPoints": []
+}
