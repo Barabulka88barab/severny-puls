@@ -295,15 +295,19 @@
             margin-top: 35px;
         }
 
-        /* 8. КАРТОЧКИ ТОЧЕК */
+        /* 8. КАРТОЧКИ ТОЧЕК (КОМПАКТНЫЙ ВИД) */
 
         #points-container {
-            margin-top: 25px;
+            margin-top: 20px;
         }
 
         #points-container .route-card {
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             scroll-margin-top: 24px;
+        }
+
+        #points-container .route-card .route-content {
+            padding: 20px 22px;
         }
 
         #points-container .route-card.is-next-target {
@@ -319,7 +323,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .point-card-top .route-label {
@@ -332,7 +336,7 @@
             gap: 6px;
             font-size: 11px;
             font-weight: 650;
-            padding: 6px 11px;
+            padding: 5px 10px;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.22);
             background: rgba(255, 255, 255, 0.08);
@@ -359,9 +363,10 @@
 
         .point-short-description {
             color: #cce7ff;
-            font-size: 15px;
+            font-size: 14px;
+            line-height: 1.45;
             font-weight: 500;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .point-audio-status {
@@ -369,7 +374,7 @@
             align-items: center;
             gap: 8px;
             padding: 8px 14px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             border-radius: 14px;
             font-size: 13px;
             color: #d7ecff;
@@ -383,8 +388,8 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            padding: 13px 15px;
-            margin-bottom: 18px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
             border-radius: 18px;
             background: linear-gradient(
                 145deg,
@@ -429,14 +434,14 @@
         }
 
         .point-audio-play-btn {
-            width: 42px;
-            height: 42px;
-            min-width: 42px;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
             border-radius: 50%;
             border: 1px solid rgba(154, 217, 255, 0.55);
             background: linear-gradient(135deg, #5ec2ff, #1b6ed6);
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -482,14 +487,83 @@
             color: #ffb8b8;
         }
 
+        /* 8.2. КНОПКА РАЗВОРАЧИВАНИЯ ТЕКСТА С ГАЛОЧКОЙ В СТИЛЕ САЙТА */
+
+        .point-text-toggle {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e6f4ff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .point-text-toggle:hover {
+            background: rgba(117, 202, 255, 0.16);
+            border-color: rgba(133, 212, 255, 0.45);
+        }
+
+        .point-text-toggle[aria-expanded="true"] {
+            background: rgba(82, 185, 255, 0.18);
+            border-color: rgba(117, 214, 255, 0.55);
+            color: #ffffff;
+        }
+
+        .point-text-chevron {
+            font-size: 13px;
+            line-height: 1;
+            color: #9ce0ff;
+            transition: transform 0.22s ease;
+        }
+
+        .point-text-toggle[aria-expanded="true"] .point-text-chevron {
+            transform: rotate(180deg);
+        }
+
+        .point-collapsible-text {
+            margin-top: 2px;
+            margin-bottom: 10px;
+            padding: 13px 15px;
+            border-radius: 18px;
+            background: linear-gradient(
+                145deg,
+                rgba(42, 128, 212, 0.20),
+                rgba(11, 34, 60, 0.65)
+            );
+            border: 1px solid rgba(117, 202, 255, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+        }
+
+        .point-collapsible-text[hidden] {
+            display: none;
+        }
+
         .point-story {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
 
         .point-story p {
             margin-bottom: 0;
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         .point-planned-note {
@@ -504,20 +578,20 @@
         .point-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 18px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .point-action-btn {
-            min-height: 40px;
-            padding: 9px 15px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            background: rgba(255, 255, 255, 0.10);
+            min-height: 36px;
+            padding: 7px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.08);
             color: #ffffff;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             transition: background 0.2s ease, border-color 0.2s ease;
@@ -529,12 +603,12 @@
             color: #c6ffe7;
         }
 
-        /* 9. ФОТОГАЛЕРЕИ ОСТАНОВОК */
+        /* 9. ФОТОГАЛЕРЕИ ОСТАНОВОК (СВАЙП + ТОЧКИ, БЕЗ СТРЕЛОК) */
 
         .point-gallery {
             position: relative;
             width: 100%;
-            margin: 18px 0;
+            margin: 14px 0;
             overflow: hidden;
             border-radius: 18px;
             background: rgba(5, 20, 36, 0.75);
@@ -548,7 +622,7 @@
         .point-gallery-image {
             display: block;
             width: 100%;
-            height: 340px;
+            height: 290px;
             object-fit: cover;
             object-position: center;
             cursor: zoom-in;
@@ -560,54 +634,6 @@
         .point-gallery-image.is-changing {
             opacity: 0;
         }
-
-        .gallery-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 2;
-
-            width: 38px;
-            height: 38px;
-            border: 1px solid rgba(255,255,255,0.35);
-            border-radius: 50%;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            color: white;
-            background: rgba(5,20,36,0.65);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-
-            font-size: 25px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0;
-
-            transition:
-                background 0.2s ease,
-                transform 0.2s ease;
-        }
-
-        .gallery-arrow:hover {
-            background: rgba(36,111,178,0.9);
-        }
-
-        .gallery-arrow:active {
-            transform: translateY(-50%) scale(0.94);
-        }
-
-        .gallery-arrow-prev {
-            left: 10px;
-        }
-
-        .gallery-arrow-next {
-            right: 10px;
-        }
-
-        /* ТОЛЬКО ТОЧКИ-ИНДИКАТОРЫ */
 
         .gallery-bottom {
             position: absolute;
@@ -1192,19 +1218,17 @@
                 padding: 2px 0;
             }
 
+            #points-container .route-card .route-content {
+                padding: 16px 16px;
+            }
+
             .point-gallery {
                 border-radius: 15px;
-                margin: 15px 0;
+                margin: 12px 0;
             }
 
             .point-gallery-image {
-                height: 260px;
-            }
-
-            .gallery-arrow {
-                width: 35px;
-                height: 35px;
-                font-size: 23px;
+                height: 230px;
             }
 
             .gallery-bottom {
@@ -1232,10 +1256,6 @@
             .postcard-card {
                 background: #102b46;
             }
-
-            .gallery-arrow {
-                background: rgba(5,20,36,0.92);
-            }
         }
 
         /* УМЕНЬШЕННАЯ АНИМАЦИЯ ПО НАСТРОЙКАМ УСТРОЙСТВА */
@@ -1243,12 +1263,13 @@
         @media (prefers-reduced-motion: reduce) {
             .point-gallery-image,
             .gallery-dot,
-            .gallery-arrow,
             .stops-drawer-body,
             .stops-drawer-arrow,
             .stops-progress-fill,
             .nav-action-btn,
-            .external-maps-links a {
+            .external-maps-links a,
+            .point-text-toggle,
+            .point-text-chevron {
                 transition: none;
             }
         }
@@ -1713,6 +1734,8 @@
             "walk.audioSeekLabel": "Позиция воспроизведения",
             "walk.audioListenedBadge": "✓ Прослушано",
             "walk.audioLoadError": "Не удалось воспроизвести аудиофайл.",
+            "walk.textExpandLabel": "Читать текст",
+            "walk.textCollapseLabel": "Свернуть текст",
             "walk.textInDevelopment": "Текст истории для выбранного языка: в разработке, скоро!",
             "walk.drawerTitle": "Остановки",
             "walk.drawerCounter": "{visited} / {total}",
@@ -1856,6 +1879,7 @@
         let fxAnimationFrameId = null;
         let fxStopTimeoutId = null;
         let activeAudioElement = null;
+        const expandedStopIds = new Set();
         const galleryCleanups = [];
         const audioCleanups = [];
 
@@ -2761,6 +2785,7 @@
             gallery.className = "point-gallery";
             gallery.setAttribute("aria-label", t("walk.galleryRegionLabel", { title: point.title }));
             gallery.setAttribute("role", "region");
+            gallery.tabIndex = 0;
 
             const image = document.createElement("img");
             image.className = "point-gallery-image";
@@ -2769,18 +2794,6 @@
             image.loading = "lazy";
             image.decoding = "async";
             image.tabIndex = 0;
-
-            const previousButton = document.createElement("button");
-            previousButton.type = "button";
-            previousButton.className = "gallery-arrow gallery-arrow-prev";
-            previousButton.textContent = "‹";
-            previousButton.setAttribute("aria-label", t("walk.prevPhotoLabel"));
-
-            const nextButton = document.createElement("button");
-            nextButton.type = "button";
-            nextButton.className = "gallery-arrow gallery-arrow-next";
-            nextButton.textContent = "›";
-            nextButton.setAttribute("aria-label", t("walk.nextPhotoLabel"));
 
             const bottom = document.createElement("div");
             bottom.className = "gallery-bottom";
@@ -2791,10 +2804,8 @@
 
             gallery.appendChild(image);
             if (slides.length > 1) {
-                gallery.appendChild(previousButton);
-                gallery.appendChild(nextButton);
+                gallery.appendChild(bottom);
             }
-            gallery.appendChild(bottom);
 
             let currentIndex = 0;
             let autoTimer = null;
@@ -2802,13 +2813,15 @@
             let photoRequestId = 0;
             let isPaused = false;
             let touchStartX = null;
+            let suppressClickUntil = 0;
 
             const dots = slides.map((_, index) => {
                 const dot = document.createElement("button");
                 dot.type = "button";
                 dot.className = "gallery-dot";
                 dot.setAttribute("aria-label", t("walk.showPhotoLabel", { index: index + 1 }));
-                dot.addEventListener("click", () => {
+                dot.addEventListener("click", (event) => {
+                    event.stopPropagation();
                     showPhoto(index);
                     restartAutoplay();
                 });
@@ -2904,6 +2917,20 @@
                     startAutoplay();
                 }
             });
+            gallery.addEventListener("keydown", (event) => {
+                if (slides.length < 2) {
+                    return;
+                }
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    showPhoto(currentIndex - 1);
+                    restartAutoplay();
+                } else if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    showPhoto(currentIndex + 1);
+                    restartAutoplay();
+                }
+            });
             gallery.addEventListener("touchstart", (event) => {
                 if (event.touches.length === 1) {
                     touchStartX = event.touches[0].clientX;
@@ -2918,7 +2945,8 @@
                 if (event.changedTouches.length) {
                     const touchEndX = event.changedTouches[0].clientX;
                     const difference = touchEndX - touchStartX;
-                    if (Math.abs(difference) > 45) {
+                    if (Math.abs(difference) > 40 && slides.length > 1) {
+                        suppressClickUntil = Date.now() + 350;
                         if (difference < 0) {
                             showPhoto(currentIndex + 1);
                         } else {
@@ -2931,15 +2959,10 @@
                 startAutoplay();
             }, { passive: true });
 
-            previousButton.addEventListener("click", () => {
-                showPhoto(currentIndex - 1);
-                restartAutoplay();
-            });
-            nextButton.addEventListener("click", () => {
-                showPhoto(currentIndex + 1);
-                restartAutoplay();
-            });
             image.addEventListener("click", () => {
+                if (Date.now() < suppressClickUntil) {
+                    return;
+                }
                 isPaused = true;
                 stopAutoplay();
                 openLightbox(slides[currentIndex].src, slides[currentIndex].alt, image);
@@ -3337,8 +3360,10 @@
                 openBtn.className = "drawer-mini-btn";
                 openBtn.textContent = t("walk.btnOpenStop");
                 openBtn.addEventListener("click", () => {
+                    expandedStopIds.add(point.stopId);
                     progressStore.markTextRead(point.stopId);
                     toggleDrawer(false);
+                    syncAllProgressViews({ allowCompletionModal: false });
                     focusStop(point, true);
                 });
 
@@ -3398,6 +3423,7 @@
             sortedPoints.forEach((point) => {
                 const st = progressStore.getStopState(point.stopId);
                 const isNext = point.stopId === nextStopId;
+                const isTextExpanded = expandedStopIds.has(point.stopId);
 
                 const article = document.createElement("article");
                 article.className = `route-card ${isNext ? "is-next-target" : ""}`.trim();
@@ -3455,26 +3481,76 @@
                     content.appendChild(audioPlayerEl);
                 }
 
-                if (point.fullTextBlock?.status === "ready" && point.fullText) {
-                    const storyWrapper = document.createElement("div");
-                    storyWrapper.className = "point-story";
+                const hasTextContent =
+                    (point.fullTextBlock?.status === "ready" && Boolean(point.fullText)) ||
+                    point.fullTextBlock?.status === "planned";
 
-                    point.fullText
-                        .split(/\n{2,}/)
-                        .map((paragraph) => paragraph.trim())
-                        .filter(Boolean)
-                        .forEach((paragraphText) => {
-                            const p = document.createElement("p");
-                            p.textContent = paragraphText;
-                            storyWrapper.appendChild(p);
-                        });
+                if (hasTextContent) {
+                    const collapseId = `text-panel-${point.stopId}`;
 
-                    content.appendChild(storyWrapper);
-                } else if (point.fullTextBlock?.status === "planned") {
-                    const plannedBox = document.createElement("div");
-                    plannedBox.className = "point-planned-note";
-                    plannedBox.textContent = t("walk.textInDevelopment");
-                    content.appendChild(plannedBox);
+                    const toggleBtn = document.createElement("button");
+                    toggleBtn.type = "button";
+                    toggleBtn.className = "point-text-toggle";
+                    toggleBtn.setAttribute("aria-expanded", isTextExpanded ? "true" : "false");
+                    toggleBtn.setAttribute("aria-controls", collapseId);
+
+                    const toggleLabel = document.createElement("span");
+                    toggleLabel.textContent = isTextExpanded
+                        ? t("walk.textCollapseLabel")
+                        : t("walk.textExpandLabel");
+
+                    const chevron = document.createElement("span");
+                    chevron.className = "point-text-chevron";
+                    chevron.setAttribute("aria-hidden", "true");
+                    chevron.textContent = "▾";
+
+                    toggleBtn.appendChild(toggleLabel);
+                    toggleBtn.appendChild(chevron);
+
+                    const collapsibleBox = document.createElement("div");
+                    collapsibleBox.id = collapseId;
+                    collapsibleBox.className = "point-collapsible-text";
+                    collapsibleBox.hidden = !isTextExpanded;
+
+                    if (point.fullTextBlock?.status === "ready" && point.fullText) {
+                        const storyWrapper = document.createElement("div");
+                        storyWrapper.className = "point-story";
+
+                        point.fullText
+                            .split(/\n{2,}/)
+                            .map((paragraph) => paragraph.trim())
+                            .filter(Boolean)
+                            .forEach((paragraphText) => {
+                                const p = document.createElement("p");
+                                p.textContent = paragraphText;
+                                storyWrapper.appendChild(p);
+                            });
+
+                        collapsibleBox.appendChild(storyWrapper);
+                    } else if (point.fullTextBlock?.status === "planned") {
+                        const plannedBox = document.createElement("div");
+                        plannedBox.className = "point-planned-note";
+                        plannedBox.textContent = t("walk.textInDevelopment");
+                        collapsibleBox.appendChild(plannedBox);
+                    }
+
+                    toggleBtn.addEventListener("click", () => {
+                        const nextExpanded = !expandedStopIds.has(point.stopId);
+                        if (nextExpanded) {
+                            expandedStopIds.add(point.stopId);
+                            progressStore.markTextRead(point.stopId);
+                        } else {
+                            expandedStopIds.delete(point.stopId);
+                        }
+                        collapsibleBox.hidden = !nextExpanded;
+                        toggleBtn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+                        toggleLabel.textContent = nextExpanded
+                            ? t("walk.textCollapseLabel")
+                            : t("walk.textExpandLabel");
+                    });
+
+                    content.appendChild(toggleBtn);
+                    content.appendChild(collapsibleBox);
                 }
 
                 const actions = document.createElement("div");
@@ -3524,6 +3600,7 @@
         if (drawerResetBtn) {
             drawerResetBtn.addEventListener("click", () => {
                 progressStore.reset();
+                expandedStopIds.clear();
                 completionShownForCurrentRun = false;
                 closeCompletionModal();
                 routeToStartActive = false;
@@ -3801,6 +3878,3 @@
 
 </body>
 </html>
-```[cite: 1]
-
-Заменяй `routes/intro.html`, пушь на GitHub Pages и смотри, как теперь выглядят кнопки рядом друг с другом и ссылки на карты под ними[cite: 1].
