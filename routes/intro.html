@@ -64,7 +64,7 @@
             text-shadow: 0 2px 8px rgba(0,0,0,0.85);
         }
 
-        /* 3. GPS */
+        /* 3. GPS И МАРШРУТ ДО СТАРТА */
 
         .gps-panel {
             position: relative;
@@ -109,6 +109,97 @@
             box-shadow: none;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
+        }
+
+        .start-route-panel {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 20px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 168, 52, 0.14),
+                rgba(10, 32, 56, 0.72)
+            );
+            border: 1px solid rgba(255, 189, 92, 0.34);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .start-route-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .route-start-btn {
+            min-height: 40px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 196, 107, 0.55);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 166, 48, 0.28),
+                rgba(219, 114, 20, 0.24)
+            );
+            color: #fff3dc;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.15s ease;
+        }
+
+        .route-start-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .route-start-btn:active {
+            transform: scale(0.97);
+        }
+
+        .route-start-btn.is-active {
+            border-color: rgba(110, 245, 193, 0.65);
+            background: rgba(53, 211, 155, 0.18);
+            color: #c8ffea;
+        }
+
+        .external-maps-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .external-maps-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6f3ff;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .external-maps-links a:hover {
+            background: rgba(117, 202, 255, 0.18);
+            border-color: rgba(133, 212, 255, 0.45);
+        }
+
+        .start-route-status {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #ffe8c2;
+            text-align: center;
         }
 
         /* 4. НУМЕРОВАННЫЕ МАРКЕРЫ */
@@ -1091,6 +1182,11 @@
                 padding: 0;
             }
 
+            .start-route-panel {
+                padding: 12px;
+                border-radius: 16px;
+            }
+
             .map-note {
                 font-size: 12px;
                 line-height: 1.35;
@@ -1158,7 +1254,9 @@
             .gallery-arrow,
             .stops-drawer-body,
             .stops-drawer-arrow,
-            .stops-progress-fill {
+            .stops-progress-fill,
+            .route-start-btn,
+            .external-maps-links a {
                 transition: none;
             }
         }
@@ -1387,7 +1485,7 @@
                 Загружаем сохранённый пешеходный маршрут...
             </p>
 
-            <!-- GPS -->
+            <!-- GPS И МАРШРУТ ДО СТАРТА -->
 
             <div class="gps-panel">
 
@@ -1402,6 +1500,41 @@
                 <p id="gps-status" class="map-note">
                     Нажми кнопку, чтобы включить слежение и подсказки по маршруту.
                 </p>
+
+                <div id="start-route-panel" class="start-route-panel" hidden>
+                    <div class="start-route-actions">
+                        <button
+                            id="route-to-start-button"
+                            class="route-start-btn"
+                            type="button"
+                        >
+                            🧭 Маршрут до старта
+                        </button>
+
+                        <div id="external-maps-links" class="external-maps-links">
+                            <a
+                                id="link-yandex-maps"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >Яндекс Карты</a>
+                            <a
+                                id="link-apple-maps"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >Apple Maps</a>
+                            <a
+                                id="link-google-maps"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >Google Maps</a>
+                        </div>
+                    </div>
+
+                    <p id="start-route-status" class="start-route-status" aria-live="polite"></p>
+                </div>
 
             </div>
 
@@ -1563,6 +1696,16 @@
             "walk.gpsTimeout": "Время ожидания GPS истекло. Пробуем снова...",
             "walk.gpsGenericError": "Ошибка определения местоположения.",
             "walk.gpsUnsupported": "Ваш браузер не поддерживает определение местоположения.",
+            "walk.routeToStartButton": "🧭 Маршрут до старта",
+            "walk.routeToStartHide": "✕ Скрыть до старта",
+            "walk.routeToStartNeedGps": "Включаем GPS, чтобы построить маршрут от вашей точки до старта...",
+            "walk.routeToStartNoPoint": "Начальная точка прогулки не найдена.",
+            "walk.routeToStartBuilding": "Строим пешеходный маршрут до старта...",
+            "walk.routeToStartReady": "До старта: {distance} · ~{min} мин пешком",
+            "walk.routeToStartFallback": "До старта по прямой: {distance} (маршрут по улицам недоступен)",
+            "walk.externalYandexMaps": "Яндекс Карты",
+            "walk.externalAppleMaps": "Apple Maps",
+            "walk.externalGoogleMaps": "Google Maps",
             "walk.pointBadge": "ТОЧКА {order}",
             "walk.galleryRegionLabel": "Фотогалерея: {title}",
             "walk.prevPhotoLabel": "Предыдущая фотография",
@@ -1601,7 +1744,7 @@
             "walk.btnOpenPostcard": "✨ Открытка и итоги",
             "walk.postcardBadge": "ПАМЯТНАЯ ОТКРЫТКА · МУРМАНСК",
             "walk.postcardTitleFull": "Маршрут пройден!",
-            "walk.postcardTitlePartial": "Итоги прогулки",
+            "postcardTitlePartial": "Итоги прогулки",
             "walk.postcardSubtitleFull": "Вы прошли все остановки ознакомительного маршрута за Полярным кругом.",
             "walk.postcardSubtitlePartial": "Частичное прохождение — вы можете продолжить или сохранить текущую открытку.",
             "walk.postcardStatVisited": "Посещено: {visited} из {total}",
@@ -1621,6 +1764,13 @@
         const pointsContainer = document.getElementById("points-container");
         const locateButton = document.getElementById("locate-button");
         const gpsStatus = document.getElementById("gps-status");
+
+        const startRoutePanel = document.getElementById("start-route-panel");
+        const routeToStartButton = document.getElementById("route-to-start-button");
+        const startRouteStatus = document.getElementById("start-route-status");
+        const linkYandexMaps = document.getElementById("link-yandex-maps");
+        const linkAppleMaps = document.getElementById("link-apple-maps");
+        const linkGoogleMaps = document.getElementById("link-google-maps");
 
         const stopsDrawer = document.getElementById("stops-drawer");
         const stopsDrawerToggle = document.getElementById("stops-drawer-toggle");
@@ -1704,6 +1854,11 @@
         let lastRouteMetrics = null;
         let fullRouteLatLngs = [];
         let walkingRouteLine = null;
+        let routeToStartLayer = null;
+        let routeToStartActive = false;
+        let lastRoutedCoords = null;
+        let lastRouteToStartSummary = null;
+        let routeToStartSeq = 0;
         let lightboxPreviousElement = null;
         let arrivalToastTimer = null;
         let completionShownForCurrentRun = false;
@@ -1748,6 +1903,255 @@
                 return t("walk.distanceMeters", { m: Math.round(meters) });
             }
             return t("walk.distanceKm", { km: (meters / 1000).toFixed(2) });
+        }
+
+        // МАРШРУТ ДО НАЧАЛЬНОЙ ТОЧКИ ПРОГУЛКИ (order === 1)
+
+        function getFirstWalkPoint() {
+            const points = activeWalk?.points;
+            if (!Array.isArray(points) || points.length === 0) {
+                return null;
+            }
+            const sorted = [...points].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+            const first = sorted[0];
+            if (
+                !first?.coordinates ||
+                !Number.isFinite(first.coordinates.lat) ||
+                !Number.isFinite(first.coordinates.lng)
+            ) {
+                return null;
+            }
+            return first;
+        }
+
+        function clearRouteToStartLayer() {
+            if (routeToStartLayer && typeof map !== "undefined") {
+                map.removeLayer(routeToStartLayer);
+            }
+            routeToStartLayer = null;
+            lastRoutedCoords = null;
+            lastRouteToStartSummary = null;
+        }
+
+        function syncRouteToStartButtonUi() {
+            if (!routeToStartButton) {
+                return;
+            }
+            routeToStartButton.classList.toggle("is-active", routeToStartActive);
+            routeToStartButton.textContent = routeToStartActive
+                ? t("walk.routeToStartHide")
+                : t("walk.routeToStartButton");
+        }
+
+        function updateExternalMapsLinks() {
+            const firstPoint = getFirstWalkPoint();
+            if (!firstPoint) {
+                return;
+            }
+
+            const destLat = firstPoint.coordinates.lat;
+            const destLng = firstPoint.coordinates.lng;
+            const hasUser = Boolean(
+                lastUserCoords &&
+                Number.isFinite(lastUserCoords.lat) &&
+                Number.isFinite(lastUserCoords.lng)
+            );
+
+            if (linkYandexMaps) {
+                linkYandexMaps.textContent = t("walk.externalYandexMaps");
+                linkYandexMaps.href = hasUser
+                    ? `https://yandex.ru/maps/?rtext=${lastUserCoords.lat},${lastUserCoords.lng}~${destLat},${destLng}&rtt=pd`
+                    : `https://yandex.ru/maps/?pt=${destLng},${destLat}&z=16&l=map`;
+            }
+
+            if (linkAppleMaps) {
+                linkAppleMaps.textContent = t("walk.externalAppleMaps");
+                linkAppleMaps.href = hasUser
+                    ? `https://maps.apple.com/?saddr=${lastUserCoords.lat},${lastUserCoords.lng}&daddr=${destLat},${destLng}&dirflg=w`
+                    : `https://maps.apple.com/?daddr=${destLat},${destLng}&dirflg=w`;
+            }
+
+            if (linkGoogleMaps) {
+                linkGoogleMaps.textContent = t("walk.externalGoogleMaps");
+                linkGoogleMaps.href = hasUser
+                    ? `https://www.google.com/maps/dir/?api=1&origin=${lastUserCoords.lat},${lastUserCoords.lng}&destination=${destLat},${destLng}&travelmode=walking`
+                    : `https://www.google.com/maps/search/?api=1&query=${destLat},${destLng}`;
+            }
+        }
+
+        function renderRouteToStartStatusText() {
+            if (!startRouteStatus) {
+                return;
+            }
+            if (!routeToStartActive) {
+                startRouteStatus.textContent = "";
+                return;
+            }
+            if (!lastRouteToStartSummary) {
+                return;
+            }
+            if (lastRouteToStartSummary.mode === "foot") {
+                startRouteStatus.textContent = t("walk.routeToStartReady", {
+                    distance: formatDistance(lastRouteToStartSummary.distanceMeters),
+                    min: lastRouteToStartSummary.minutes
+                });
+            } else if (lastRouteToStartSummary.mode === "fallback") {
+                startRouteStatus.textContent = t("walk.routeToStartFallback", {
+                    distance: formatDistance(lastRouteToStartSummary.distanceMeters)
+                });
+            }
+        }
+
+        async function updateRouteToStart({ force = false } = {}) {
+            if (!routeToStartActive) {
+                return;
+            }
+
+            const firstPoint = getFirstWalkPoint();
+            if (!firstPoint) {
+                if (startRouteStatus) {
+                    startRouteStatus.textContent = t("walk.routeToStartNoPoint");
+                }
+                return;
+            }
+
+            updateExternalMapsLinks();
+
+            if (!lastUserCoords) {
+                if (startRouteStatus) {
+                    startRouteStatus.textContent = t("walk.routeToStartNeedGps");
+                }
+                if (typeof startLiveGps === "function") {
+                    startLiveGps();
+                }
+                return;
+            }
+
+            const userLat = lastUserCoords.lat;
+            const userLng = lastUserCoords.lng;
+            const destLat = firstPoint.coordinates.lat;
+            const destLng = firstPoint.coordinates.lng;
+
+            if (!force && lastRoutedCoords && routeToStartLayer) {
+                const movedMeters = calculateDistanceMeters(
+                    lastRoutedCoords.lat,
+                    lastRoutedCoords.lng,
+                    userLat,
+                    userLng
+                );
+                if (movedMeters < 25) {
+                    return;
+                }
+            }
+
+            const seq = ++routeToStartSeq;
+            if (startRouteStatus && !lastRouteToStartSummary) {
+                startRouteStatus.textContent = t("walk.routeToStartBuilding");
+            }
+
+            try {
+                const url = `https://router.project-osrm.org/route/v1/foot/${userLng},${userLat};${destLng},${destLat}?overview=full&geometries=geojson`;
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error("OSRM HTTP error");
+                }
+                const data = await response.json();
+                const route = data?.routes?.[0];
+                if (!route?.geometry?.coordinates?.length) {
+                    throw new Error("Empty OSRM geometry");
+                }
+                if (seq !== routeToStartSeq || !routeToStartActive) {
+                    return;
+                }
+
+                const latLngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+                if (routeToStartLayer) {
+                    map.removeLayer(routeToStartLayer);
+                }
+
+                routeToStartLayer = L.polyline(latLngs, {
+                    color: "#ffaa33",
+                    weight: 4,
+                    opacity: 0.92,
+                    dashArray: "8, 8"
+                }).addTo(map);
+
+                lastRoutedCoords = { lat: userLat, lng: userLng };
+                const distanceMeters = Number(route.distance) ||
+                    calculateDistanceMeters(userLat, userLng, destLat, destLng);
+                const minutes = Math.max(
+                    1,
+                    Math.round((Number(route.duration) || distanceMeters / 80) / 60)
+                );
+
+                lastRouteToStartSummary = {
+                    mode: "foot",
+                    distanceMeters,
+                    minutes
+                };
+                renderRouteToStartStatusText();
+            } catch (_) {
+                if (seq !== routeToStartSeq || !routeToStartActive) {
+                    return;
+                }
+
+                if (routeToStartLayer) {
+                    map.removeLayer(routeToStartLayer);
+                }
+
+                routeToStartLayer = L.polyline(
+                    [
+                        [userLat, userLng],
+                        [destLat, destLng]
+                    ],
+                    {
+                        color: "#ffaa33",
+                        weight: 3,
+                        opacity: 0.85,
+                        dashArray: "4, 8"
+                    }
+                ).addTo(map);
+
+                lastRoutedCoords = { lat: userLat, lng: userLng };
+                const straightMeters = calculateDistanceMeters(userLat, userLng, destLat, destLng);
+                lastRouteToStartSummary = {
+                    mode: "fallback",
+                    distanceMeters: straightMeters
+                };
+                renderRouteToStartStatusText();
+            }
+        }
+
+        function initRouteToStartUi() {
+            const firstPoint = getFirstWalkPoint();
+            if (!startRoutePanel) {
+                return;
+            }
+            if (!firstPoint) {
+                startRoutePanel.hidden = true;
+                return;
+            }
+            startRoutePanel.hidden = false;
+            syncRouteToStartButtonUi();
+            updateExternalMapsLinks();
+            renderRouteToStartStatusText();
+        }
+
+        if (routeToStartButton) {
+            routeToStartButton.addEventListener("click", async () => {
+                if (routeToStartActive) {
+                    routeToStartActive = false;
+                    routeToStartSeq++;
+                    clearRouteToStartLayer();
+                    syncRouteToStartButtonUi();
+                    renderRouteToStartStatusText();
+                    return;
+                }
+
+                routeToStartActive = true;
+                syncRouteToStartButtonUi();
+                await updateRouteToStart({ force: true });
+            });
         }
 
         // АНИМАЦИЯ СЕВЕРНОГО СИЯНИЯ И САЛЮТА (~4 СЕК)
@@ -2171,6 +2575,10 @@
                     ? t("walk.locateButtonTracking")
                     : t("walk.locateButton");
             }
+
+            syncRouteToStartButtonUi();
+            updateExternalMapsLinks();
+            renderRouteToStartStatusText();
 
             if (openLanguageGateBtn) {
                 openLanguageGateBtn.setAttribute("aria-label", t("home.changeLanguageLabel"));
@@ -2758,6 +3166,7 @@
         });
 
         updateLanguageUi(activeLang);
+        initRouteToStartUi();
 
         document.title = `${activeWalk.title} — ${t("walk.pageTitleSuffix")}`;
         document.getElementById("route-title").textContent = activeWalk.title;
@@ -3116,6 +3525,11 @@
                 progressStore.reset();
                 completionShownForCurrentRun = false;
                 closeCompletionModal();
+                routeToStartActive = false;
+                routeToStartSeq++;
+                clearRouteToStartLayer();
+                syncRouteToStartButtonUi();
+                renderRouteToStartStatusText();
                 if (walkingRouteLine && fullRouteLatLngs.length > 1) {
                     walkingRouteLine.setLatLngs(fullRouteLatLngs);
                 }
@@ -3277,6 +3691,10 @@
             });
 
             gpsStatus.textContent = t("walk.gpsTracking", { accuracy });
+            updateExternalMapsLinks();
+            if (routeToStartActive) {
+                updateRouteToStart();
+            }
             renderDrawerAndStatuses();
         }
 
@@ -3344,6 +3762,7 @@
             activeWalk = await safeLoadWalk("intro", activeLang);
 
             updateLanguageUi(activeLang);
+            initRouteToStartUi();
             document.title = `${activeWalk.title} — ${t("walk.pageTitleSuffix")}`;
             document.getElementById("route-title").textContent = activeWalk.title;
             document.getElementById("route-description").textContent = activeWalk.description;
