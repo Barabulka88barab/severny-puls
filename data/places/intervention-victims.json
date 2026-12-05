@@ -40,8 +40,8 @@
   "audio": {
     "ru": { "status": "planned", "src": null, "version": 1 },
     "en": { "status": "planned", "src": null, "version": 1 },
-    "zh-CN": { "status": "planned", "src": null, "version": 1 },
-    "hi": { "status": "planned", "src": null, "version": 1 }
+    "zh-CN": { "status": "ready", "src": "audio/chinter.mp3", "version": 1 },
+    "hi": { "status": "ready", "src": "audio/hiinter.mp3", "version": 1 }
   },
   "photos": [
     {

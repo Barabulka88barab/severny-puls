@@ -300,6 +300,111 @@
             border: 1px solid rgba(255,255,255,0.18);
         }
 
+        /* 8.1. АУДИОПЛЕЕР ОСТАНОВКИ */
+
+        .point-audio-player {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 13px 15px;
+            margin-bottom: 18px;
+            border-radius: 18px;
+            background: linear-gradient(
+                145deg,
+                rgba(42, 128, 212, 0.20),
+                rgba(11, 34, 60, 0.65)
+            );
+            border: 1px solid rgba(117, 202, 255, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+        }
+
+        .point-audio-player.is-playing {
+            border-color: rgba(110, 245, 193, 0.55);
+            box-shadow:
+                0 6px 20px rgba(34, 152, 214, 0.22),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        .point-audio-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            color: #bfe6ff;
+        }
+
+        .point-audio-listened-badge {
+            font-size: 11px;
+            font-weight: 650;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(53, 211, 155, 0.18);
+            border: 1px solid rgba(110, 245, 193, 0.38);
+            color: #bdfee3;
+        }
+
+        .point-audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .point-audio-play-btn {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(154, 217, 255, 0.55);
+            background: linear-gradient(135deg, #5ec2ff, #1b6ed6);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+
+        .point-audio-play-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .point-audio-play-btn:active {
+            transform: scale(0.94);
+        }
+
+        .point-audio-timeline {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .point-audio-seek {
+            width: 100%;
+            accent-color: #67d4ff;
+            cursor: pointer;
+            height: 6px;
+        }
+
+        .point-audio-times {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #cbe7ff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .point-audio-error {
+            font-size: 12px;
+            color: #ffb8b8;
+        }
+
         .point-story {
             display: flex;
             flex-direction: column;
@@ -1468,6 +1573,12 @@
             "walk.backHomeButton": "← Вернуться на главную",
             "walk.inDevelopmentSoon": "В разработке, скоро!",
             "walk.audioInDevelopment": "🎧 Аудиогид: в разработке, скоро!",
+            "walk.audioGuideTitle": "🎧 Аудиогид",
+            "walk.audioPlayLabel": "Слушать аудиогид",
+            "walk.audioPauseLabel": "Пауза",
+            "walk.audioSeekLabel": "Позиция воспроизведения",
+            "walk.audioListenedBadge": "✓ Прослушано",
+            "walk.audioLoadError": "Не удалось воспроизвести аудиофайл.",
             "walk.textInDevelopment": "Текст истории для выбранного языка: в разработке, скоро!",
             "walk.drawerTitle": "Остановки",
             "walk.drawerCounter": "{visited} / {total}",
@@ -1598,7 +1709,26 @@
         let completionShownForCurrentRun = false;
         let fxAnimationFrameId = null;
         let fxStopTimeoutId = null;
+        let activeAudioElement = null;
         const galleryCleanups = [];
+        const audioCleanups = [];
+
+        function stopActiveAudio() {
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement = null;
+            }
+        }
+
+        function formatAudioTime(seconds) {
+            if (!Number.isFinite(seconds) || seconds < 0) {
+                return "0:00";
+            }
+            const totalSec = Math.floor(seconds);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${mins}:${String(secs).padStart(2, "0")}`;
+        }
 
         function resolveAssetFromRoutePage(path) {
             if (!path) {
@@ -2436,6 +2566,188 @@
             return gallery;
         }
 
+        function createPointAudioPlayer(point, stopState) {
+            const audioStatus = point.audioBlock?.status || "none";
+            const audioSrc = resolveAssetFromRoutePage(point.audio);
+
+            if (audioStatus === "ready" && audioSrc) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "point-audio-player";
+
+                const header = document.createElement("div");
+                header.className = "point-audio-header";
+
+                const titleSpan = document.createElement("span");
+                titleSpan.textContent = t("walk.audioGuideTitle");
+                header.appendChild(titleSpan);
+
+                const listenedBadge = document.createElement("span");
+                listenedBadge.className = "point-audio-listened-badge";
+                listenedBadge.textContent = t("walk.audioListenedBadge");
+                listenedBadge.hidden = !stopState.audioListened;
+                header.appendChild(listenedBadge);
+
+                const controls = document.createElement("div");
+                controls.className = "point-audio-controls";
+
+                const playBtn = document.createElement("button");
+                playBtn.type = "button";
+                playBtn.className = "point-audio-play-btn";
+                playBtn.textContent = "▶";
+                playBtn.setAttribute("aria-label", t("walk.audioPlayLabel"));
+
+                const timeline = document.createElement("div");
+                timeline.className = "point-audio-timeline";
+
+                const seekInput = document.createElement("input");
+                seekInput.type = "range";
+                seekInput.className = "point-audio-seek";
+                seekInput.min = "0";
+                seekInput.max = "100";
+                seekInput.step = "0.1";
+                seekInput.value = "0";
+                seekInput.setAttribute("aria-label", t("walk.audioSeekLabel"));
+
+                const timesRow = document.createElement("div");
+                timesRow.className = "point-audio-times";
+
+                const currentTimeEl = document.createElement("span");
+                currentTimeEl.textContent = "0:00";
+
+                const durationEl = document.createElement("span");
+                durationEl.textContent = "0:00";
+
+                timesRow.appendChild(currentTimeEl);
+                timesRow.appendChild(durationEl);
+                timeline.appendChild(seekInput);
+                timeline.appendChild(timesRow);
+
+                controls.appendChild(playBtn);
+                controls.appendChild(timeline);
+
+                const errorEl = document.createElement("div");
+                errorEl.className = "point-audio-error";
+                errorEl.hidden = true;
+
+                wrapper.appendChild(header);
+                wrapper.appendChild(controls);
+                wrapper.appendChild(errorEl);
+
+                const audio = new Audio();
+                audio.preload = "metadata";
+                audio.src = audioSrc;
+
+                let isSeeking = false;
+
+                function markAsListened() {
+                    if (!progressStore) {
+                        return;
+                    }
+                    const updated = progressStore.markAudioListened(point.stopId);
+                    if (updated.audioListened) {
+                        listenedBadge.hidden = false;
+                    }
+                }
+
+                playBtn.addEventListener("click", async () => {
+                    errorEl.hidden = true;
+                    if (audio.paused) {
+                        if (activeAudioElement && activeAudioElement !== audio) {
+                            activeAudioElement.pause();
+                        }
+                        activeAudioElement = audio;
+                        try {
+                            await audio.play();
+                        } catch (err) {
+                            console.error("Ошибка запуска аудиогида:", err);
+                            errorEl.textContent = t("walk.audioLoadError");
+                            errorEl.hidden = false;
+                        }
+                    } else {
+                        audio.pause();
+                    }
+                });
+
+                audio.addEventListener("play", () => {
+                    playBtn.textContent = "❚❚";
+                    playBtn.setAttribute("aria-label", t("walk.audioPauseLabel"));
+                    wrapper.classList.add("is-playing");
+                });
+
+                audio.addEventListener("pause", () => {
+                    playBtn.textContent = "▶";
+                    playBtn.setAttribute("aria-label", t("walk.audioPlayLabel"));
+                    wrapper.classList.remove("is-playing");
+                    if (activeAudioElement === audio) {
+                        activeAudioElement = null;
+                    }
+                });
+
+                audio.addEventListener("loadedmetadata", () => {
+                    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                        seekInput.max = String(audio.duration);
+                        durationEl.textContent = formatAudioTime(audio.duration);
+                    }
+                });
+
+                audio.addEventListener("timeupdate", () => {
+                    if (!isSeeking) {
+                        seekInput.value = String(audio.currentTime);
+                    }
+                    currentTimeEl.textContent = formatAudioTime(audio.currentTime);
+
+                    if (
+                        Number.isFinite(audio.duration) &&
+                        audio.duration > 0 &&
+                        audio.currentTime / audio.duration >= 0.8
+                    ) {
+                        markAsListened();
+                    }
+                });
+
+                audio.addEventListener("ended", () => {
+                    markAsListened();
+                    seekInput.value = "0";
+                    currentTimeEl.textContent = "0:00";
+                });
+
+                audio.addEventListener("error", () => {
+                    errorEl.textContent = t("walk.audioLoadError");
+                    errorEl.hidden = false;
+                });
+
+                seekInput.addEventListener("input", () => {
+                    isSeeking = true;
+                    currentTimeEl.textContent = formatAudioTime(Number(seekInput.value));
+                });
+
+                seekInput.addEventListener("change", () => {
+                    audio.currentTime = Number(seekInput.value);
+                    isSeeking = false;
+                });
+
+                audioCleanups.push(() => {
+                    audio.pause();
+                    audio.removeAttribute("src");
+                    audio.load();
+                    if (activeAudioElement === audio) {
+                        activeAudioElement = null;
+                    }
+                });
+
+                return wrapper;
+            }
+
+            if (audioStatus === "planned" || audioStatus === "ready") {
+                const audioBadge = document.createElement("div");
+                audioBadge.className = "point-audio-status";
+                audioBadge.textContent = t("walk.audioInDevelopment");
+                return audioBadge;
+            }
+
+            return null;
+        }
+
         // ИНИЦИАЛИЗАЦИЯ ДАННЫХ И ПРОГРЕССА
 
         activeWalk = await safeLoadWalk("intro", activeLang);
@@ -2653,6 +2965,15 @@
         }
 
         function renderPointCards(walkData, lang) {
+            stopActiveAudio();
+
+            while (audioCleanups.length > 0) {
+                const cleanup = audioCleanups.pop();
+                if (typeof cleanup === "function") {
+                    cleanup();
+                }
+            }
+
             while (galleryCleanups.length > 0) {
                 const cleanup = galleryCleanups.pop();
                 if (typeof cleanup === "function") {
@@ -2719,11 +3040,9 @@
                     content.appendChild(gallery);
                 }
 
-                if (point.audioBlock?.status === "planned") {
-                    const audioBadge = document.createElement("div");
-                    audioBadge.className = "point-audio-status";
-                    audioBadge.textContent = t("walk.audioInDevelopment");
-                    content.appendChild(audioBadge);
+                const audioPlayerEl = createPointAudioPlayer(point, st);
+                if (audioPlayerEl) {
+                    content.appendChild(audioPlayerEl);
                 }
 
                 if (point.fullTextBlock?.status === "ready" && point.fullText) {
@@ -3006,6 +3325,7 @@
         locateButton.addEventListener("click", startLiveGps);
 
         window.addEventListener("beforeunload", () => {
+            stopActiveAudio();
             if (watchId !== null && navigator.geolocation) {
                 navigator.geolocation.clearWatch(watchId);
             }
@@ -3017,6 +3337,7 @@
             if (!newLang) {
                 return;
             }
+            stopActiveAudio();
             setSavedLanguage(newLang);
             activeLang = newLang;
             activeDict = await safeLoadLocale(activeLang);

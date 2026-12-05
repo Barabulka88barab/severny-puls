@@ -151,6 +151,15 @@ export class WalkProgressStore {
         return st;
     }
 
+    markAudioListened(stopId) {
+        const st = this.getStopState(stopId);
+        if (!st.audioListened) {
+            st.audioListened = true;
+            this._save();
+        }
+        return st;
+    }
+
     markArrivalNotified(stopId) {
         const st = this.getStopState(stopId);
         if (st.arrivalNotified) {
