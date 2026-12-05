@@ -69,7 +69,7 @@
         .gps-panel {
             position: relative;
             text-align: center;
-            margin: 12px 0;
+            margin: 14px 0;
             padding: 0;
             background: transparent;
             border: none;
@@ -79,30 +79,70 @@
             -webkit-backdrop-filter: none;
         }
 
-        .gps-button {
-            cursor: pointer;
+        .nav-buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .nav-action-btn {
+            flex: 1 1 220px;
+            max-width: 340px;
+            min-height: 48px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.10);
+            color: #ffffff;
             font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.25;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.15s ease,
+                filter 0.2s ease;
         }
 
-        .gps-button.is-tracking {
-            border-color: rgba(117, 214, 255, 0.75);
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(82, 185, 255, 0.28),
-                    rgba(29, 108, 214, 0.22)
-                );
+        .nav-action-btn:hover {
+            filter: brightness(1.08);
+            border-color: rgba(133, 212, 255, 0.55);
         }
 
-        .gps-button:disabled {
+        .nav-action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .nav-action-btn.is-tracking,
+        .nav-action-btn.is-active {
+            border-color: rgba(117, 214, 255, 0.78);
+            background: linear-gradient(
+                135deg,
+                rgba(82, 185, 255, 0.28),
+                rgba(29, 108, 214, 0.22)
+            );
+            color: #e8f6ff;
+        }
+
+        .nav-action-btn:disabled {
             opacity: 0.6;
             cursor: wait;
         }
 
         .gps-panel .map-note {
-            margin-top: 4px;
+            margin-top: 6px;
             margin-bottom: 0;
-            padding: 3px 0;
+            padding: 2px 0;
             background: transparent;
             border: none;
             border-radius: 0;
@@ -111,63 +151,17 @@
             -webkit-backdrop-filter: none;
         }
 
-        .start-route-panel {
-            margin-top: 12px;
-            padding: 14px 16px;
-            border-radius: 20px;
-            background: linear-gradient(
-                145deg,
-                rgba(255, 168, 52, 0.14),
-                rgba(10, 32, 56, 0.72)
-            );
-            border: 1px solid rgba(255, 189, 92, 0.34);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .start-route-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .route-start-btn {
-            min-height: 40px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 196, 107, 0.55);
-            background: linear-gradient(
-                135deg,
-                rgba(255, 166, 48, 0.28),
-                rgba(219, 114, 20, 0.24)
-            );
-            color: #fff3dc;
-            font-family: inherit;
+        .start-route-status {
+            margin: 4px 0 0;
             font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: filter 0.2s ease, transform 0.15s ease;
-        }
-
-        .route-start-btn:hover {
-            filter: brightness(1.08);
-        }
-
-        .route-start-btn:active {
-            transform: scale(0.97);
-        }
-
-        .route-start-btn.is-active {
-            border-color: rgba(110, 245, 193, 0.65);
-            background: rgba(53, 211, 155, 0.18);
-            color: #c8ffea;
+            line-height: 1.4;
+            color: #ffe3b3;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
         .external-maps-links {
+            margin-top: 8px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -177,11 +171,11 @@
         .external-maps-links a {
             display: inline-flex;
             align-items: center;
-            min-height: 34px;
-            padding: 6px 11px;
+            min-height: 32px;
+            padding: 5px 11px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            background: rgba(255, 255, 255, 0.07);
             text-decoration: none;
             font-size: 12px;
             font-weight: 600;
@@ -192,14 +186,6 @@
         .external-maps-links a:hover {
             background: rgba(117, 202, 255, 0.18);
             border-color: rgba(133, 212, 255, 0.45);
-        }
-
-        .start-route-status {
-            margin: 0;
-            font-size: 13px;
-            line-height: 1.4;
-            color: #ffe8c2;
-            text-align: center;
         }
 
         /* 4. НУМЕРОВАННЫЕ МАРКЕРЫ */
@@ -1178,25 +1164,31 @@
             }
 
             .gps-panel {
-                margin: 10px 0;
+                margin: 12px 0;
                 padding: 0;
             }
 
-            .start-route-panel {
-                padding: 12px;
-                border-radius: 16px;
+            .nav-buttons-row {
+                gap: 8px;
+            }
+
+            .nav-action-btn {
+                flex: 1 1 160px;
+                min-height: 44px;
+                padding: 10px 12px;
+                font-size: 13px;
             }
 
             .map-note {
                 font-size: 12px;
                 line-height: 1.35;
-                margin-top: 2px;
+                margin-top: 4px;
                 margin-bottom: 4px;
                 padding: 2px 0;
             }
 
             .gps-panel .map-note {
-                margin-top: 3px;
+                margin-top: 4px;
                 padding: 2px 0;
             }
 
@@ -1255,7 +1247,7 @@
             .stops-drawer-body,
             .stops-drawer-arrow,
             .stops-progress-fill,
-            .route-start-btn,
+            .nav-action-btn,
             .external-maps-links a {
                 transition: none;
             }
@@ -1489,51 +1481,50 @@
 
             <div class="gps-panel">
 
-                <button
-                    id="locate-button"
-                    class="start-button gps-button"
-                    type="button"
-                >
-                    📍 Включить GPS-навигатор
-                </button>
+                <div class="nav-buttons-row">
+                    <button
+                        id="locate-button"
+                        class="nav-action-btn"
+                        type="button"
+                    >
+                        📍 Включить GPS-навигатор
+                    </button>
+
+                    <button
+                        id="route-to-start-button"
+                        class="nav-action-btn"
+                        type="button"
+                        hidden
+                    >
+                        🧭 Маршрут до старта
+                    </button>
+                </div>
 
                 <p id="gps-status" class="map-note">
                     Нажми кнопку, чтобы включить слежение и подсказки по маршруту.
                 </p>
 
-                <div id="start-route-panel" class="start-route-panel" hidden>
-                    <div class="start-route-actions">
-                        <button
-                            id="route-to-start-button"
-                            class="route-start-btn"
-                            type="button"
-                        >
-                            🧭 Маршрут до старта
-                        </button>
+                <p id="start-route-status" class="start-route-status" aria-live="polite"></p>
 
-                        <div id="external-maps-links" class="external-maps-links">
-                            <a
-                                id="link-yandex-maps"
-                                href="#"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >Яндекс Карты</a>
-                            <a
-                                id="link-apple-maps"
-                                href="#"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >Apple Maps</a>
-                            <a
-                                id="link-google-maps"
-                                href="#"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >Google Maps</a>
-                        </div>
-                    </div>
-
-                    <p id="start-route-status" class="start-route-status" aria-live="polite"></p>
+                <div id="external-maps-links" class="external-maps-links" hidden>
+                    <a
+                        id="link-yandex-maps"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Яндекс Карты</a>
+                    <a
+                        id="link-apple-maps"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Apple Maps</a>
+                    <a
+                        id="link-google-maps"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Google Maps</a>
                 </div>
 
             </div>
@@ -1744,7 +1735,7 @@
             "walk.btnOpenPostcard": "✨ Открытка и итоги",
             "walk.postcardBadge": "ПАМЯТНАЯ ОТКРЫТКА · МУРМАНСК",
             "walk.postcardTitleFull": "Маршрут пройден!",
-            "postcardTitlePartial": "Итоги прогулки",
+            "walk.postcardTitlePartial": "Итоги прогулки",
             "walk.postcardSubtitleFull": "Вы прошли все остановки ознакомительного маршрута за Полярным кругом.",
             "walk.postcardSubtitlePartial": "Частичное прохождение — вы можете продолжить или сохранить текущую открытку.",
             "walk.postcardStatVisited": "Посещено: {visited} из {total}",
@@ -1765,9 +1756,9 @@
         const locateButton = document.getElementById("locate-button");
         const gpsStatus = document.getElementById("gps-status");
 
-        const startRoutePanel = document.getElementById("start-route-panel");
         const routeToStartButton = document.getElementById("route-to-start-button");
         const startRouteStatus = document.getElementById("start-route-status");
+        const externalMapsLinks = document.getElementById("external-maps-links");
         const linkYandexMaps = document.getElementById("link-yandex-maps");
         const linkAppleMaps = document.getElementById("link-apple-maps");
         const linkGoogleMaps = document.getElementById("link-google-maps");
@@ -1946,7 +1937,14 @@
         function updateExternalMapsLinks() {
             const firstPoint = getFirstWalkPoint();
             if (!firstPoint) {
+                if (externalMapsLinks) {
+                    externalMapsLinks.hidden = true;
+                }
                 return;
+            }
+
+            if (externalMapsLinks) {
+                externalMapsLinks.hidden = false;
             }
 
             const destLat = firstPoint.coordinates.lat;
@@ -2124,14 +2122,17 @@
 
         function initRouteToStartUi() {
             const firstPoint = getFirstWalkPoint();
-            if (!startRoutePanel) {
+            if (!routeToStartButton) {
                 return;
             }
             if (!firstPoint) {
-                startRoutePanel.hidden = true;
+                routeToStartButton.hidden = true;
+                if (externalMapsLinks) {
+                    externalMapsLinks.hidden = true;
+                }
                 return;
             }
-            startRoutePanel.hidden = false;
+            routeToStartButton.hidden = false;
             syncRouteToStartButtonUi();
             updateExternalMapsLinks();
             renderRouteToStartStatusText();
@@ -3800,3 +3801,6 @@
 
 </body>
 </html>
+```[cite: 1]
+
+Заменяй `routes/intro.html`, пушь на GitHub Pages и смотри, как теперь выглядят кнопки рядом друг с другом и ссылки на карты под ними[cite: 1].
