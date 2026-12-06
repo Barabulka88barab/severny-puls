@@ -188,6 +188,50 @@
             border-color: rgba(133, 212, 255, 0.45);
         }
 
+        /* ЧИСТОЕ ЛИЦО ЖИВОТНОГО БЕЗ ПОДЛОЖКИ И ОБВОДКИ + СЛЕДЫ ЛАПОК НА КАРТЕ */
+
+        .animal-user-marker {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .animal-face-cutout {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 21%;
+            transform: scale(1.48);
+            transform-origin: 50% 23%;
+            display: block;
+            pointer-events: none;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+        }
+
+        .paw-print-marker {
+            background: transparent !important;
+            border: none !important;
+            pointer-events: none;
+        }
+
+        .paw-print-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+        }
+
+        .paw-print-inner svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         /* 4. НУМЕРОВАННЫЕ МАРКЕРЫ */
 
         .numbered-map-marker {
@@ -330,35 +374,68 @@
             margin-bottom: 0;
         }
 
-        .point-status-pill {
+        .point-top-actions {
             display: inline-flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+        }
+
+        /* Прозрачные кнопки в стиле мини-блока названия точки */
+        .point-mini-action-btn {
+            display: inline-block;
             font-size: 11px;
-            font-weight: 650;
-            padding: 5px 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 5px 12px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.08);
-            color: #e4f2ff;
+            background: transparent;
+            border: 1px solid rgba(115, 214, 180, 0.45);
+            color: #7ef2c8;
+            font-family: inherit;
+            line-height: 1.25;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
         }
 
-        .point-status-pill.is-visited {
-            background: rgba(53, 211, 155, 0.16);
-            border-color: rgba(110, 245, 193, 0.36);
-            color: #bdfee3;
+        .point-mini-action-btn:hover {
+            background: rgba(115, 214, 180, 0.12);
+            border-color: rgba(115, 214, 180, 0.78);
         }
 
-        .point-status-pill.is-skipped {
-            background: rgba(165, 184, 204, 0.14);
-            border-color: rgba(185, 204, 224, 0.28);
-            color: #cfdbe8;
+        .point-mini-action-btn:active {
+            transform: scale(0.97);
         }
 
-        .point-status-pill.is-next {
-            background: rgba(89, 179, 255, 0.20);
-            border-color: rgba(135, 208, 255, 0.45);
-            color: #cbeaff;
+        .point-mini-action-btn.is-active-state {
+            background: rgba(115, 214, 180, 0.16);
+            border-color: rgba(150, 245, 210, 0.85);
+            color: #b7ffea;
+        }
+
+        /* Заголовок точки: при свёрнутой карточке кликабелен для разворачивания */
+        .point-card-title {
+            margin: 0;
+        }
+
+        .point-card-title.is-expandable {
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .point-card-title.is-expandable:hover {
+            opacity: 0.86;
+        }
+
+        /* Свёрнутый вид карточки: остаётся только название точки */
+        .route-card.is-collapsed .point-card-top,
+        .route-card.is-collapsed .point-collapsible-body {
+            display: none !important;
+        }
+
+        .route-card.is-collapsed .route-content {
+            padding: 16px 20px;
         }
 
         .point-short-description {
@@ -366,6 +443,7 @@
             font-size: 14px;
             line-height: 1.45;
             font-weight: 500;
+            margin-top: 10px;
             margin-bottom: 12px;
         }
 
@@ -573,34 +651,6 @@
             color: #d7ecff;
             background: rgba(255,255,255,0.07);
             border: 1px dashed rgba(255,255,255,0.25);
-        }
-
-        .point-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .point-action-btn {
-            min-height: 36px;
-            padding: 7px 13px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .point-action-btn.is-primary {
-            background: rgba(53, 211, 155, 0.18);
-            border-color: rgba(114, 245, 194, 0.38);
-            color: #c6ffe7;
         }
 
         /* 9. ФОТОГАЛЕРЕИ ОСТАНОВОК (СВАЙП + ТОЧКИ, БЕЗ СТРЕЛОК) */
@@ -1269,7 +1319,8 @@
             .nav-action-btn,
             .external-maps-links a,
             .point-text-toggle,
-            .point-text-chevron {
+            .point-text-chevron,
+            .point-mini-action-btn {
                 transition: none;
             }
         }
@@ -1771,6 +1822,104 @@
             "walk.postcardShareText": "Северный пульс · {walkTitle}: посещено {visited} из {total} остановок (пропущено: {skipped})."
         };
 
+        // ЖЁСТКАЯ ПРИВЯЗКА К ЛОКАЛИЗАЦИИ:
+        // ru -> белый медведь (ru.png), бело-голубые лапы, 5 пальцев, маленькие когти
+        // en -> хаски (en.png), серые лапы, 4 пальца, маленькие когти
+        // zh-CN -> панда (zh-cn.png), чёрные лапы, 4 пальца, без когтей
+        // hi -> тигр (hi.png), рыжие лапы, 4 пальца, маленькие когти
+        const ANIMAL_PROFILES = {
+            ru: {
+                code: "ru",
+                imageSrc: "../images/animals/ru.png",
+                pawColor: "#074d66",
+                label: {
+                    ru: "Белый медведь",
+                    en: "Polar Bear",
+                    "zh-CN": "北极熊",
+                    hi: "ध्रुवीय भालू"
+                },
+                pawSvg: `<svg viewBox="0 0 52 54" aria-hidden="true">
+                    <path d="M9.2 15.5 L8.0 9.5 L11.2 14.8 Z" fill="#dff3ff"/>
+                    <path d="M16.2 12.2 L16.0 5.8 L18.6 11.6 Z" fill="#dff3ff"/>
+                    <path d="M25.5 11.4 L25.8 4.8 L28.0 11.4 Z" fill="#dff3ff"/>
+                    <path d="M34.2 12.6 L35.8 6.4 L36.6 13.4 Z" fill="#dff3ff"/>
+                    <path d="M41.5 16.2 L44.2 10.6 L43.4 17.4 Z" fill="#dff3ff"/>
+                    <ellipse cx="9.6" cy="20.2" rx="3.5" ry="4.4" transform="rotate(-18 9.6 20.2)" fill="#074d66"/>
+                    <ellipse cx="16.6" cy="16.6" rx="3.8" ry="4.9" transform="rotate(-9 16.6 16.6)" fill="#074d66"/>
+                    <ellipse cx="25.8" cy="15.8" rx="4.0" ry="5.1" fill="#074d66"/>
+                    <ellipse cx="34.6" cy="17.2" rx="3.8" ry="4.9" transform="rotate(9 34.6 17.2)" fill="#074d66"/>
+                    <ellipse cx="41.8" cy="21.0" rx="3.4" ry="4.3" transform="rotate(18 41.8 21.0)" fill="#074d66"/>
+                    <path d="M26 24.0 C15.8 24.0 10.6 30.2 11.6 39.2 C12.2 44.2 17.8 45.8 26 43.8 C34.2 45.8 39.8 44.2 40.4 39.2 C41.4 30.2 36.2 24.0 26 24.0 Z" fill="#074d66"/>
+                </svg>`
+            },
+            en: {
+                code: "en",
+                imageSrc: "../images/animals/en.png",
+                pawColor: "#48585e",
+                label: {
+                    ru: "Хаски",
+                    en: "Husky",
+                    "zh-CN": "哈士奇",
+                    hi: "हस्की"
+                },
+                pawSvg: `<svg viewBox="0 0 48 52" aria-hidden="true">
+                    <path d="M10.2 14.2 L9.0 7.6 L12.2 13.4 Z" fill="#aeb8c4"/>
+                    <path d="M18.8 11.8 L18.8 4.8 L21.2 11.2 Z" fill="#aeb8c4"/>
+                    <path d="M27.8 12.0 L29.2 5.2 L30.0 12.4 Z" fill="#aeb8c4"/>
+                    <path d="M35.8 15.0 L38.4 9.0 L37.6 16.0 Z" fill="#aeb8c4"/>
+                    <ellipse cx="10.6" cy="19.2" rx="3.9" ry="5.4" transform="rotate(-16 10.6 19.2)" fill="#48585e"/>
+                    <ellipse cx="19.0" cy="16.2" rx="4.2" ry="6.0" transform="rotate(-5 19.0 16.2)" fill="#48585e"/>
+                    <ellipse cx="28.0" cy="16.6" rx="4.2" ry="6.0" transform="rotate(6 28.0 16.6)" fill="#48585e"/>
+                    <ellipse cx="36.0" cy="20.0" rx="3.8" ry="5.3" transform="rotate(17 36.0 20.0)" fill="#48585e"/>
+                    <path d="M24 24.2 C16.0 24.2 11.2 30.0 11.8 38.0 C12.3 43.0 17.5 44.4 24 42.4 C30.5 44.4 35.7 43.0 36.2 38.0 C36.8 30.0 32.0 24.2 24 24.2 Z" fill="#48585e"/>
+                </svg>`
+            },
+            "zh-CN": {
+                code: "zh-CN",
+                imageSrc: "../images/animals/zh-cn.png",
+                pawColor: "#23272e",
+                label: {
+                    ru: "Панда",
+                    en: "Panda",
+                    "zh-CN": "熊猫",
+                    hi: "पांडा"
+                },
+                pawSvg: `<svg viewBox="0 0 48 52" aria-hidden="true">
+                    <ellipse cx="11.2" cy="18.5" rx="4.5" ry="4.9" transform="rotate(-12 11.2 18.5)" fill="#23272e"/>
+                    <ellipse cx="19.2" cy="15.4" rx="4.8" ry="5.3" transform="rotate(-4 19.2 15.4)" fill="#23272e"/>
+                    <ellipse cx="28.0" cy="15.6" rx="4.8" ry="5.3" transform="rotate(5 28.0 15.6)" fill="#23272e"/>
+                    <ellipse cx="35.8" cy="18.8" rx="4.4" ry="4.8" transform="rotate(14 35.8 18.8)" fill="#23272e"/>
+                    <path d="M24 23.2 C15.0 23.2 10.6 29.0 11.5 37.4 C12.1 42.4 16.9 44.0 24 42.2 C31.1 44.0 35.9 42.4 36.5 37.4 C37.4 29.0 33.0 23.2 24 23.2 Z" fill="#23272e"/>
+                </svg>`
+            },
+            hi: {
+                code: "hi",
+                imageSrc: "../images/animals/hi.png",
+                pawColor: "#e07a38",
+                label: {
+                    ru: "Тигр",
+                    en: "Tiger",
+                    "zh-CN": "老虎",
+                    hi: "बाघ"
+                },
+                pawSvg: `<svg viewBox="0 0 48 52" aria-hidden="true">
+                    <path d="M10.0 14.5 L8.8 8.2 L12.0 13.6 Z" fill="#f5b07a"/>
+                    <path d="M18.6 11.6 L18.6 5.0 L21.0 11.0 Z" fill="#f5b07a"/>
+                    <path d="M27.8 11.8 L29.2 5.4 L30.0 12.2 Z" fill="#f5b07a"/>
+                    <path d="M36.2 14.8 L38.6 9.0 L37.8 15.8 Z" fill="#f5b07a"/>
+                    <ellipse cx="10.4" cy="19.2" rx="4.4" ry="5.4" transform="rotate(-16 10.4 19.2)" fill="#e07a38"/>
+                    <ellipse cx="19.0" cy="15.8" rx="4.9" ry="6.0" transform="rotate(-5 19.0 15.8)" fill="#e07a38"/>
+                    <ellipse cx="28.2" cy="16.0" rx="4.9" ry="6.0" transform="rotate(6 28.2 16.0)" fill="#e07a38"/>
+                    <ellipse cx="36.6" cy="19.6" rx="4.3" ry="5.3" transform="rotate(17 36.6 19.6)" fill="#e07a38"/>
+                    <path d="M24 23.8 C14.5 23.8 9.8 29.6 10.8 38.2 C11.4 43.2 16.8 44.6 24 42.6 C31.2 44.6 36.6 43.2 37.2 38.2 C38.2 29.6 33.5 23.8 24 23.8 Z" fill="#e07a38"/>
+                </svg>`
+            }
+        };
+
+        function resolveActiveAnimalId(lang = activeLang) {
+            return ANIMAL_PROFILES[lang] ? lang : "ru";
+        }
+
         const languageGate = document.getElementById("language-gate");
         const openLanguageGateBtn = document.getElementById("open-language-gate");
         const currentLangBadge = document.getElementById("current-lang-badge");
@@ -1867,8 +2016,10 @@
         let hasCenteredOnUser = false;
         let lastRouteMetrics = null;
         let fullRouteLatLngs = [];
-        let walkingRouteLine = null;
-        let routeToStartLayer = null;
+        let activeWalkingLatLngs = [];
+        let startRouteLatLngs = [];
+        let walkingPawsLayerGroup = null;
+        let startPawsLayerGroup = null;
         let routeToStartActive = false;
         let lastRoutedCoords = null;
         let lastRouteToStartSummary = null;
@@ -1879,6 +2030,9 @@
         let fxAnimationFrameId = null;
         let fxStopTimeoutId = null;
         let activeAudioElement = null;
+
+        // Хранит свёрнутые пользователем карточки (остаётся только название точки)
+        const collapsedStopIds = new Set();
         const expandedStopIds = new Set();
         const galleryCleanups = [];
         const audioCleanups = [];
@@ -1920,6 +2074,153 @@
             return t("walk.distanceKm", { km: (meters / 1000).toFixed(2) });
         }
 
+        // МАСШТАБИРОВАНИЕ МОРДОЧКИ БЕЗ ПОДЛОЖКИ И СЛЕДОВ ЛАПОК
+
+        function getMapScaleMetrics(currentMap) {
+            const zoom = typeof currentMap?.getZoom === "function" ? currentMap.getZoom() : 15;
+            const factor = Math.max(0.68, Math.min(1.38, 1 + (zoom - 15) * 0.11));
+            const markerSize = Math.round(42 * factor);
+            const pawSize = Math.round(22 * factor);
+            const lateralOffsetPx = Math.round(6.8 * factor);
+            const stepDistanceMeters = Math.max(12, Math.round(24 / factor));
+            return {
+                zoom,
+                factor,
+                markerSize,
+                pawSize,
+                lateralOffsetPx,
+                stepDistanceMeters
+            };
+        }
+
+        function buildAnimalMarkerIcon(animalId, currentMap) {
+            const profile = ANIMAL_PROFILES[animalId] || ANIMAL_PROFILES.ru;
+            const { markerSize } = getMapScaleMetrics(currentMap);
+            const altName = profile.label[activeLang] || profile.label.ru;
+            return L.divIcon({
+                className: "animal-user-marker",
+                html: `<img class="animal-face-cutout" src="${profile.imageSrc}" alt="${altName}">`,
+                iconSize: [markerSize, markerSize],
+                iconAnchor: [Math.round(markerSize / 2), Math.round(markerSize / 2)],
+                popupAnchor: [0, -Math.round(markerSize / 2) - 2]
+            });
+        }
+
+        function computeBearingDeg(currentMap, lat1, lng1, lat2, lng2) {
+            if (currentMap && typeof currentMap.latLngToLayerPoint === "function") {
+                const p1 = currentMap.latLngToLayerPoint([lat1, lng1]);
+                const p2 = currentMap.latLngToLayerPoint([lat2, lng2]);
+                const dx = p2.x - p1.x;
+                const dy = p2.y - p1.y;
+                if (Math.hypot(dx, dy) > 0.001) {
+                    return (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+                }
+            }
+            const toRad = (deg) => (deg * Math.PI) / 180;
+            const dLon = toRad(lng2 - lng1);
+            const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+            const x =
+                Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+                Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+            return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+        }
+
+        function renderPawPrintsAlongLatLngs(targetGroup, latLngs, currentMap, options = {}) {
+            if (!targetGroup || !currentMap) {
+                return;
+            }
+            targetGroup.clearLayers();
+
+            if (!Array.isArray(latLngs) || latLngs.length < 2) {
+                return;
+            }
+
+            const animalId = resolveActiveAnimalId(activeLang);
+            const profile = ANIMAL_PROFILES[animalId] || ANIMAL_PROFILES.ru;
+            const { pawSize, lateralOffsetPx, stepDistanceMeters } = getMapScaleMetrics(currentMap);
+            const pawSvg = profile.pawSvg;
+
+            let accumulated = 0;
+            let stepIndex = 0;
+
+            for (let i = 0; i < latLngs.length - 1; i++) {
+                const [latA, lngA] = latLngs[i];
+                const [latB, lngB] = latLngs[i + 1];
+                const segMeters = calculateDistanceMeters(latA, lngA, latB, lngB);
+
+                if (!Number.isFinite(segMeters) || segMeters < 0.5) {
+                    continue;
+                }
+
+                const bearingDeg = computeBearingDeg(currentMap, latA, lngA, latB, lngB);
+                const rad = (bearingDeg * Math.PI) / 180;
+                const perpX = Math.cos(rad);
+                const perpY = Math.sin(rad);
+
+                let cursorMeters = stepDistanceMeters - accumulated;
+                while (cursorMeters <= segMeters) {
+                    const tRatio = cursorMeters / segMeters;
+                    const pLat = latA + (latB - latA) * tRatio;
+                    const pLng = lngA + (lngB - lngA) * tRatio;
+
+                    const side = stepIndex % 2 === 0 ? -1 : 1;
+                    const basePt = currentMap.latLngToLayerPoint([pLat, pLng]);
+                    const shiftedPt = L.point(
+                        basePt.x + perpX * lateralOffsetPx * side,
+                        basePt.y + perpY * lateralOffsetPx * side
+                    );
+                    const shiftedLatLng = currentMap.layerPointToLatLng(shiftedPt);
+
+                    const pawIcon = L.divIcon({
+                        className: "paw-print-marker",
+                        html: `<div class="paw-print-inner" style="transform: rotate(${bearingDeg.toFixed(1)}deg); opacity: ${options.opacity ?? 0.95};">${pawSvg}</div>`,
+                        iconSize: [pawSize, pawSize],
+                        iconAnchor: [Math.round(pawSize / 2), Math.round(pawSize / 2)]
+                    });
+
+                    L.marker(shiftedLatLng, {
+                        icon: pawIcon,
+                        interactive: false,
+                        zIndexOffset: options.zIndexOffset ?? 400
+                    }).addTo(targetGroup);
+
+                    stepIndex++;
+                    cursorMeters += stepDistanceMeters;
+                }
+
+                accumulated = segMeters - (cursorMeters - stepDistanceMeters);
+            }
+        }
+
+        function refreshAllMapAnimalVisuals() {
+            if (typeof map === "undefined") {
+                return;
+            }
+            const animalId = resolveActiveAnimalId(activeLang);
+
+            if (typeof userMarker !== "undefined" && userMarker && lastUserCoords) {
+                userMarker.setIcon(buildAnimalMarkerIcon(animalId, map));
+            }
+
+            if (walkingPawsLayerGroup) {
+                renderPawPrintsAlongLatLngs(walkingPawsLayerGroup, activeWalkingLatLngs, map, {
+                    opacity: 0.95,
+                    zIndexOffset: 420
+                });
+            }
+
+            if (startPawsLayerGroup) {
+                if (routeToStartActive && startRouteLatLngs.length >= 2) {
+                    renderPawPrintsAlongLatLngs(startPawsLayerGroup, startRouteLatLngs, map, {
+                        opacity: 0.96,
+                        zIndexOffset: 460
+                    });
+                } else {
+                    startPawsLayerGroup.clearLayers();
+                }
+            }
+        }
+
         // МАРШРУТ ДО НАЧАЛЬНОЙ ТОЧКИ ПРОГУЛКИ (order === 1)
 
         function getFirstWalkPoint() {
@@ -1928,7 +2229,7 @@
                 return null;
             }
             const sorted = [...points].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-            const first = sorted[0];
+            const first = sorted.find((pt) => pt.order === 1) || sorted[0];
             if (
                 !first?.coordinates ||
                 !Number.isFinite(first.coordinates.lat) ||
@@ -1940,10 +2241,10 @@
         }
 
         function clearRouteToStartLayer() {
-            if (routeToStartLayer && typeof map !== "undefined") {
-                map.removeLayer(routeToStartLayer);
+            startRouteLatLngs = [];
+            if (startPawsLayerGroup) {
+                startPawsLayerGroup.clearLayers();
             }
-            routeToStartLayer = null;
             lastRoutedCoords = null;
             lastRouteToStartSummary = null;
         }
@@ -2024,7 +2325,22 @@
             }
         }
 
-        async function updateRouteToStart({ force = false } = {}) {
+        function fitMapToStartRoute(userLat, userLng, destLat, destLng) {
+            if (typeof map === "undefined" || !Array.isArray(startRouteLatLngs) || startRouteLatLngs.length < 2) {
+                return;
+            }
+            try {
+                const bounds = L.latLngBounds(startRouteLatLngs).extend([
+                    [userLat, userLng],
+                    [destLat, destLng]
+                ]);
+                map.fitBounds(bounds, { padding: [42, 42], maxZoom: 16 });
+            } catch (_) {
+                // Игнорируем ошибку границ, если слой ещё не готов
+            }
+        }
+
+        async function updateRouteToStart({ force = false, fitView = false } = {}) {
             if (!routeToStartActive) {
                 return;
             }
@@ -2054,7 +2370,7 @@
             const destLat = firstPoint.coordinates.lat;
             const destLng = firstPoint.coordinates.lng;
 
-            if (!force && lastRoutedCoords && routeToStartLayer) {
+            if (!force && lastRoutedCoords && startRouteLatLngs.length >= 2) {
                 const movedMeters = calculateDistanceMeters(
                     lastRoutedCoords.lat,
                     lastRoutedCoords.lng,
@@ -2062,6 +2378,9 @@
                     userLng
                 );
                 if (movedMeters < 25) {
+                    if (fitView) {
+                        fitMapToStartRoute(userLat, userLng, destLat, destLng);
+                    }
                     return;
                 }
             }
@@ -2071,9 +2390,14 @@
                 startRouteStatus.textContent = t("walk.routeToStartBuilding");
             }
 
+            const controller = new AbortController();
+            const timeoutId = window.setTimeout(() => controller.abort(), 7500);
+
             try {
                 const url = `https://router.project-osrm.org/route/v1/foot/${userLng},${userLat};${destLng},${destLat}?overview=full&geometries=geojson`;
-                const response = await fetch(url);
+                const response = await fetch(url, { signal: controller.signal });
+                window.clearTimeout(timeoutId);
+
                 if (!response.ok) {
                     throw new Error("OSRM HTTP error");
                 }
@@ -2086,17 +2410,8 @@
                     return;
                 }
 
-                const latLngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
-                if (routeToStartLayer) {
-                    map.removeLayer(routeToStartLayer);
-                }
-
-                routeToStartLayer = L.polyline(latLngs, {
-                    color: "#ffaa33",
-                    weight: 4,
-                    opacity: 0.92,
-                    dashArray: "8, 8"
-                }).addTo(map);
+                startRouteLatLngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+                refreshAllMapAnimalVisuals();
 
                 lastRoutedCoords = { lat: userLat, lng: userLng };
                 const distanceMeters = Number(route.distance) ||
@@ -2112,27 +2427,20 @@
                     minutes
                 };
                 renderRouteToStartStatusText();
+                if (fitView) {
+                    fitMapToStartRoute(userLat, userLng, destLat, destLng);
+                }
             } catch (_) {
+                window.clearTimeout(timeoutId);
                 if (seq !== routeToStartSeq || !routeToStartActive) {
                     return;
                 }
 
-                if (routeToStartLayer) {
-                    map.removeLayer(routeToStartLayer);
-                }
-
-                routeToStartLayer = L.polyline(
-                    [
-                        [userLat, userLng],
-                        [destLat, destLng]
-                    ],
-                    {
-                        color: "#ffaa33",
-                        weight: 3,
-                        opacity: 0.85,
-                        dashArray: "4, 8"
-                    }
-                ).addTo(map);
+                startRouteLatLngs = [
+                    [userLat, userLng],
+                    [destLat, destLng]
+                ];
+                refreshAllMapAnimalVisuals();
 
                 lastRoutedCoords = { lat: userLat, lng: userLng };
                 const straightMeters = calculateDistanceMeters(userLat, userLng, destLat, destLng);
@@ -2141,6 +2449,9 @@
                     distanceMeters: straightMeters
                 };
                 renderRouteToStartStatusText();
+                if (fitView) {
+                    fitMapToStartRoute(userLat, userLng, destLat, destLng);
+                }
             }
         }
 
@@ -2175,7 +2486,7 @@
 
                 routeToStartActive = true;
                 syncRouteToStartButtonUi();
-                await updateRouteToStart({ force: true });
+                await updateRouteToStart({ force: true, fitView: true });
             });
         }
 
@@ -3196,7 +3507,7 @@
         document.getElementById("route-title").textContent = activeWalk.title;
         document.getElementById("route-description").textContent = activeWalk.description;
 
-        // КАРТА И МАРКЕРЫ
+        // КАРТА, МАРКЕРЫ И СЛЕДЫ ЛАПОК
 
         const mapCenter =
             Array.isArray(activeWalk.mapDefaults?.center) &&
@@ -3216,6 +3527,13 @@
                 '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
             maxZoom: 19
         }).addTo(map);
+
+        walkingPawsLayerGroup = L.layerGroup().addTo(map);
+        startPawsLayerGroup = L.layerGroup().addTo(map);
+
+        map.on("zoomend", () => {
+            refreshAllMapAnimalVisuals();
+        });
 
         const markersByStopId = new Map();
 
@@ -3360,6 +3678,7 @@
                 openBtn.className = "drawer-mini-btn";
                 openBtn.textContent = t("walk.btnOpenStop");
                 openBtn.addEventListener("click", () => {
+                    collapsedStopIds.delete(point.stopId);
                     expandedStopIds.add(point.stopId);
                     progressStore.markTextRead(point.stopId);
                     toggleDrawer(false);
@@ -3374,7 +3693,13 @@
                     ? t("walk.btnUnmarkVisited")
                     : t("walk.btnMarkVisited");
                 visitBtn.addEventListener("click", () => {
+                    const nextVisited = st.visitStatus !== "visited";
                     progressStore.toggleVisited(point.stopId);
+                    if (nextVisited) {
+                        collapsedStopIds.add(point.stopId);
+                    } else {
+                        collapsedStopIds.delete(point.stopId);
+                    }
                     syncAllProgressViews({ allowCompletionModal: true });
                 });
 
@@ -3385,7 +3710,13 @@
                     ? t("walk.btnUnskip")
                     : t("walk.btnSkip");
                 skipBtn.addEventListener("click", () => {
+                    const nextSkipped = st.visitStatus !== "skipped";
                     progressStore.markSkipped(point.stopId);
+                    if (nextSkipped) {
+                        collapsedStopIds.add(point.stopId);
+                    } else {
+                        collapsedStopIds.delete(point.stopId);
+                    }
                     syncAllProgressViews({ allowCompletionModal: true });
                 });
 
@@ -3423,15 +3754,21 @@
             sortedPoints.forEach((point) => {
                 const st = progressStore.getStopState(point.stopId);
                 const isNext = point.stopId === nextStopId;
+                const isCollapsed = collapsedStopIds.has(point.stopId);
                 const isTextExpanded = expandedStopIds.has(point.stopId);
 
                 const article = document.createElement("article");
-                article.className = `route-card ${isNext ? "is-next-target" : ""}`.trim();
+                article.className = [
+                    "route-card",
+                    isNext ? "is-next-target" : "",
+                    isCollapsed ? "is-collapsed" : ""
+                ].filter(Boolean).join(" ");
                 article.id = `card-${point.stopId}`;
 
                 const content = document.createElement("div");
                 content.className = "route-content";
 
+                // Верхняя строка: бейдж точки + прозрачные кнопки «✓ Отметить посещённой» и «Пропустить»
                 const cardTop = document.createElement("div");
                 cardTop.className = "point-card-top";
 
@@ -3441,26 +3778,66 @@
                     order: String(point.order).padStart(2, "0")
                 });
 
-                const statusPill = document.createElement("span");
-                statusPill.className = "point-status-pill";
-                if (st.visitStatus === "visited") {
-                    statusPill.classList.add("is-visited");
-                    statusPill.textContent = t("walk.statusVisited");
-                } else if (st.visitStatus === "skipped") {
-                    statusPill.classList.add("is-skipped");
-                    statusPill.textContent = t("walk.statusSkipped");
-                } else if (isNext) {
-                    statusPill.classList.add("is-next");
-                    statusPill.textContent = `${t("walk.statusNextBadge")} · ${t("walk.statusNotVisited")}`;
-                } else {
-                    statusPill.textContent = t("walk.statusNotVisited");
-                }
+                const topActions = document.createElement("div");
+                topActions.className = "point-top-actions";
+
+                const visitBtn = document.createElement("button");
+                visitBtn.type = "button";
+                visitBtn.className = `point-mini-action-btn ${st.visitStatus === "visited" ? "is-active-state" : ""}`.trim();
+                visitBtn.textContent = st.visitStatus === "visited"
+                    ? t("walk.btnUnmarkVisited")
+                    : t("walk.btnMarkVisited");
+                visitBtn.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    const willBeVisited = st.visitStatus !== "visited";
+                    progressStore.markTextRead(point.stopId);
+                    progressStore.toggleVisited(point.stopId);
+                    if (willBeVisited) {
+                        collapsedStopIds.add(point.stopId);
+                    } else {
+                        collapsedStopIds.delete(point.stopId);
+                    }
+                    syncAllProgressViews({ allowCompletionModal: true });
+                });
+
+                const skipBtn = document.createElement("button");
+                skipBtn.type = "button";
+                skipBtn.className = `point-mini-action-btn ${st.visitStatus === "skipped" ? "is-active-state" : ""}`.trim();
+                skipBtn.textContent = st.visitStatus === "skipped"
+                    ? t("walk.btnUnskip")
+                    : t("walk.btnSkip");
+                skipBtn.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    const willBeSkipped = st.visitStatus !== "skipped";
+                    progressStore.markSkipped(point.stopId);
+                    if (willBeSkipped) {
+                        collapsedStopIds.add(point.stopId);
+                    } else {
+                        collapsedStopIds.delete(point.stopId);
+                    }
+                    syncAllProgressViews({ allowCompletionModal: true });
+                });
+
+                topActions.appendChild(visitBtn);
+                topActions.appendChild(skipBtn);
 
                 cardTop.appendChild(label);
-                cardTop.appendChild(statusPill);
+                cardTop.appendChild(topActions);
 
+                // Название точки: при свёрнутой карточке клик разворачивает её обратно
                 const title = document.createElement("h3");
+                title.className = `point-card-title ${isCollapsed ? "is-expandable" : ""}`.trim();
                 title.textContent = point.title;
+                if (isCollapsed) {
+                    title.addEventListener("click", () => {
+                        collapsedStopIds.delete(point.stopId);
+                        syncAllProgressViews({ allowCompletionModal: false });
+                    });
+                }
+
+                // Сворачиваемое содержимое карточки
+                const collapsibleBody = document.createElement("div");
+                collapsibleBody.className = "point-collapsible-body";
 
                 const shortDescription = document.createElement("p");
                 shortDescription.className = "point-short-description";
@@ -3468,17 +3845,15 @@
 
                 const gallery = createPointGallery(point, lang);
 
-                content.appendChild(cardTop);
-                content.appendChild(title);
-                content.appendChild(shortDescription);
+                collapsibleBody.appendChild(shortDescription);
 
                 if (gallery) {
-                    content.appendChild(gallery);
+                    collapsibleBody.appendChild(gallery);
                 }
 
                 const audioPlayerEl = createPointAudioPlayer(point, st);
                 if (audioPlayerEl) {
-                    content.appendChild(audioPlayerEl);
+                    collapsibleBody.appendChild(audioPlayerEl);
                 }
 
                 const hasTextContent =
@@ -3549,39 +3924,13 @@
                             : t("walk.textExpandLabel");
                     });
 
-                    content.appendChild(toggleBtn);
-                    content.appendChild(collapsibleBox);
+                    collapsibleBody.appendChild(toggleBtn);
+                    collapsibleBody.appendChild(collapsibleBox);
                 }
 
-                const actions = document.createElement("div");
-                actions.className = "point-actions";
-
-                const visitBtn = document.createElement("button");
-                visitBtn.type = "button";
-                visitBtn.className = "point-action-btn is-primary";
-                visitBtn.textContent = st.visitStatus === "visited"
-                    ? t("walk.btnUnmarkVisited")
-                    : t("walk.btnMarkVisited");
-                visitBtn.addEventListener("click", () => {
-                    progressStore.markTextRead(point.stopId);
-                    progressStore.toggleVisited(point.stopId);
-                    syncAllProgressViews({ allowCompletionModal: true });
-                });
-
-                const skipBtn = document.createElement("button");
-                skipBtn.type = "button";
-                skipBtn.className = "point-action-btn";
-                skipBtn.textContent = st.visitStatus === "skipped"
-                    ? t("walk.btnUnskip")
-                    : t("walk.btnSkip");
-                skipBtn.addEventListener("click", () => {
-                    progressStore.markSkipped(point.stopId);
-                    syncAllProgressViews({ allowCompletionModal: true });
-                });
-
-                actions.appendChild(visitBtn);
-                actions.appendChild(skipBtn);
-                content.appendChild(actions);
+                content.appendChild(cardTop);
+                content.appendChild(title);
+                content.appendChild(collapsibleBody);
 
                 article.appendChild(content);
                 pointsContainer.appendChild(article);
@@ -3600,6 +3949,7 @@
         if (drawerResetBtn) {
             drawerResetBtn.addEventListener("click", () => {
                 progressStore.reset();
+                collapsedStopIds.clear();
                 expandedStopIds.clear();
                 completionShownForCurrentRun = false;
                 closeCompletionModal();
@@ -3608,8 +3958,9 @@
                 clearRouteToStartLayer();
                 syncRouteToStartButtonUi();
                 renderRouteToStartStatusText();
-                if (walkingRouteLine && fullRouteLatLngs.length > 1) {
-                    walkingRouteLine.setLatLngs(fullRouteLatLngs);
+                if (fullRouteLatLngs.length > 1) {
+                    activeWalkingLatLngs = [...fullRouteLatLngs];
+                    refreshAllMapAnimalVisuals();
                 }
                 syncAllProgressViews();
             });
@@ -3663,16 +4014,11 @@
                     return [coordinate[1], coordinate[0]];
                 });
 
-                walkingRouteLine = L.polyline(fullRouteLatLngs, {
-                    color: "#38a9ff",
-                    weight: 5,
-                    opacity: 0.9,
-                    lineCap: "round",
-                    lineJoin: "round"
-                }).addTo(map);
+                activeWalkingLatLngs = [...fullRouteLatLngs];
+                refreshAllMapAnimalVisuals();
 
                 const routeBounds = L.featureGroup([
-                    walkingRouteLine,
+                    L.polyline(fullRouteLatLngs),
                     ...markersByStopId.values()
                 ]).getBounds();
                 map.fitBounds(routeBounds, { padding: [35, 35] });
@@ -3714,15 +4060,21 @@
             const lng = position.coords.longitude;
             const accuracy = Math.round(position.coords.accuracy);
             const userLocation = [lat, lng];
+            const animalId = resolveActiveAnimalId(activeLang);
 
+            const hadUserBefore = Boolean(lastUserCoords);
             lastUserCoords = { lat, lng, accuracy };
 
             if (!userMarker) {
-                userMarker = L.marker(userLocation)
+                userMarker = L.marker(userLocation, {
+                    icon: buildAnimalMarkerIcon(animalId, map),
+                    zIndexOffset: 1200
+                })
                     .addTo(map)
                     .bindPopup(t("walk.gpsYouAreHere"));
             } else {
                 userMarker.setLatLng(userLocation);
+                userMarker.setIcon(buildAnimalMarkerIcon(animalId, map));
             }
 
             if (!accuracyCircle) {
@@ -3730,7 +4082,8 @@
                     radius: position.coords.accuracy,
                     color: "#38a9ff",
                     fillColor: "#38a9ff",
-                    fillOpacity: 0.15
+                    fillOpacity: 0.14,
+                    weight: 1.5
                 }).addTo(map);
             } else {
                 accuracyCircle.setLatLng(userLocation);
@@ -3743,12 +4096,11 @@
             }
 
             if (
-                walkingRouteLine &&
                 fullRouteLatLngs.length > 1 &&
                 activeWalk.settings?.hidePassedTrack !== false
             ) {
-                const remainingCoords = sliceRemainingRoute(fullRouteLatLngs, lat, lng);
-                walkingRouteLine.setLatLngs(remainingCoords);
+                activeWalkingLatLngs = sliceRemainingRoute(fullRouteLatLngs, lat, lng);
+                refreshAllMapAnimalVisuals();
             }
 
             const sortedPoints = [...(activeWalk?.points || [])].sort((a, b) => a.order - b.order);
@@ -3771,7 +4123,7 @@
             gpsStatus.textContent = t("walk.gpsTracking", { accuracy });
             updateExternalMapsLinks();
             if (routeToStartActive) {
-                updateRouteToStart();
+                updateRouteToStart({ fitView: !hadUserBefore });
             }
             renderDrawerAndStatuses();
         }
@@ -3841,6 +4193,7 @@
 
             updateLanguageUi(activeLang);
             initRouteToStartUi();
+            refreshAllMapAnimalVisuals();
             document.title = `${activeWalk.title} — ${t("walk.pageTitleSuffix")}`;
             document.getElementById("route-title").textContent = activeWalk.title;
             document.getElementById("route-description").textContent = activeWalk.description;
