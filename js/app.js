@@ -8,6 +8,9 @@ import {
 } from "./i18n.js";
 
 const RIDES_API_BASE = "http://127.0.0.1:8000";
+const RIDES_DEMO_MODE = true;
+const DRIVER_SESSION_KEY = "severny_puls_qr_driver";
+const DEMO_RIDES_STORAGE_KEY = "severny_puls_demo_rides";
 
 const languageGate = document.getElementById("language-gate");
 const openLanguageGateBtn = document.getElementById("open-language-gate");
@@ -16,6 +19,8 @@ const routesList = document.getElementById("routes-list");
 
 let cachedCatalog = null;
 let currentDict = null;
+let activeDriverCode = "";
+let shouldScrollToRidesAfterGate = false;
 
 function resolveLocalizedField(field, lang) {
     if (!field || typeof field !== "object") {
@@ -58,14 +63,80 @@ function updateActiveLanguageButton(lang) {
     });
 }
 
-function getDriverCodeFromUrl() {
-    try {
-        const params = new URLSearchParams(window.location.search);
-        const code = params.get("driver");
-        return code ? code.trim() : "";
-    } catch {
+function normalizeDriverCode(raw) {
+    if (typeof raw !== "string") {
         return "";
     }
+    return raw.trim().slice(0, 80);
+}
+
+function resolveDriverCode() {
+    if (activeDriverCode) {
+        return activeDriverCode;
+    }
+
+    let fromUrl = "";
+    try {
+        const params = new URLSearchParams(window.location.search);
+        fromUrl = normalizeDriverCode(params.get("driver") || "");
+    } catch {
+        fromUrl = "";
+    }
+
+    if (fromUrl) {
+        activeDriverCode = fromUrl;
+        try {
+            window.sessionStorage.setItem(DRIVER_SESSION_KEY, fromUrl);
+        } catch {
+            // Игнорируем ошибку хранилища
+        }
+        return activeDriverCode;
+    }
+
+    try {
+        const fromSession = normalizeDriverCode(window.sessionStorage.getItem(DRIVER_SESSION_KEY) || "");
+        if (fromSession) {
+            activeDriverCode = fromSession;
+            return activeDriverCode;
+        }
+    } catch {
+        // Игнорируем ошибку хранилища
+    }
+
+    return "";
+}
+
+function saveDemoRide(payload) {
+    const demoId = `DEMO-${Math.floor(1000 + Math.random() * 9000)}`;
+    const entry = {
+        id: demoId,
+        createdAt: new Date().toISOString(),
+        ...payload
+    };
+
+    try {
+        const existingRaw = window.sessionStorage.getItem(DEMO_RIDES_STORAGE_KEY);
+        const list = existingRaw ? JSON.parse(existingRaw) : [];
+        list.unshift(entry);
+        window.sessionStorage.setItem(DEMO_RIDES_STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+    } catch {
+        // Игнорируем ошибку хранилища
+    }
+
+    console.log("[Severny Puls Demo Ride]", entry);
+    return { id: demoId, demo: true };
+}
+
+function scrollToRidesIfNeeded() {
+    if (!shouldScrollToRidesAfterGate) {
+        return;
+    }
+    if (languageGate && !languageGate.hidden) {
+        return;
+    }
+    shouldScrollToRidesAfterGate = false;
+    const ridesSection = document.getElementById("rides");
+    ridesSection?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function applyLeninTranslations(dict) {
@@ -112,14 +183,19 @@ function applyRidesTranslations(dict) {
     setText("label-note", "rides.note");
     setText("ride-submit-btn", "rides.submit");
 
-    const driverCode = getDriverCodeFromUrl();
+    const driverCode = resolveDriverCode();
     const banner = document.getElementById("ride-driver-banner");
-    if (banner && driverCode) {
-        banner.hidden = false;
-        const tpl = translate(dict, "rides.driverBadge");
-        banner.textContent = tpl
-            ? tpl.replace("{code}", driverCode)
-            : `QR Driver: ${driverCode}`;
+    if (banner) {
+        if (driverCode) {
+            banner.hidden = false;
+            const tpl = translate(dict, "rides.driverBadge");
+            banner.textContent = tpl
+                ? tpl.replace("{code}", driverCode)
+                : `Водитель по QR: ${driverCode}`;
+        } else {
+            banner.hidden = true;
+            banner.textContent = "";
+        }
     }
 }
 
@@ -275,10 +351,10 @@ function initRidesBooking() {
         dateInput.value = new Date().toISOString().slice(0, 10);
     }
 
-    const driverCode = getDriverCodeFromUrl();
+    const driverCode = resolveDriverCode();
     if (driverCode) {
-        const ridesSection = document.getElementById("rides");
-        ridesSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+        shouldScrollToRidesAfterGate = true;
+        scrollToRidesIfNeeded();
     }
 
     const showFeedback = (text, type = "") => {
@@ -296,6 +372,7 @@ function initRidesBooking() {
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
+        const currentDriver = resolveDriverCode();
         const data = new FormData(form);
         const pickup = String(data.get("pickup_location") || "").trim();
         const dropoff = String(data.get("dropoff_location") || "").trim();
@@ -313,8 +390,8 @@ function initRidesBooking() {
         }
 
         const payload = {
-            source: driverCode ? "qr_driver" : "pwa_button",
-            driver_code: driverCode || null,
+            source: currentDriver ? "qr_driver" : "pwa_button",
+            driver_code: currentDriver || null,
             locale: getActiveLanguage(),
             direction_type: String(data.get("direction_type") || "custom"),
             pickup_location: pickup,
@@ -335,20 +412,27 @@ function initRidesBooking() {
         );
 
         try {
-            const response = await fetch(`${RIDES_API_BASE}/api/rides`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
+            let result;
 
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok) {
-                throw new Error(result.detail || `HTTP ${response.status}`);
+            if (RIDES_DEMO_MODE) {
+                result = saveDemoRide(payload);
+            } else {
+                const response = await fetch(`${RIDES_API_BASE}/api/rides`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                result = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(result.detail || `HTTP ${response.status}`);
+                }
             }
 
             const okMsg = translate(currentDict, "rides.success", { id: result.id });
+            const driverSuffix = currentDriver ? ` · Водитель: ${currentDriver}` : "";
             showFeedback(
-                okMsg || `Заявка №${result.id} отправлена на согласование.`,
+                (okMsg || `Заявка №${result.id} отправлена на согласование.`) + driverSuffix,
                 "success"
             );
             form.reset();
@@ -381,6 +465,7 @@ function hideLanguageGate() {
     }
     languageGate.hidden = true;
     document.body.style.overflow = "";
+    scrollToRidesIfNeeded();
 }
 
 async function selectAndRenderLanguage(lang) {
@@ -399,6 +484,8 @@ async function selectAndRenderLanguage(lang) {
 }
 
 async function initHomePage() {
+    resolveDriverCode();
+
     const savedLang = getSavedLanguage();
     const initialLang = getActiveLanguage();
 
