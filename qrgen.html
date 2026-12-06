@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор QR-кодов водителей — Северный пульс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .qr-page {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+        }
+
+        .qr-page-title {
+            font-size: 26px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.75);
+        }
+
+        .qr-page-sub {
+            font-size: 14px;
+            color: #d6e8f8;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+        }
+
+        .qr-panel {
+            border-radius: 28px;
+            padding: 24px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.12) 0%,
+                    rgba(255, 255, 255, 0.04) 45%,
+                    rgba(20, 65, 105, 0.12) 100%
+                );
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        }
+
+        .qr-grid {
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .qr-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .qr-url-box {
+            margin-top: 6px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(6, 24, 46, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 13px;
+            line-height: 1.45;
+            color: #b8eaff;
+            word-break: break-all;
+        }
+
+        .qr-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .qr-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            background: rgba(11, 35, 60, 0.68);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .qr-preview-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
+            border-radius: 22px;
+            background: rgba(6, 24, 46, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            text-align: center;
+        }
+
+        .qr-canvas-wrap {
+            width: 220px;
+            height: 220px;
+            padding: 12px;
+            border-radius: 16px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #qr-canvas {
+            width: 196px;
+            height: 196px;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .qr-caption {
+            font-size: 12px;
+            color: #d9ecff;
+            word-break: break-word;
+        }
+
+        .qr-status {
+            font-size: 13px;
+            color: #b2ffe0;
+            min-height: 18px;
+        }
+
+        @media (max-width: 680px) {
+            .qr-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-preview-card {
+                width: 100%;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <div class="background-video-container" aria-hidden="true">
+        <video
+            class="background-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+        >
+            <source src="images/backlive.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <main class="qr-page">
+        <h1 class="qr-page-title">Генератор QR-кодов водителей</h1>
+        <p class="qr-page-sub">
+            Создаёт ссылку с параметром <code>?driver=</code> для раздела «Поездки по Северу» и сохраняет QR в PNG
+        </p>
+
+        <div class="qr-panel">
+            <div class="qr-grid">
+                <div class="qr-fields">
+                    <div class="ride-field">
+                        <label for="qr-base-url">Базовый URL приложения</label>
+                        <input
+                            id="qr-base-url"
+                            type="url"
+                            placeholder="https://example.github.io/severny-puls/"
+                        >
+                    </div>
+
+                    <div class="ride-field">
+                        <label for="qr-driver-code">Код или имя водителя</label>
+                        <input
+                            id="qr-driver-code"
+                            type="text"
+                            value="DRV_01"
+                            maxlength="80"
+                            placeholder="Например: DRV_01 или Иван Иваныч"
+                        >
+                    </div>
+
+                    <div class="ride-field">
+                        <label>Готовая ссылка для QR-кода</label>
+                        <div id="qr-result-url" class="qr-url-box"></div>
+                    </div>
+
+                    <div class="qr-actions">
+                        <button type="button" id="qr-copy-btn" class="qr-btn-secondary">
+                            Копировать ссылку
+                        </button>
+                        <button type="button" id="qr-download-btn" class="qr-btn-secondary">
+                            Скачать QR (PNG)
+                        </button>
+                        <a id="qr-open-link" href="#" target="_blank" rel="noopener" class="qr-btn-secondary">
+                            Открыть ссылку →
+                        </a>
+                    </div>
+
+                    <div id="qr-status" class="qr-status" role="status"></div>
+                </div>
+
+                <div class="qr-preview-card">
+                    <div class="qr-canvas-wrap">
+                        <canvas id="qr-canvas" width="440" height="440"></canvas>
+                    </div>
+                    <div id="qr-caption" class="qr-caption">Водитель: DRV_01</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const baseInput = document.getElementById("qr-base-url");
+            const codeInput = document.getElementById("qr-driver-code");
+            const resultUrlEl = document.getElementById("qr-result-url");
+            const captionEl = document.getElementById("qr-caption");
+            const copyBtn = document.getElementById("qr-copy-btn");
+            const downloadBtn = document.getElementById("qr-download-btn");
+            const openLink = document.getElementById("qr-open-link");
+            const statusEl = document.getElementById("qr-status");
+            const canvas = document.getElementById("qr-canvas");
+            const ctx = canvas.getContext("2d");
+
+            function detectDefaultBaseUrl() {
+                const origin = window.location.origin && window.location.origin !== "null"
+                    ? window.location.origin
+                    : "";
+                const dirPath = window.location.pathname.replace(/[^/]*$/, "");
+                return origin ? `${origin}${dirPath}` : "https://severny-puls.local/";
+            }
+
+            function buildTargetUrl() {
+                const rawBase = (baseInput.value || detectDefaultBaseUrl()).trim();
+                const cleanCode = (codeInput.value || "").trim();
+
+                let normalizedBase = rawBase.replace(/\/+$/, "");
+                if (!/\/index\.html$/i.test(normalizedBase)) {
+                    normalizedBase = `${normalizedBase}/index.html`;
+                }
+
+                const url = new URL(normalizedBase);
+                if (cleanCode) {
+                    url.searchParams.set("driver", cleanCode);
+                } else {
+                    url.searchParams.delete("driver");
+                }
+                url.hash = "rides";
+                return { url: url.toString(), code: cleanCode };
+            }
+
+            function renderQr() {
+                const { url, code } = buildTargetUrl();
+                resultUrlEl.textContent = url;
+                openLink.href = url;
+                captionEl.textContent = code ? `Водитель: ${code}` : "Без кода водителя";
+                statusEl.textContent = "";
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                if (typeof window.qrcode !== "function") {
+                    statusEl.textContent = "Не удалось загрузить модуль генерации QR (проверьте интернет или локальный скрипт)";
+                    return;
+                }
+
+                try {
+                    const qr = window.qrcode(0, "M");
+                    qr.addData(url);
+                    qr.make();
+
+                    const count = qr.getModuleCount();
+                    const quietZone = 4;
+                    const cellSize = Math.floor(canvas.width / (count + quietZone * 2));
+                    const totalModulesWidth = cellSize * count;
+                    const offset = Math.floor((canvas.width - totalModulesWidth) / 2);
+
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = "#000000";
+                    for (let r = 0; r < count; r++) {
+                        for (let c = 0; c < count; c++) {
+                            if (qr.isDark(r, c)) {
+                                ctx.fillRect(
+                                    offset + c * cellSize,
+                                    offset + r * cellSize,
+                                    cellSize,
+                                    cellSize
+                                );
+                            }
+                        }
+                    }
+                } catch (err) {
+                    statusEl.textContent = `Ошибка генерации QR: ${err.message}`;
+                }
+            }
+
+            copyBtn.addEventListener("click", async () => {
+                const { url } = buildTargetUrl();
+                try {
+                    await navigator.clipboard.writeText(url);
+                    statusEl.textContent = "Ссылка скопирована в буфер обмена";
+                } catch {
+                    statusEl.textContent = "Не удалось скопировать автоматически — выделите ссылку вручную";
+                }
+            });
+
+            downloadBtn.addEventListener("click", () => {
+                const { code } = buildTargetUrl();
+                const safeSlug = (code || "default").replace(/[^a-zA-Z0-9_-]+/g, "_");
+                const link = document.createElement("a");
+                link.download = `severny-puls-qr-${safeSlug}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                statusEl.textContent = `Сохранён файл severny-puls-qr-${safeSlug}.png`;
+            });
+
+            baseInput.value = detectDefaultBaseUrl();
+            baseInput.addEventListener("input", renderQr);
+            codeInput.addEventListener("input", renderQr);
+            renderQr();
+        })();
+    </script>
+
+</body>
+</html>
