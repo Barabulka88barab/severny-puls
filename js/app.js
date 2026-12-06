@@ -7,6 +7,8 @@ import {
     translate
 } from "./i18n.js";
 
+const RIDES_API_BASE = "http://127.0.0.1:8000";
+
 const languageGate = document.getElementById("language-gate");
 const openLanguageGateBtn = document.getElementById("open-language-gate");
 const currentLangBadge = document.getElementById("current-lang-badge");
@@ -54,6 +56,55 @@ function updateActiveLanguageButton(lang) {
         button.classList.toggle("is-active", isSelected);
         button.setAttribute("aria-pressed", isSelected ? "true" : "false");
     });
+}
+
+function getDriverCodeFromUrl() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("driver");
+        return code ? code.trim() : "";
+    } catch {
+        return "";
+    }
+}
+
+function applyRidesTranslations(dict) {
+    const setText = (id, key) => {
+        const el = document.getElementById(id);
+        const value = translate(dict, key);
+        if (el && value) {
+            el.textContent = value;
+        }
+    };
+
+    setText("rides-heading", "rides.heading");
+    setText("rides-description", "rides.description");
+    setText("label-direction", "rides.direction");
+    setText("opt-dir-city", "rides.dirCity");
+    setText("opt-dir-teriberka", "rides.dirTeriberka");
+    setText("opt-dir-kirovsk", "rides.dirKirovsk");
+    setText("opt-dir-custom", "rides.dirCustom");
+    setText("label-seats", "rides.seats");
+    setText("label-pickup", "rides.pickup");
+    setText("label-dropoff", "rides.dropoff");
+    setText("label-date", "rides.date");
+    setText("label-time", "rides.time");
+    setText("label-contact-channel", "rides.contactChannel");
+    setText("opt-channel-phone", "rides.channelPhone");
+    setText("label-contact-value", "rides.contactValue");
+    setText("label-name", "rides.name");
+    setText("label-note", "rides.note");
+    setText("ride-submit-btn", "rides.submit");
+
+    const driverCode = getDriverCodeFromUrl();
+    const banner = document.getElementById("ride-driver-banner");
+    if (banner && driverCode) {
+        banner.hidden = false;
+        const tpl = translate(dict, "rides.driverBadge");
+        banner.textContent = tpl
+            ? tpl.replace("{code}", driverCode)
+            : `QR Driver: ${driverCode}`;
+    }
 }
 
 function applyHomeTranslations(dict, lang) {
@@ -108,6 +159,8 @@ function applyHomeTranslations(dict, lang) {
             openLanguageGateBtn.setAttribute("aria-label", label);
         }
     }
+
+    applyRidesTranslations(dict);
 }
 
 function renderCatalogCards(catalog, dict, lang) {
@@ -192,6 +245,111 @@ function renderCatalogCards(catalog, dict, lang) {
     });
 }
 
+function initRidesBooking() {
+    const form = document.getElementById("ride-booking-form");
+    const feedback = document.getElementById("ride-feedback");
+    const submitBtn = document.getElementById("ride-submit-btn");
+    if (!form || !feedback || !submitBtn) {
+        return;
+    }
+
+    const dateInput = document.getElementById("ride-date");
+    if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+    }
+
+    const driverCode = getDriverCodeFromUrl();
+    if (driverCode) {
+        const ridesSection = document.getElementById("rides");
+        ridesSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const showFeedback = (text, type = "") => {
+        feedback.hidden = false;
+        feedback.className = "ride-feedback";
+        if (type === "success") {
+            feedback.classList.add("ride-feedback--success");
+        }
+        if (type === "error") {
+            feedback.classList.add("ride-feedback--error");
+        }
+        feedback.textContent = text;
+    };
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const data = new FormData(form);
+        const pickup = String(data.get("pickup_location") || "").trim();
+        const dropoff = String(data.get("dropoff_location") || "").trim();
+        const rideDate = String(data.get("ride_date") || "").trim();
+        const rideTime = String(data.get("ride_time") || "").trim();
+        const contactValue = String(data.get("contact_value") || "").trim();
+        const seatsCount = Number.parseInt(String(data.get("seats_count") || "1"), 10) || 1;
+
+        if (!pickup || !dropoff || !rideDate || !rideTime || !contactValue) {
+            showFeedback(
+                translate(currentDict, "rides.errRequired") || "Заполните обязательные поля.",
+                "error"
+            );
+            return;
+        }
+
+        const payload = {
+            source: driverCode ? "qr_driver" : "pwa_button",
+            driver_code: driverCode || null,
+            locale: getActiveLanguage(),
+            direction_type: String(data.get("direction_type") || "custom"),
+            pickup_location: pickup,
+            dropoff_location: dropoff,
+            ride_date: rideDate,
+            ride_time: rideTime,
+            seats_count: seatsCount,
+            passenger_name: String(data.get("passenger_name") || "").trim(),
+            contact_channel: String(data.get("contact_channel") || "telegram"),
+            contact_value: contactValue,
+            passenger_note: String(data.get("passenger_note") || "").trim()
+        };
+
+        submitBtn.disabled = true;
+        showFeedback(
+            translate(currentDict, "rides.sending") || "Отправляем заявку...",
+            ""
+        );
+
+        try {
+            const response = await fetch(`${RIDES_API_BASE}/api/rides`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(result.detail || `HTTP ${response.status}`);
+            }
+
+            const okMsg = translate(currentDict, "rides.success", { id: result.id });
+            showFeedback(
+                okMsg || `Заявка №${result.id} отправлена на согласование.`,
+                "success"
+            );
+            form.reset();
+            if (dateInput) {
+                dateInput.value = new Date().toISOString().slice(0, 10);
+            }
+        } catch (err) {
+            const errMsg = translate(currentDict, "rides.errSend");
+            showFeedback(
+                errMsg || `Не удалось отправить заявку: ${err.message}`,
+                "error"
+            );
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+}
+
 function showLanguageGate() {
     if (!languageGate) {
         return;
@@ -234,6 +392,7 @@ async function initHomePage() {
     }
 
     await selectAndRenderLanguage(initialLang);
+    initRidesBooking();
 
     if (languageGate) {
         languageGate.querySelectorAll(".language-choice-btn").forEach((button) => {

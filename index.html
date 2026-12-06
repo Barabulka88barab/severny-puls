@@ -165,7 +165,7 @@
     </header>
 
 
-    <!-- МАРШРУТЫ -->
+    <!-- МАРШРУТЫ И ПОЕЗДКИ ПО СЕВЕРУ -->
 
     <main>
 
@@ -178,6 +178,139 @@
             </p>
 
             <div id="routes-list"></div>
+
+        </section>
+
+        <section id="rides" class="rides-section" aria-labelledby="rides-heading">
+
+            <h2 id="rides-heading">Поездки по Северу</h2>
+
+            <p class="section-description" id="rides-description">
+                Поездки по городу, в Териберку, Кировск или по вашему маршруту
+            </p>
+
+            <div class="rides-card">
+                <div id="ride-driver-banner" class="ride-driver-badge" hidden></div>
+
+                <form id="ride-booking-form" novalidate>
+                    <div class="ride-form-grid">
+
+                        <div class="ride-field">
+                            <label id="label-direction" for="ride-direction">Направление</label>
+                            <select id="ride-direction" name="direction_type">
+                                <option value="city" id="opt-dir-city">По городу</option>
+                                <option value="teriberka" id="opt-dir-teriberka">Териберка</option>
+                                <option value="kirovsk" id="opt-dir-kirovsk">Кировск</option>
+                                <option value="custom" id="opt-dir-custom" selected>Другое</option>
+                            </select>
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-seats" for="ride-seats">Количество мест</label>
+                            <input
+                                id="ride-seats"
+                                name="seats_count"
+                                type="number"
+                                min="1"
+                                max="20"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-pickup" for="ride-pickup">Откуда забрать</label>
+                            <input
+                                id="ride-pickup"
+                                name="pickup_location"
+                                type="text"
+                                required
+                                placeholder="Отель / адрес / памятник"
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-dropoff" for="ride-dropoff">Куда ехать</label>
+                            <input
+                                id="ride-dropoff"
+                                name="dropoff_location"
+                                type="text"
+                                required
+                                placeholder="Адрес или точка назначения"
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-date" for="ride-date">Дата поездки</label>
+                            <input
+                                id="ride-date"
+                                name="ride_date"
+                                type="date"
+                                required
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-time" for="ride-time">Желаемое время</label>
+                            <input
+                                id="ride-time"
+                                name="ride_time"
+                                type="time"
+                                required
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-contact-channel" for="ride-contact-channel">Способ связи</label>
+                            <select id="ride-contact-channel" name="contact_channel">
+                                <option value="telegram">Telegram</option>
+                                <option value="wechat">WeChat</option>
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="phone" id="opt-channel-phone">Телефон</option>
+                            </select>
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-contact-value" for="ride-contact-value">Ваш контакт</label>
+                            <input
+                                id="ride-contact-value"
+                                name="contact_value"
+                                type="text"
+                                required
+                                placeholder="@username, WeChat ID или телефон"
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-name" for="ride-name">Имя (необязательно)</label>
+                            <input
+                                id="ride-name"
+                                name="passenger_name"
+                                type="text"
+                            >
+                        </div>
+
+                        <div class="ride-field">
+                            <label id="label-note" for="ride-note">Комментарий</label>
+                            <input
+                                id="ride-note"
+                                name="passenger_note"
+                                type="text"
+                                placeholder="Багаж, детское кресло, пожелания"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="ride-submit-row">
+                        <button type="submit" class="route-button" id="ride-submit-btn">
+                            Отправить заявку →
+                        </button>
+                    </div>
+
+                    <div id="ride-feedback" class="ride-feedback" role="status" hidden></div>
+                </form>
+            </div>
 
         </section>
 
