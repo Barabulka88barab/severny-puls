@@ -13,19 +13,15 @@
 
     <meta
         name="description"
-        content="Бесплатная ознакомительная прогулка по Мурманску с картой, GPS-навигацией и цифровым аудиогидом."
+        content="Прогулка по Мурманску с картой, GPS-навигацией и цифровым аудиогидом."
     >
 
-    <title>Ознакомительная прогулка — Северный пульс</title>
+    <title>Прогулка — Северный пульс</title>
 
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
 
     <style>
-        body {
-            padding-bottom: calc(88px + env(safe-area-inset-bottom));
-        }
-
         /* 1. КАРТА */
 
         #map {
@@ -273,15 +269,6 @@
             );
         }
 
-        .numbered-map-marker.is-skipped div {
-            background: linear-gradient(
-                135deg,
-                #9fb2c7,
-                #56677a
-            );
-            opacity: 0.85;
-        }
-
         /* 5. ВСПЛЫВАЮЩИЕ ОКНА LEAFLET */
 
         .leaflet-popup-content-wrapper {
@@ -378,10 +365,10 @@
             display: inline-flex;
             flex-wrap: wrap;
             align-items: center;
+            justify-content: flex-end;
             gap: 8px;
         }
 
-        /* Прозрачные кнопки в стиле мини-блока названия точки */
         .point-mini-action-btn {
             display: inline-block;
             font-size: 11px;
@@ -414,7 +401,6 @@
             color: #b7ffea;
         }
 
-        /* Заголовок точки: при свёрнутой карточке кликабелен для разворачивания */
         .point-card-title {
             margin: 0;
         }
@@ -428,7 +414,6 @@
             opacity: 0.86;
         }
 
-        /* Свёрнутый вид карточки: остаётся только название точки */
         .route-card.is-collapsed .point-card-top,
         .route-card.is-collapsed .point-collapsible-body {
             display: none !important;
@@ -565,7 +550,7 @@
             color: #ffb8b8;
         }
 
-        /* 8.2. КНОПКА РАЗВОРАЧИВАНИЯ ТЕКСТА С ГАЛОЧКОЙ В СТИЛЕ САЙТА */
+        /* 8.2. КНОПКА РАЗВОРАЧИВАНИЯ ТЕКСТА */
 
         .point-text-toggle {
             width: 100%;
@@ -653,7 +638,7 @@
             border: 1px dashed rgba(255,255,255,0.25);
         }
 
-        /* 9. ФОТОГАЛЕРЕИ ОСТАНОВОК (СВАЙП + ТОЧКИ, БЕЗ СТРЕЛОК) */
+        /* 9. ФОТОГАЛЕРЕИ ОСТАНОВОК */
 
         .point-gallery {
             position: relative;
@@ -736,249 +721,6 @@
         .gallery-dot:focus-visible {
             outline: 2px solid white;
             outline-offset: 4px;
-        }
-
-        /* 10. ВЕРТИКАЛЬНЫЙ ВЫДВИЖНОЙ СПИСОК ОСТАНОВОК СНИЗУ */
-
-        .stops-drawer {
-            position: fixed;
-            left: 50%;
-            bottom: 0;
-            transform: translateX(-50%);
-            z-index: 8000;
-
-            width: 100%;
-            max-width: 850px;
-            padding: 0 12px env(safe-area-inset-bottom);
-            pointer-events: none;
-        }
-
-        .stops-drawer-panel {
-            pointer-events: auto;
-            border-radius: 24px 24px 0 0;
-            background:
-                linear-gradient(
-                    160deg,
-                    rgba(13, 39, 66, 0.90) 0%,
-                    rgba(7, 24, 43, 0.95) 100%
-                );
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            border-bottom: none;
-            backdrop-filter: blur(24px) saturate(175%);
-            -webkit-backdrop-filter: blur(24px) saturate(175%);
-            box-shadow:
-                0 -12px 34px rgba(0, 0, 0, 0.42),
-                inset 0 1px 1px rgba(255, 255, 255, 0.26);
-            overflow: hidden;
-        }
-
-        .stops-drawer-toggle {
-            width: 100%;
-            min-height: 58px;
-            padding: 14px 20px;
-            border: none;
-            background: transparent;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .stops-drawer-toggle-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .stops-drawer-title {
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        .stops-drawer-counter {
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(117, 202, 255, 0.18);
-            border: 1px solid rgba(117, 202, 255, 0.35);
-            color: #bfe7ff;
-        }
-
-        .stops-drawer-arrow {
-            font-size: 18px;
-            line-height: 1;
-            color: #bce6ff;
-            transition: transform 0.25s ease;
-        }
-
-        .stops-drawer.is-open .stops-drawer-arrow {
-            transform: rotate(180deg);
-        }
-
-        .stops-drawer-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
-
-        .stops-drawer.is-open .stops-drawer-body {
-            max-height: 68vh;
-            overflow-y: auto;
-        }
-
-        .stops-drawer-inner {
-            padding: 4px 18px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .stops-progress-summary {
-            margin: 12px 0 14px;
-        }
-
-        .stops-progress-text {
-            font-size: 13px;
-            color: #d7ecff;
-            margin-bottom: 8px;
-        }
-
-        .stops-progress-track {
-            width: 100%;
-            height: 7px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
-            overflow: hidden;
-        }
-
-        .stops-progress-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #5ec2ff, #4be0a7);
-            transition: width 0.25s ease;
-        }
-
-        .stops-drawer-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .drawer-stop-item {
-            padding: 12px 14px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .drawer-stop-item.is-next {
-            background: rgba(74, 165, 245, 0.16);
-            border-color: rgba(117, 202, 255, 0.55);
-            box-shadow: 0 0 18px rgba(89, 179, 255, 0.18);
-        }
-
-        .drawer-stop-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .drawer-stop-main {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .drawer-stop-num {
-            width: 28px;
-            height: 28px;
-            min-width: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 800;
-            background: rgba(100, 197, 255, 0.24);
-            border: 1px solid rgba(154, 217, 255, 0.45);
-            color: #ffffff;
-        }
-
-        .drawer-stop-title {
-            font-size: 14px;
-            font-weight: 650;
-            color: #ffffff;
-        }
-
-        .drawer-stop-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            margin-top: 3px;
-            font-size: 12px;
-            color: #c5e1fa;
-        }
-
-        .drawer-stop-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .drawer-mini-btn {
-            min-height: 32px;
-            padding: 5px 11px;
-            border-radius: 11px;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(255, 255, 255, 0.08);
-            color: #eef7ff;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .drawer-mini-btn.is-visited-btn {
-            background: rgba(53, 211, 155, 0.16);
-            border-color: rgba(114, 245, 194, 0.35);
-            color: #c5ffe6;
-        }
-
-        .stops-drawer-footer {
-            margin-top: 14px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .drawer-postcard-btn {
-            background: rgba(117, 202, 255, 0.18);
-            border: 1px solid rgba(133, 212, 255, 0.45);
-            color: #dff4ff;
-            font-size: 12px;
-            font-weight: 650;
-            padding: 8px 14px;
-            border-radius: 12px;
-            cursor: pointer;
-        }
-
-        .drawer-reset-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.20);
-            color: #bcd6ee;
-            font-size: 12px;
-            padding: 8px 14px;
-            border-radius: 12px;
-            cursor: pointer;
         }
 
         /* 11. УВЕДОМЛЕНИЕ «ВЫ ПРИБЫЛИ!» */
@@ -1285,10 +1027,6 @@
                 padding: 11px 12px;
             }
 
-            .stops-drawer {
-                padding: 0;
-            }
-
             .postcard-secondary-row {
                 grid-template-columns: 1fr;
             }
@@ -1302,7 +1040,6 @@
             }
 
             .leaflet-popup-content-wrapper,
-            .stops-drawer-panel,
             .postcard-card {
                 background: #102b46;
             }
@@ -1313,9 +1050,6 @@
         @media (prefers-reduced-motion: reduce) {
             .point-gallery-image,
             .gallery-dot,
-            .stops-drawer-body,
-            .stops-drawer-arrow,
-            .stops-progress-fill,
             .nav-action-btn,
             .external-maps-links a,
             .point-text-toggle,
@@ -1620,63 +1354,6 @@
         </section>
     </main>
 
-    <!-- ВЫДВИЖНОЙ СПИСОК ОСТАНОВОК СНИЗУ -->
-
-    <aside
-        id="stops-drawer"
-        class="stops-drawer"
-        aria-label="Остановки"
-    >
-        <div class="stops-drawer-panel">
-            <button
-                type="button"
-                id="stops-drawer-toggle"
-                class="stops-drawer-toggle"
-                aria-expanded="false"
-                aria-controls="stops-drawer-body"
-            >
-                <span class="stops-drawer-toggle-left">
-                    <span class="stops-drawer-title" id="drawer-title">Остановки</span>
-                    <span class="stops-drawer-counter" id="drawer-counter">0 / 3</span>
-                </span>
-                <span class="stops-drawer-arrow" aria-hidden="true">▲</span>
-            </button>
-
-            <div id="stops-drawer-body" class="stops-drawer-body">
-                <div class="stops-drawer-inner">
-                    <div class="stops-progress-summary">
-                        <div class="stops-progress-text" id="drawer-progress-text">
-                            Посещено остановок: 0 из 3
-                        </div>
-                        <div class="stops-progress-track">
-                            <div class="stops-progress-fill" id="drawer-progress-fill"></div>
-                        </div>
-                    </div>
-
-                    <div class="stops-drawer-list" id="stops-drawer-list"></div>
-
-                    <div class="stops-drawer-footer">
-                        <button
-                            type="button"
-                            id="drawer-postcard-btn"
-                            class="drawer-postcard-btn"
-                        >
-                            ✨ Открытка и итоги
-                        </button>
-
-                        <button
-                            type="button"
-                            id="drawer-reset-btn"
-                            class="drawer-reset-btn"
-                        >
-                            Сбросить прогресс прогулки
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </aside>
-
     <!-- ПРОСМОТР ФОТО -->
 
     <div
@@ -1732,6 +1409,17 @@
             sliceRemainingRoute
         } from "../js/walk-progress.js";
 
+        function resolveWalkSlug() {
+            const params = new URLSearchParams(window.location.search);
+            const rawSlug = params.get("slug");
+            if (typeof rawSlug === "string" && rawSlug.trim() !== "") {
+                return rawSlug.trim();
+            }
+            return "intro";
+        }
+
+        const activeSlug = resolveWalkSlug();
+
         const FALLBACK_WALK_STRINGS = {
             "home.logo": "СЕВЕРНЫЙ ПУЛЬС",
             "home.footerCopyright": "Северный пульс © 2026",
@@ -1741,6 +1429,7 @@
             "walk.heroSubtitle": "ТВОЁ ПУТЕШЕСТВИЕ НА СЕВЕР",
             "walk.errorTitle": "Не удалось загрузить прогулку",
             "walk.errorDescription": "Проверь запуск через локальный веб-сервер и наличие файлов в папке data/.",
+            "walk.comingSoonDescription": "Этот маршрут сейчас готовится и скоро появится в каталоге.",
             "walk.seePointsButton": "Смотреть точки прогулки ↓",
             "walk.pointsHeading": "Точки прогулки",
             "walk.pointsDescription": "Исследуй Мурманск в собственном темпе.",
@@ -1788,25 +1477,13 @@
             "walk.textExpandLabel": "Читать текст",
             "walk.textCollapseLabel": "Свернуть текст",
             "walk.textInDevelopment": "Текст истории для выбранного языка: в разработке, скоро!",
-            "walk.drawerTitle": "Остановки",
-            "walk.drawerCounter": "{visited} / {total}",
-            "walk.drawerProgressLabel": "Посещено остановок: {visited} из {total}",
-            "walk.statusNotVisited": "Не посещена",
-            "walk.statusVisited": "Посещена",
-            "walk.statusSkipped": "Пропущена",
-            "walk.statusNextBadge": "Следующая",
             "walk.distanceMeters": "{m} м",
             "walk.distanceKm": "{km} км",
             "walk.btnMarkVisited": "✓ Отметить посещённой",
             "walk.btnUnmarkVisited": "↩ Снять отметку",
-            "walk.btnSkip": "Пропустить",
-            "walk.btnUnskip": "Вернуть в маршрут",
-            "walk.btnOpenStop": "Открыть карточку",
-            "walk.btnResetProgress": "Сбросить прогресс прогулки",
             "walk.arrivalTitle": "Вы прибыли!",
             "walk.arrivalSubtitle": "Остановка {order}: {title}",
             "walk.arrivalClose": "Понятно",
-            "walk.btnOpenPostcard": "✨ Открытка и итоги",
             "walk.postcardBadge": "ПАМЯТНАЯ ОТКРЫТКА · МУРМАНСК",
             "walk.postcardTitleFull": "Маршрут пройден!",
             "walk.postcardTitlePartial": "Итоги прогулки",
@@ -1822,15 +1499,11 @@
             "walk.postcardShareText": "Северный пульс · {walkTitle}: посещено {visited} из {total} остановок (пропущено: {skipped})."
         };
 
-        // ЖЁСТКАЯ ПРИВЯЗКА К ЛОКАЛИЗАЦИИ:
-        // ru -> белый медведь (ru.png), бело-голубые лапы, 5 пальцев, маленькие когти
-        // en -> хаски (en.png), серые лапы, 4 пальца, маленькие когти
-        // zh-CN -> панда (zh-cn.png), чёрные лапы, 4 пальца, без когтей
-        // hi -> тигр (hi.png), рыжие лапы, 4 пальца, маленькие когти
+        // ЖЁСТКАЯ ПРИВЯЗКА К ЛОКАЛИЗАЦИИ И ПУТЬ К ../icons/
         const ANIMAL_PROFILES = {
             ru: {
                 code: "ru",
-                imageSrc: "../images/animals/ru.png",
+                imageSrc: "../icons/ru.png",
                 pawColor: "#074d66",
                 label: {
                     ru: "Белый медведь",
@@ -1854,7 +1527,7 @@
             },
             en: {
                 code: "en",
-                imageSrc: "../images/animals/en.png",
+                imageSrc: "../icons/en.png",
                 pawColor: "#48585e",
                 label: {
                     ru: "Хаски",
@@ -1876,7 +1549,7 @@
             },
             "zh-CN": {
                 code: "zh-CN",
-                imageSrc: "../images/animals/zh-cn.png",
+                imageSrc: "../icons/zh-cn.png",
                 pawColor: "#23272e",
                 label: {
                     ru: "Панда",
@@ -1894,7 +1567,7 @@
             },
             hi: {
                 code: "hi",
-                imageSrc: "../images/animals/hi.png",
+                imageSrc: "../icons/hi.png",
                 pawColor: "#e07a38",
                 label: {
                     ru: "Тигр",
@@ -1935,16 +1608,6 @@
         const linkAppleMaps = document.getElementById("link-apple-maps");
         const linkGoogleMaps = document.getElementById("link-google-maps");
 
-        const stopsDrawer = document.getElementById("stops-drawer");
-        const stopsDrawerToggle = document.getElementById("stops-drawer-toggle");
-        const drawerTitleEl = document.getElementById("drawer-title");
-        const drawerCounterEl = document.getElementById("drawer-counter");
-        const drawerProgressTextEl = document.getElementById("drawer-progress-text");
-        const drawerProgressFillEl = document.getElementById("drawer-progress-fill");
-        const stopsDrawerListEl = document.getElementById("stops-drawer-list");
-        const drawerPostcardBtn = document.getElementById("drawer-postcard-btn");
-        const drawerResetBtn = document.getElementById("drawer-reset-btn");
-
         const arrivalToast = document.getElementById("arrival-toast");
         const arrivalToastTitle = document.getElementById("arrival-toast-title");
         const arrivalToastSubtitle = document.getElementById("arrival-toast-subtitle");
@@ -1984,17 +1647,45 @@
             }
         }
 
+        async function findCatalogEntry(slug) {
+            try {
+                const res = await fetch(new URL("../data/catalog/walks.json", import.meta.url));
+                if (!res.ok) return null;
+                const catalog = await res.json();
+                return catalog.walks?.find((item) => item.slug === slug) || null;
+            } catch {
+                return null;
+            }
+        }
+
         async function safeLoadWalk(slug, lang) {
             try {
                 return await loadWalk(slug, lang);
             } catch (error) {
-                console.error("Ошибка загрузки прогулки:", error);
+                const entry = await findCatalogEntry(slug);
+                const isComingSoon = entry && !entry.dataPath;
+                if (!isComingSoon) {
+                    console.error("Ошибка загрузки прогулки:", error);
+                }
+
+                const title =
+                    entry?.title?.[lang] ||
+                    entry?.title?.ru ||
+                    (isComingSoon ? t("walk.inDevelopmentSoon") : t("walk.errorTitle"));
+
+                const description =
+                    entry?.shortDescription?.[lang] ||
+                    entry?.shortDescription?.ru ||
+                    (isComingSoon ? t("walk.comingSoonDescription") : t("walk.errorDescription"));
+
                 return {
-                    walkId: "walk-murmansk-intro",
-                    walkVersion: 1,
-                    slug: "intro",
-                    title: "Ознакомительная прогулка",
-                    description: t("walk.errorDescription"),
+                    walkId: entry?.walkId || `walk-${slug}`,
+                    walkVersion: entry?.walkVersion || 1,
+                    slug,
+                    status: entry?.status || "error",
+                    accessType: entry?.accessType || "free",
+                    title,
+                    description,
                     mapDefaults: {
                         center: [68.97052086548486, 33.07495114832695],
                         zoom: 15
@@ -2031,7 +1722,6 @@
         let fxStopTimeoutId = null;
         let activeAudioElement = null;
 
-        // Хранит свёрнутые пользователем карточки (остаётся только название точки)
         const collapsedStopIds = new Set();
         const expandedStopIds = new Set();
         const galleryCleanups = [];
@@ -2073,8 +1763,6 @@
             }
             return t("walk.distanceKm", { km: (meters / 1000).toFixed(2) });
         }
-
-        // МАСШТАБИРОВАНИЕ МОРДОЧКИ БЕЗ ПОДЛОЖКИ И СЛЕДОВ ЛАПОК
 
         function getMapScaleMetrics(currentMap) {
             const zoom = typeof currentMap?.getZoom === "function" ? currentMap.getZoom() : 15;
@@ -2221,8 +1909,6 @@
             }
         }
 
-        // МАРШРУТ ДО НАЧАЛЬНОЙ ТОЧКИ ПРОГУЛКИ (order === 1)
-
         function getFirstWalkPoint() {
             const points = activeWalk?.points;
             if (!Array.isArray(points) || points.length === 0) {
@@ -2335,9 +2021,7 @@
                     [destLat, destLng]
                 ]);
                 map.fitBounds(bounds, { padding: [42, 42], maxZoom: 16 });
-            } catch (_) {
-                // Игнорируем ошибку границ, если слой ещё не готов
-            }
+            } catch (_) {}
         }
 
         async function updateRouteToStart({ force = false, fitView = false } = {}) {
@@ -2489,8 +2173,6 @@
                 await updateRouteToStart({ force: true, fitView: true });
             });
         }
-
-        // АНИМАЦИЯ СЕВЕРНОГО СИЯНИЯ И САЛЮТА (~4 СЕК)
 
         function stopCompletionEffects() {
             if (fxAnimationFrameId !== null) {
@@ -2692,12 +2374,6 @@
                 }
             });
         }
-        if (drawerPostcardBtn) {
-            drawerPostcardBtn.addEventListener("click", () => {
-                toggleDrawer(false);
-                openCompletionModal(true);
-            });
-        }
 
         function buildPostcardPngDataUrl() {
             const summary = progressStore
@@ -2791,7 +2467,7 @@
                 const dataUrl = buildPostcardPngDataUrl();
                 const link = document.createElement("a");
                 link.href = dataUrl;
-                link.download = `severny-puls-${activeWalk?.slug || "intro"}-postcard.png`;
+                link.download = `severny-puls-${activeWalk?.slug || activeSlug}-postcard.png`;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
@@ -2817,9 +2493,7 @@
                             text: shareText
                         });
                         return;
-                    } catch {
-                        // Пользователь отменил шаринг — пробуем буфер обмена
-                    }
+                    } catch {}
                 }
 
                 try {
@@ -2887,18 +2561,6 @@
             setText("back-home-button", t("walk.backHomeButton"));
             setText("walk-footer-copyright", t("home.footerCopyright"));
 
-            if (drawerTitleEl) {
-                drawerTitleEl.textContent = t("walk.drawerTitle");
-            }
-            if (stopsDrawer) {
-                stopsDrawer.setAttribute("aria-label", t("walk.drawerTitle"));
-            }
-            if (drawerPostcardBtn) {
-                drawerPostcardBtn.textContent = t("walk.btnOpenPostcard");
-            }
-            if (drawerResetBtn) {
-                drawerResetBtn.textContent = t("walk.btnResetProgress");
-            }
             if (arrivalToastTitle) {
                 arrivalToastTitle.textContent = t("walk.arrivalTitle");
             }
@@ -2973,23 +2635,6 @@
             });
         }
 
-        // ВЫДВИЖНОЙ СПИСОК ОСТАНОВОК
-
-        function toggleDrawer(forceState) {
-            const nextState = typeof forceState === "boolean"
-                ? forceState
-                : !stopsDrawer.classList.contains("is-open");
-
-            stopsDrawer.classList.toggle("is-open", nextState);
-            stopsDrawerToggle.setAttribute("aria-expanded", nextState ? "true" : "false");
-        }
-
-        if (stopsDrawerToggle) {
-            stopsDrawerToggle.addEventListener("click", () => {
-                toggleDrawer();
-            });
-        }
-
         function getNextTargetStopId(sortedPoints) {
             const unvisited = sortedPoints.filter((pt) => {
                 const st = progressStore.getStopState(pt.stopId);
@@ -3020,8 +2665,6 @@
 
             return unvisited[0].stopId;
         }
-
-        // ПРОСМОТР ФОТО В ПОЛНОМ РАЗМЕРЕ
 
         function openLightbox(src, alt, sourceElement) {
             lightboxPreviousElement = sourceElement;
@@ -3491,9 +3134,8 @@
             return null;
         }
 
-        // ИНИЦИАЛИЗАЦИЯ ДАННЫХ И ПРОГРЕССА
-
-        activeWalk = await safeLoadWalk("intro", activeLang);
+        // ИНИЦИАЛИЗАЦИЯ ДАННЫХ И ПРОГРЕССА ПО activeSlug
+        activeWalk = await safeLoadWalk(activeSlug, activeLang);
         progressStore = new WalkProgressStore({
             walkId: activeWalk.walkId,
             walkVersion: activeWalk.walkVersion,
@@ -3506,8 +3148,6 @@
         document.title = `${activeWalk.title} — ${t("walk.pageTitleSuffix")}`;
         document.getElementById("route-title").textContent = activeWalk.title;
         document.getElementById("route-description").textContent = activeWalk.description;
-
-        // КАРТА, МАРКЕРЫ И СЛЕДЫ ЛАПОК
 
         const mapCenter =
             Array.isArray(activeWalk.mapDefaults?.center) &&
@@ -3545,12 +3185,7 @@
 
             sortedPoints.forEach((point) => {
                 const st = progressStore.getStopState(point.stopId);
-                const stateClass =
-                    st.visitStatus === "visited"
-                        ? "is-visited"
-                        : st.visitStatus === "skipped"
-                        ? "is-skipped"
-                        : "";
+                const stateClass = st.visitStatus === "visited" ? "is-visited" : "";
 
                 const numberedIcon = L.divIcon({
                     className: `numbered-map-marker ${stateClass}`.trim(),
@@ -3583,153 +3218,6 @@
             });
         }
 
-        function focusStop(point, shouldScrollToCard = true) {
-            const marker = markersByStopId.get(point.stopId);
-            if (marker) {
-                map.setView([point.coordinates.lat, point.coordinates.lng], 17);
-                marker.openPopup();
-            }
-
-            if (shouldScrollToCard) {
-                const cardEl = document.getElementById(`card-${point.stopId}`);
-                if (cardEl) {
-                    cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-            }
-        }
-
-        function renderDrawerAndStatuses() {
-            const sortedPoints = [...(activeWalk?.points || [])].sort((a, b) => a.order - b.order);
-            const summary = progressStore.getSummary();
-            const nextStopId = getNextTargetStopId(sortedPoints);
-
-            drawerCounterEl.textContent = t("walk.drawerCounter", {
-                visited: summary.visited,
-                total: summary.total
-            });
-
-            drawerProgressTextEl.textContent = t("walk.drawerProgressLabel", {
-                visited: summary.visited,
-                total: summary.total
-            });
-
-            const pct = summary.total > 0 ? Math.round((summary.visited / summary.total) * 100) : 0;
-            drawerProgressFillEl.style.width = `${pct}%`;
-
-            stopsDrawerListEl.innerHTML = "";
-
-            sortedPoints.forEach((point) => {
-                const st = progressStore.getStopState(point.stopId);
-                const isNext = point.stopId === nextStopId;
-
-                let statusLabel = t("walk.statusNotVisited");
-                if (st.visitStatus === "visited") {
-                    statusLabel = t("walk.statusVisited");
-                } else if (st.visitStatus === "skipped") {
-                    statusLabel = t("walk.statusSkipped");
-                } else if (isNext) {
-                    statusLabel = `${t("walk.statusNextBadge")} · ${t("walk.statusNotVisited")}`;
-                }
-
-                let distanceText = "";
-                if (lastUserCoords) {
-                    const meters = calculateDistanceMeters(
-                        lastUserCoords.lat,
-                        lastUserCoords.lng,
-                        point.coordinates.lat,
-                        point.coordinates.lng
-                    );
-                    distanceText = formatDistance(meters);
-                }
-
-                const item = document.createElement("div");
-                item.className = `drawer-stop-item ${isNext ? "is-next" : ""}`.trim();
-
-                const header = document.createElement("div");
-                header.className = "drawer-stop-header";
-
-                const main = document.createElement("div");
-                main.className = "drawer-stop-main";
-
-                const num = document.createElement("div");
-                num.className = "drawer-stop-num";
-                num.textContent = String(point.order);
-
-                const info = document.createElement("div");
-                const title = document.createElement("div");
-                title.className = "drawer-stop-title";
-                title.textContent = point.title;
-
-                const meta = document.createElement("div");
-                meta.className = "drawer-stop-meta";
-                meta.textContent = distanceText ? `${statusLabel} · ${distanceText}` : statusLabel;
-
-                info.appendChild(title);
-                info.appendChild(meta);
-                main.appendChild(num);
-                main.appendChild(info);
-                header.appendChild(main);
-
-                const controls = document.createElement("div");
-                controls.className = "drawer-stop-controls";
-
-                const openBtn = document.createElement("button");
-                openBtn.type = "button";
-                openBtn.className = "drawer-mini-btn";
-                openBtn.textContent = t("walk.btnOpenStop");
-                openBtn.addEventListener("click", () => {
-                    collapsedStopIds.delete(point.stopId);
-                    expandedStopIds.add(point.stopId);
-                    progressStore.markTextRead(point.stopId);
-                    toggleDrawer(false);
-                    syncAllProgressViews({ allowCompletionModal: false });
-                    focusStop(point, true);
-                });
-
-                const visitBtn = document.createElement("button");
-                visitBtn.type = "button";
-                visitBtn.className = "drawer-mini-btn is-visited-btn";
-                visitBtn.textContent = st.visitStatus === "visited"
-                    ? t("walk.btnUnmarkVisited")
-                    : t("walk.btnMarkVisited");
-                visitBtn.addEventListener("click", () => {
-                    const nextVisited = st.visitStatus !== "visited";
-                    progressStore.toggleVisited(point.stopId);
-                    if (nextVisited) {
-                        collapsedStopIds.add(point.stopId);
-                    } else {
-                        collapsedStopIds.delete(point.stopId);
-                    }
-                    syncAllProgressViews({ allowCompletionModal: true });
-                });
-
-                const skipBtn = document.createElement("button");
-                skipBtn.type = "button";
-                skipBtn.className = "drawer-mini-btn";
-                skipBtn.textContent = st.visitStatus === "skipped"
-                    ? t("walk.btnUnskip")
-                    : t("walk.btnSkip");
-                skipBtn.addEventListener("click", () => {
-                    const nextSkipped = st.visitStatus !== "skipped";
-                    progressStore.markSkipped(point.stopId);
-                    if (nextSkipped) {
-                        collapsedStopIds.add(point.stopId);
-                    } else {
-                        collapsedStopIds.delete(point.stopId);
-                    }
-                    syncAllProgressViews({ allowCompletionModal: true });
-                });
-
-                controls.appendChild(openBtn);
-                controls.appendChild(visitBtn);
-                controls.appendChild(skipBtn);
-
-                item.appendChild(header);
-                item.appendChild(controls);
-                stopsDrawerListEl.appendChild(item);
-            });
-        }
-
         function renderPointCards(walkData, lang) {
             stopActiveAudio();
 
@@ -3749,6 +3237,21 @@
 
             pointsContainer.innerHTML = "";
             const sortedPoints = [...(walkData?.points || [])].sort((a, b) => a.order - b.order);
+
+            if (sortedPoints.length === 0 && walkData?.status === "coming_soon") {
+                const notice = document.createElement("article");
+                notice.className = "route-card";
+                const box = document.createElement("div");
+                box.className = "route-content";
+                const msg = document.createElement("div");
+                msg.className = "point-planned-note";
+                msg.textContent = `${walkData.title} — ${t("walk.inDevelopmentSoon")}`;
+                box.appendChild(msg);
+                notice.appendChild(box);
+                pointsContainer.appendChild(notice);
+                return;
+            }
+
             const nextStopId = getNextTargetStopId(sortedPoints);
 
             sortedPoints.forEach((point) => {
@@ -3768,7 +3271,6 @@
                 const content = document.createElement("div");
                 content.className = "route-content";
 
-                // Верхняя строка: бейдж точки + прозрачные кнопки «✓ Отметить посещённой» и «Пропустить»
                 const cardTop = document.createElement("div");
                 cardTop.className = "point-card-top";
 
@@ -3800,31 +3302,11 @@
                     syncAllProgressViews({ allowCompletionModal: true });
                 });
 
-                const skipBtn = document.createElement("button");
-                skipBtn.type = "button";
-                skipBtn.className = `point-mini-action-btn ${st.visitStatus === "skipped" ? "is-active-state" : ""}`.trim();
-                skipBtn.textContent = st.visitStatus === "skipped"
-                    ? t("walk.btnUnskip")
-                    : t("walk.btnSkip");
-                skipBtn.addEventListener("click", (event) => {
-                    event.stopPropagation();
-                    const willBeSkipped = st.visitStatus !== "skipped";
-                    progressStore.markSkipped(point.stopId);
-                    if (willBeSkipped) {
-                        collapsedStopIds.add(point.stopId);
-                    } else {
-                        collapsedStopIds.delete(point.stopId);
-                    }
-                    syncAllProgressViews({ allowCompletionModal: true });
-                });
-
                 topActions.appendChild(visitBtn);
-                topActions.appendChild(skipBtn);
 
                 cardTop.appendChild(label);
                 cardTop.appendChild(topActions);
 
-                // Название точки: при свёрнутой карточке клик разворачивает её обратно
                 const title = document.createElement("h3");
                 title.className = `point-card-title ${isCollapsed ? "is-expandable" : ""}`.trim();
                 title.textContent = point.title;
@@ -3835,7 +3317,6 @@
                     });
                 }
 
-                // Сворачиваемое содержимое карточки
                 const collapsibleBody = document.createElement("div");
                 collapsibleBody.className = "point-collapsible-body";
 
@@ -3939,31 +3420,10 @@
 
         function syncAllProgressViews({ allowCompletionModal = false } = {}) {
             renderMapMarkers(activeWalk);
-            renderDrawerAndStatuses();
             renderPointCards(activeWalk, activeLang);
             if (allowCompletionModal) {
                 checkAutoCompletionTrigger();
             }
-        }
-
-        if (drawerResetBtn) {
-            drawerResetBtn.addEventListener("click", () => {
-                progressStore.reset();
-                collapsedStopIds.clear();
-                expandedStopIds.clear();
-                completionShownForCurrentRun = false;
-                closeCompletionModal();
-                routeToStartActive = false;
-                routeToStartSeq++;
-                clearRouteToStartLayer();
-                syncRouteToStartButtonUi();
-                renderRouteToStartStatusText();
-                if (fullRouteLatLngs.length > 1) {
-                    activeWalkingLatLngs = [...fullRouteLatLngs];
-                    refreshAllMapAnimalVisuals();
-                }
-                syncAllProgressViews();
-            });
         }
 
         syncAllProgressViews({ allowCompletionModal: false });
@@ -3974,6 +3434,11 @@
         }
 
         async function loadWalkingRoute(walkData) {
+            if (!walkData?.points?.length && walkData?.status === "coming_soon") {
+                routeStatus.textContent = t("walk.inDevelopmentSoon");
+                return;
+            }
+
             try {
                 if (!lastRouteMetrics) {
                     routeStatus.textContent = t("walk.routeLoading");
@@ -4050,8 +3515,6 @@
 
         await loadWalkingRoute(activeWalk);
 
-        // ЖИВОЙ GPS (watchPosition) И РАДИУС 5 М
-
         let userMarker = null;
         let accuracyCircle = null;
 
@@ -4125,7 +3588,6 @@
             if (routeToStartActive) {
                 updateRouteToStart({ fitView: !hadUserBefore });
             }
-            renderDrawerAndStatuses();
         }
 
         function startLiveGps() {
@@ -4179,8 +3641,6 @@
             }
         });
 
-        // СМЕНА ЯЗЫКА НА СТРАНИЦЕ ПРОГУЛКИ
-
         async function switchWalkLanguage(newLang) {
             if (!newLang) {
                 return;
@@ -4189,7 +3649,7 @@
             setSavedLanguage(newLang);
             activeLang = newLang;
             activeDict = await safeLoadLocale(activeLang);
-            activeWalk = await safeLoadWalk("intro", activeLang);
+            activeWalk = await safeLoadWalk(activeSlug, activeLang);
 
             updateLanguageUi(activeLang);
             initRouteToStartUi();
