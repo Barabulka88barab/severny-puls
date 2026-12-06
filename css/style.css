@@ -585,7 +585,7 @@ button:focus-visible {
 }
 
 
-/* 8. ФОТОГРАФИИ МАРШРУТОВ */
+/* 8. ФОТОГРАФИИ МАРШРУТОВ И ПОЛНОРАЗМЕРНЫЙ ФОН «ЛЕНИН» */
 
 .route-image {
     position: relative;
@@ -611,12 +611,6 @@ button:focus-visible {
     background-image: url("../images/murmansk-view-optimized.jpg");
 }
 
-/* Ледокол «Ленин» */
-
-.lenin-image {
-    background-image: url("../images/lenin.jpg");
-}
-
 .route-image::after {
     content: "";
     position: absolute;
@@ -631,6 +625,63 @@ button:focus-visible {
         );
 
     pointer-events: none;
+}
+
+/* Ледокол «Ленин» — фото на весь блок, отцентровано */
+
+.lenin-card {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #0b2440;
+}
+
+.lenin-full-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #0b2440;
+    background-image:
+        url("../images/lenin.jpg"),
+        url("images/lenin.jpg");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.lenin-full-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(4, 16, 32, 0.14) 0%,
+            rgba(4, 16, 32, 0.42) 45%,
+            rgba(4, 16, 32, 0.84) 100%
+        );
+    pointer-events: none;
+}
+
+.lenin-full-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 130px;
+}
+
+.lenin-full-content h3 {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.lenin-full-content p {
+    color: #f3f9ff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.lenin-full-content .route-info {
+    color: #e4f1fc;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
 }
 
 
@@ -667,9 +718,9 @@ button:focus-visible {
 }
 
 .paid {
-    background: rgba(89,169,255,0.10);
-    color: #d0eaff;
-    border-color: rgba(169,216,255,0.23);
+    background: rgba(89,169,255,0.18);
+    color: #e2f2ff;
+    border-color: rgba(169,216,255,0.34);
 }
 
 .route-content h3 {
@@ -690,7 +741,7 @@ button:focus-visible {
 .route-info {
     color: #d9e8f5;
     font-size: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 
@@ -718,18 +769,18 @@ button:focus-visible {
     background:
         linear-gradient(
             135deg,
-            rgba(117,195,255,0.17),
-            rgba(76,132,235,0.12) 55%,
-            rgba(153,195,255,0.07)
+            rgba(117,195,255,0.22),
+            rgba(76,132,235,0.16) 55%,
+            rgba(153,195,255,0.10)
         );
 
     backdrop-filter: blur(18px) saturate(170%);
     -webkit-backdrop-filter: blur(18px) saturate(170%);
 
     box-shadow:
-        0 5px 16px rgba(0,0,0,0.14),
-        inset 0 1px 1px rgba(255,255,255,0.25),
-        inset 0 -1px 1px rgba(255,255,255,0.04);
+        0 5px 16px rgba(0,0,0,0.18),
+        inset 0 1px 1px rgba(255,255,255,0.28),
+        inset 0 -1px 1px rgba(255,255,255,0.05);
 
     cursor: pointer;
     -webkit-appearance: none;
@@ -747,8 +798,8 @@ button:focus-visible {
     background:
         linear-gradient(
             135deg,
-            rgba(117,195,255,0.27),
-            rgba(76,132,235,0.20)
+            rgba(117,195,255,0.32),
+            rgba(76,132,235,0.24)
         );
 }
 
@@ -793,13 +844,25 @@ button:focus-visible {
 }
 
 .rides-card-header {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+}
+
+.rides-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    min-width: 0;
 }
 
 .rides-card-header h3 {
+    flex: 0 1 auto;
+    min-width: 0;
     font-size: 23px;
-    line-height: 1.3;
-    margin-bottom: 8px;
+    line-height: 1.25;
+    white-space: nowrap;
+    margin-bottom: 0;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
@@ -807,21 +870,35 @@ button:focus-visible {
     color: #f0f6fc;
     font-size: 14px;
     line-height: 1.55;
+    margin-bottom: 0;
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.40);
 }
 
 .ride-driver-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
+    justify-content: flex-end;
+    gap: 6px;
+    flex: 0 1 auto;
+    max-width: 58%;
+    min-width: 0;
+    margin-left: auto;
+    padding: 6px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 650;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
     color: #b8eaff;
     background: rgba(89, 169, 255, 0.14);
     border: 1px solid rgba(169, 216, 255, 0.28);
-    margin-bottom: 16px;
+}
+
+.ride-driver-badge[hidden] {
+    display: none;
 }
 
 .ride-form-grid {
@@ -991,8 +1068,18 @@ footer {
         border-radius: 25px;
     }
 
+    .rides-card-top {
+        gap: 8px;
+    }
+
     .rides-card-header h3 {
-        font-size: 21px;
+        font-size: 20px;
+    }
+
+    .ride-driver-badge {
+        max-width: 54%;
+        font-size: 11px;
+        padding: 5px 10px;
     }
 
     .ride-form-grid {
@@ -1001,6 +1088,14 @@ footer {
 
     .route-image {
         height: 175px;
+    }
+
+    .lenin-card {
+        min-height: 335px;
+    }
+
+    .lenin-full-content {
+        padding-top: 115px;
     }
 
     .route-content {
@@ -1057,6 +1152,14 @@ footer {
     .route-content,
     .rides-card {
         padding: 16px;
+    }
+
+    .rides-card-header h3 {
+        font-size: 18px;
+    }
+
+    .lenin-full-content {
+        padding-top: 105px;
     }
 
     .language-gate-grid {
