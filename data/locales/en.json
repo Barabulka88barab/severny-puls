@@ -31,6 +31,13 @@
     "footerLocation": "Murmansk · Russia",
     "changeLanguageLabel": "Language"
   },
+  "lenin": {
+    "badge": "NUCLEAR SHIP · MURMANSK",
+    "heading": "Icebreaker Lenin",
+    "description": "The world's first nuclear-powered icebreaker in Murmansk — stories of the Arctic and polar expeditions.",
+    "info": "⚓ Museum · 🎧 Audio",
+    "guideButton": "Audio Guide →"
+  },
   "rides": {
     "heading": "Trips Across the North",
     "description": "Rides around the city, to Teriberka, Kirovsk, or custom routes",

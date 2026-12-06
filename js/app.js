@@ -68,6 +68,22 @@ function getDriverCodeFromUrl() {
     }
 }
 
+function applyLeninTranslations(dict) {
+    const setText = (id, key) => {
+        const el = document.getElementById(id);
+        const value = translate(dict, key);
+        if (el && value) {
+            el.textContent = value;
+        }
+    };
+
+    setText("lenin-badge", "lenin.badge");
+    setText("lenin-heading", "lenin.heading");
+    setText("lenin-description", "lenin.description");
+    setText("lenin-info", "lenin.info");
+    setText("lenin-guide-btn", "lenin.guideButton");
+}
+
 function applyRidesTranslations(dict) {
     const setText = (id, key) => {
         const el = document.getElementById(id);
@@ -160,6 +176,7 @@ function applyHomeTranslations(dict, lang) {
         }
     }
 
+    applyLeninTranslations(dict);
     applyRidesTranslations(dict);
 }
 
