@@ -8,7 +8,7 @@ import {
 } from "./i18n.js";
 
 const RIDES_API_BASE = "http://127.0.0.1:8000";
-const RIDES_DEMO_MODE = false;
+const RIDES_DEMO_MODE = true;
 const DRIVER_SESSION_KEY = "severny_puls_qr_driver";
 const DEMO_RIDES_STORAGE_KEY = "severny_puls_demo_rides";
 
@@ -338,24 +338,6 @@ function renderCatalogCards(catalog, dict, lang) {
     });
 }
 
-function extractApiError(result, status) {
-    if (!result || !result.detail) {
-        return `HTTP ${status}`;
-    }
-    if (typeof result.detail === "string") {
-        return result.detail;
-    }
-    if (Array.isArray(result.detail)) {
-        return result.detail
-            .map((item) => {
-                const field = Array.isArray(item.loc) ? item.loc[item.loc.length - 1] : "";
-                return field ? `${field}: ${item.msg}` : item.msg;
-            })
-            .join("; ");
-    }
-    return JSON.stringify(result.detail);
-}
-
 function initRidesBooking() {
     const form = document.getElementById("ride-booking-form");
     const feedback = document.getElementById("ride-feedback");
@@ -443,7 +425,7 @@ function initRidesBooking() {
 
                 result = await response.json().catch(() => ({}));
                 if (!response.ok) {
-                    throw new Error(extractApiError(result, response.status));
+                    throw new Error(result.detail || `HTTP ${response.status}`);
                 }
             }
 
@@ -460,7 +442,7 @@ function initRidesBooking() {
         } catch (err) {
             const errMsg = translate(currentDict, "rides.errSend");
             showFeedback(
-                errMsg ? `${errMsg} (${err.message})` : `Не удалось отправить заявку: ${err.message}`,
+                errMsg || `Не удалось отправить заявку: ${err.message}`,
                 "error"
             );
         } finally {
