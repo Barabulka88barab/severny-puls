@@ -20,7 +20,7 @@
   },
   "settings": {
     "gpsEnabled": true,
-    "defaultTriggerRadius": 100,
+    "defaultTriggerRadius": 30,
     "showAnimalTracks": false,
     "hidePassedTrack": true,
     "repeatArrivalNotification": false
@@ -34,7 +34,6 @@
       "stopId": "stop-intro-1",
       "placeId": "place-five-corners",
       "order": 1,
-      "triggerRadius": 5,
       "hasInnerPoints": false,
       "overrideText": null,
       "overrideAudio": null
@@ -43,7 +42,6 @@
       "stopId": "stop-intro-2",
       "placeId": "place-intervention-victims",
       "order": 2,
-      "triggerRadius": 5,
       "hasInnerPoints": false,
       "overrideText": null,
       "overrideAudio": null
@@ -52,7 +50,6 @@
       "stopId": "stop-intro-3",
       "placeId": "place-cod-monument",
       "order": 3,
-      "triggerRadius": 5,
       "hasInnerPoints": false,
       "overrideText": null,
       "overrideAudio": null

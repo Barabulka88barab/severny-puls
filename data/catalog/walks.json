@@ -13,6 +13,7 @@
       "format": "walk",
       "durationMinutes": 10,
       "distanceMeters": 871.27,
+      "stopsCount": 3,
       "coverImage": "images/murmansk-center-optimized.jpg",
       "supportedLanguages": ["ru", "en", "zh-CN", "hi"],
       "title": {

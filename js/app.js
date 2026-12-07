@@ -4,13 +4,16 @@ import {
     getActiveLanguage,
     setSavedLanguage,
     loadLocale,
-    translate
+    translate,
+    isWeChatBrowser
 } from "./i18n.js";
 
 const RIDES_API_BASE = "http://127.0.0.1:8000";
 const RIDES_DEMO_MODE = true;
 const DRIVER_SESSION_KEY = "severny_puls_qr_driver";
 const DEMO_RIDES_STORAGE_KEY = "severny_puls_demo_rides";
+const WALK_PAGE_PATH = "routes/intro.html";
+const RIDES_TIME_ZONE = "Europe/Moscow";
 
 const languageGate = document.getElementById("language-gate");
 const openLanguageGateBtn = document.getElementById("open-language-gate");
@@ -104,6 +107,23 @@ function resolveDriverCode() {
     }
 
     return "";
+}
+
+// Сегодняшняя дата по Мурманску (МСК) в формате ГГГГ-ММ-ДД.
+// toISOString() даёт дату по UTC, и с 00:00 до 03:00 подставлялось «вчера».
+function getTodayIsoDate() {
+    try {
+        return new Intl.DateTimeFormat("en-CA", {
+            timeZone: RIDES_TIME_ZONE,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).format(new Date());
+    } catch {
+        const now = new Date();
+        const pad = (value) => String(value).padStart(2, "0");
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
 }
 
 function saveDemoRide(payload) {
@@ -297,8 +317,8 @@ function renderCatalogCards(catalog, dict, lang) {
         info.className = "route-info";
 
         const infoParts = [translate(dict, "home.formatWalk")];
-        if (walk.slug === "intro") {
-            infoParts.push(translate(dict, "home.stopsCount", { count: 3 }));
+        if (Number.isFinite(walk.stopsCount)) {
+            infoParts.push(translate(dict, "home.stopsCount", { count: walk.stopsCount }));
         } else if (Number.isFinite(walk.durationMinutes)) {
             infoParts.push(
                 translate(dict, "home.durationMinutes", { min: walk.durationMinutes })
@@ -317,7 +337,7 @@ function renderCatalogCards(catalog, dict, lang) {
 
         button.addEventListener("click", () => {
             if (isFree && walk.status === "published" && walk.slug) {
-                window.location.href = `routes/intro.html?walk=${encodeURIComponent(walk.slug)}`;
+                window.location.href = `${WALK_PAGE_PATH}?slug=${encodeURIComponent(walk.slug)}`;
                 return;
             }
 
@@ -348,7 +368,7 @@ function initRidesBooking() {
 
     const dateInput = document.getElementById("ride-date");
     if (dateInput && !dateInput.value) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
+        dateInput.value = getTodayIsoDate();
     }
 
     const driverCode = resolveDriverCode();
@@ -373,6 +393,7 @@ function initRidesBooking() {
         event.preventDefault();
 
         const currentDriver = resolveDriverCode();
+        const fromWeChat = isWeChatBrowser();
         const data = new FormData(form);
         const pickup = String(data.get("pickup_location") || "").trim();
         const dropoff = String(data.get("dropoff_location") || "").trim();
@@ -390,7 +411,9 @@ function initRidesBooking() {
         }
 
         const payload = {
-            source: currentDriver ? "qr_driver" : "pwa_button",
+            source: currentDriver
+                ? "qr_driver"
+                : (fromWeChat ? "wechat_webview" : "pwa_button"),
             driver_code: currentDriver || null,
             locale: getActiveLanguage(),
             direction_type: String(data.get("direction_type") || "custom"),
@@ -400,7 +423,7 @@ function initRidesBooking() {
             ride_time: rideTime,
             seats_count: seatsCount,
             passenger_name: String(data.get("passenger_name") || "").trim(),
-            contact_channel: String(data.get("contact_channel") || "telegram"),
+            contact_channel: String(data.get("contact_channel") || (fromWeChat ? "wechat" : "telegram")),
             contact_value: contactValue,
             passenger_note: String(data.get("passenger_note") || "").trim()
         };
@@ -437,7 +460,7 @@ function initRidesBooking() {
             );
             form.reset();
             if (dateInput) {
-                dateInput.value = new Date().toISOString().slice(0, 10);
+                dateInput.value = getTodayIsoDate();
             }
         } catch (err) {
             const errMsg = translate(currentDict, "rides.errSend");
@@ -448,6 +471,24 @@ function initRidesBooking() {
         } finally {
             submitBtn.disabled = false;
         }
+    });
+}
+
+// Карточка ледокола «Ленин»: прогулка пока не готова, вместо перехода на несуществующую страницу показываем «скоро».
+function initLeninCard() {
+    const button = document.getElementById("lenin-guide-btn");
+    if (!button) {
+        return;
+    }
+
+    button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const heading = document.getElementById("lenin-heading");
+        const title = heading ? heading.textContent.trim() : "";
+        const message = currentDict
+            ? translate(currentDict, "home.comingSoonAlert", { title })
+            : "";
+        window.alert(message || `${title} — скоро`);
     });
 }
 
@@ -486,17 +527,22 @@ async function selectAndRenderLanguage(lang) {
 async function initHomePage() {
     resolveDriverCode();
 
+    const fromWeChat = isWeChatBrowser();
     const savedLang = getSavedLanguage();
     const initialLang = getActiveLanguage();
 
     updateActiveLanguageButton(initialLang);
 
-    if (!savedLang) {
+    // Если зашли из WeChat и язык ещё не был сохранён — сразу ставим китайский и не блокируем экран окном выбора языка.
+    if (!savedLang && !fromWeChat) {
         showLanguageGate();
+    } else {
+        hideLanguageGate();
     }
 
     await selectAndRenderLanguage(initialLang);
     initRidesBooking();
+    initLeninCard();
 
     if (languageGate) {
         languageGate.querySelectorAll(".language-choice-btn").forEach((button) => {
@@ -527,7 +573,7 @@ initHomePage();
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js")
+        navigator.serviceWorker.register("./sw.js")
             .then((registration) => {
                 console.log("Service Worker зарегистрирован:", registration.scope);
             })

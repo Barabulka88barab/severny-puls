@@ -14,6 +14,14 @@ function projectUrl(path) {
     return new URL(ROOT_FROM_MODULE + path, import.meta.url);
 }
 
+export function isWeChatBrowser() {
+    try {
+        return /MicroMessenger/i.test(navigator.userAgent || "");
+    } catch {
+        return false;
+    }
+}
+
 export function isSupportedLanguage(code) {
     return typeof code === "string" && SUPPORTED_CODES.has(code);
 }
@@ -28,7 +36,27 @@ export function getSavedLanguage() {
 }
 
 export function getActiveLanguage() {
-    return getSavedLanguage() || "ru";
+    const saved = getSavedLanguage();
+    if (saved) {
+        return saved;
+    }
+
+    try {
+        const fromUrl = new URLSearchParams(window.location.search).get("lang");
+        if (isSupportedLanguage(fromUrl)) {
+            setSavedLanguage(fromUrl);
+            return fromUrl;
+        }
+    } catch {
+        // Игнорируем ошибку URLSearchParams
+    }
+
+    if (isWeChatBrowser()) {
+        setSavedLanguage("zh-CN");
+        return "zh-CN";
+    }
+
+    return "ru";
 }
 
 export function setSavedLanguage(code) {

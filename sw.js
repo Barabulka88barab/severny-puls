@@ -1,73 +1,81 @@
-const CACHE_NAME = "severny-puls-v12";
+const CACHE_NAME = "severny-puls-v13";
 const CACHE_PREFIX = "severny-puls-";
 
 // Только заранее разрешённые статические файлы.
 // API, персональные данные, платный контент и видео сюда не добавлять.
 
 const APP_FILES = [
-    "/",
-    "/index.html",
-    "/manifest.json",
+    "./",
+    "index.html",
+    "manifest.json",
 
     // Основные стили и скрипты
-    "/css/style.css",
-    "/js/app.js",
-    "/js/i18n.js",
-    "/js/walk-progress.js",
-    "/js/data/walk-loader.js",
+    "css/style.css",
+    "js/app.js",
+    "js/i18n.js",
+    "js/walk-progress.js",
+    "js/data/walk-loader.js",
 
     // Словари локализации
-    "/data/locales/ru.json",
-    "/data/locales/en.json",
-    "/data/locales/zh-CN.json",
-    "/data/locales/hi.json",
+    "data/locales/ru.json",
+    "data/locales/en.json",
+    "data/locales/zh-CN.json",
+    "data/locales/hi.json",
 
     // Каталог, данные прогулки и библиотека Place
-    "/data/catalog/walks.json",
-    "/data/walks/intro/walk.json",
-    "/data/places/five-corners.json",
-    "/data/places/intervention-victims.json",
-    "/data/places/cod-monument.json",
+    "data/catalog/walks.json",
+    "data/walks/intro/walk.json",
+    "data/places/five-corners.json",
+    "data/places/intervention-victims.json",
+    "data/places/cod-monument.json",
 
     // Страница бесплатной прогулки
-    "/routes/intro.html",
+    "routes/intro.html",
 
     // Сохранённая геометрия пешеходного маршрута
-    "/routes/data/intro-route.geojson",
+    "routes/data/intro-route.geojson",
 
     // Локальная библиотека Leaflet
-    "/vendor/leaflet/leaflet.css",
-    "/vendor/leaflet/leaflet.js",
+    "vendor/leaflet/leaflet.css",
+    "vendor/leaflet/leaflet.js",
 
     // Изображения Leaflet
-    "/vendor/leaflet/images/layers.png",
-    "/vendor/leaflet/images/layers-2x.png",
-    "/vendor/leaflet/images/marker-icon.png",
-    "/vendor/leaflet/images/marker-icon-2x.png",
-    "/vendor/leaflet/images/marker-shadow.png",
+    "vendor/leaflet/images/layers.png",
+    "vendor/leaflet/images/layers-2x.png",
+    "vendor/leaflet/images/marker-icon.png",
+    "vendor/leaflet/images/marker-icon-2x.png",
+    "vendor/leaflet/images/marker-shadow.png",
 
     // Изображения карточек маршрутов
-    "/images/murmansk-center-optimized.jpg",
-    "/images/murmansk-view-optimized.jpg",
+    "images/murmansk-center-optimized.jpg",
+    "images/murmansk-view-optimized.jpg",
 
     // Фотографии точек бесплатной прогулки
-    "/images/points/five-corners/5conersmain.jpg",
-    "/images/points/five-corners/5conerarctikaold.jpg",
-    "/images/points/five-corners/5conersold.jpg",
-    "/images/points/five-corners/5conersview.jpg",
-    "/images/points/intervention-victims/pzimain.jpg",
-    "/images/points/intervention-victims/pziold.jpg",
-    "/images/points/intervention-victims/pziview.jpg",
-    "/images/points/cod-monument/treskamain.jpg",
-    "/images/points/cod-monument/treskaipalo.jpg",
+    "images/points/five-corners/5conersmain.jpg",
+    "images/points/five-corners/5conerarctikaold.jpg",
+    "images/points/five-corners/5conersold.jpg",
+    "images/points/five-corners/5conersview.jpg",
+    "images/points/intervention-victims/pzimain.jpg",
+    "images/points/intervention-victims/pziold.jpg",
+    "images/points/intervention-victims/pziview.jpg",
+    "images/points/cod-monument/treskamain.jpg",
+    "images/points/cod-monument/treskaipalo.jpg",
 
     // Иконки приложения
-    "/images/icons/severny_puls_icon_192x192.png",
-    "/images/icons/severny_puls_icon_512x512.png"
+    "images/icons/severny_puls_icon_192x192.png",
+    "images/icons/severny_puls_icon_512x512.png"
 ];
 
+// Папка, где лежит sw.js, считается корнем приложения.
+// Так сайт работает и в корне домена, и в подпапке (например, /pulse/).
+const BASE_URL = new URL("./", self.location.href);
+const BASE_PATH = BASE_URL.pathname;
+
+// Полные адреса файлов для кеширования
+const APP_URLS = APP_FILES.map((file) => new URL(file, BASE_URL).href);
+
 // Быстрый список разрешённых путей
-const ALLOWED_PATHS = new Set(APP_FILES);
+const ALLOWED_PATHS = new Set(APP_URLS.map((href) => new URL(href).pathname));
 
 
 // =====================================
@@ -82,7 +90,7 @@ self.addEventListener("install", (event) => {
 
             .then((cache) => {
 
-                return cache.addAll(APP_FILES);
+                return cache.addAll(APP_URLS);
 
             })
 
@@ -217,12 +225,12 @@ self.addEventListener("fetch", (event) => {
                 if (
                     request.mode === "navigate" &&
                     (
-                        url.pathname === "/" ||
-                        url.pathname === "/index.html"
+                        url.pathname === BASE_PATH ||
+                        url.pathname === BASE_PATH + "index.html"
                     )
                 ) {
 
-                    const fallback = await cache.match("/index.html");
+                    const fallback = await cache.match(BASE_PATH + "index.html");
 
                     if (fallback) {
                         return fallback;

@@ -1393,14 +1393,16 @@
 
     <!-- ЛОГИКА ПРОГУЛКИ -->
 
-    <script type="module">
+ <script type="module">
 
         import {
             SUPPORTED_LANGUAGES,
+            getSavedLanguage,
             getActiveLanguage,
             setSavedLanguage,
             loadLocale,
-            translate
+            translate,
+            isWeChatBrowser
         } from "../js/i18n.js";
         import { loadWalk } from "../js/data/walk-loader.js";
         import {
@@ -1458,6 +1460,9 @@
             "walk.externalYandexMaps": "Яндекс Карты",
             "walk.externalAppleMaps": "Apple Maps",
             "walk.externalGoogleMaps": "Google Maps",
+            "walk.wechatCopyCoords": "📋 Скопировать координаты старта",
+            "walk.wechatCoordsCopied": "✓ Координаты скопированы",
+            "walk.wechatNavHint": "В WeChat внешние навигаторы могут не открываться — скопируйте координаты для карты.",
             "walk.pointBadge": "ТОЧКА {order}",
             "walk.galleryRegionLabel": "Фотогалерея: {title}",
             "walk.prevPhotoLabel": "Предыдущая фотография",
@@ -1499,7 +1504,6 @@
             "walk.postcardShareText": "Северный пульс · {walkTitle}: посещено {visited} из {total} остановок (пропущено: {skipped})."
         };
 
-        // ЖЁСТКАЯ ПРИВЯЗКА К ЛОКАЛИЗАЦИИ И ПУТЬ К ../icons/
         const ANIMAL_PROFILES = {
             ru: {
                 code: "ru",
@@ -1608,6 +1612,27 @@
         const linkAppleMaps = document.getElementById("link-apple-maps");
         const linkGoogleMaps = document.getElementById("link-google-maps");
 
+        const wechatCoordsBox = document.createElement("div");
+        wechatCoordsBox.style.marginTop = "8px";
+        wechatCoordsBox.style.fontSize = "12px";
+        wechatCoordsBox.style.color = "#dcefff";
+        wechatCoordsBox.hidden = true;
+
+        const wechatCoordsText = document.createElement("div");
+        const wechatCoordsHint = document.createElement("div");
+        wechatCoordsHint.style.marginTop = "4px";
+        wechatCoordsHint.style.color = "#ffe3b3";
+
+        const wechatCopyBtn = document.createElement("button");
+        wechatCopyBtn.type = "button";
+        wechatCopyBtn.className = "point-mini-action-btn";
+        wechatCopyBtn.style.marginTop = "6px";
+
+        wechatCoordsBox.appendChild(wechatCoordsText);
+        wechatCoordsBox.appendChild(wechatCopyBtn);
+        wechatCoordsBox.appendChild(wechatCoordsHint);
+        externalMapsLinks?.parentNode?.insertBefore(wechatCoordsBox, externalMapsLinks.nextSibling);
+
         const arrivalToast = document.getElementById("arrival-toast");
         const arrivalToastTitle = document.getElementById("arrival-toast-title");
         const arrivalToastSubtitle = document.getElementById("arrival-toast-subtitle");
@@ -1663,7 +1688,7 @@
                 return await loadWalk(slug, lang);
             } catch (error) {
                 const entry = await findCatalogEntry(slug);
-                const isComingSoon = entry && !entry.dataPath;
+                const isComingSoon = entry && (!entry.dataPath || entry.status === "coming_soon");
                 if (!isComingSoon) {
                     console.error("Ошибка загрузки прогулки:", error);
                 }
@@ -1698,6 +1723,8 @@
             }
         }
 
+        const hadSavedLangAtStart = Boolean(getSavedLanguage());
+        const enteredFromWeChat = isWeChatBrowser();
         let activeLang = getActiveLanguage();
         let activeDict = await safeLoadLocale(activeLang);
         let activeWalk = null;
@@ -1770,14 +1797,14 @@
             const markerSize = Math.round(42 * factor);
             const pawSize = Math.round(22 * factor);
             const lateralOffsetPx = Math.round(6.8 * factor);
-            const stepDistanceMeters = Math.max(12, Math.round(24 / factor));
+            const stepDistancePx = Math.round(pawSize * 2.5);
             return {
                 zoom,
                 factor,
                 markerSize,
                 pawSize,
                 lateralOffsetPx,
-                stepDistanceMeters
+                stepDistancePx
             };
         }
 
@@ -1794,25 +1821,6 @@
             });
         }
 
-        function computeBearingDeg(currentMap, lat1, lng1, lat2, lng2) {
-            if (currentMap && typeof currentMap.latLngToLayerPoint === "function") {
-                const p1 = currentMap.latLngToLayerPoint([lat1, lng1]);
-                const p2 = currentMap.latLngToLayerPoint([lat2, lng2]);
-                const dx = p2.x - p1.x;
-                const dy = p2.y - p1.y;
-                if (Math.hypot(dx, dy) > 0.001) {
-                    return (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-                }
-            }
-            const toRad = (deg) => (deg * Math.PI) / 180;
-            const dLon = toRad(lng2 - lng1);
-            const y = Math.sin(dLon) * Math.cos(toRad(lat2));
-            const x =
-                Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
-                Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
-            return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
-        }
-
         function renderPawPrintsAlongLatLngs(targetGroup, latLngs, currentMap, options = {}) {
             if (!targetGroup || !currentMap) {
                 return;
@@ -1825,37 +1833,37 @@
 
             const animalId = resolveActiveAnimalId(activeLang);
             const profile = ANIMAL_PROFILES[animalId] || ANIMAL_PROFILES.ru;
-            const { pawSize, lateralOffsetPx, stepDistanceMeters } = getMapScaleMetrics(currentMap);
+            const { pawSize, lateralOffsetPx, stepDistancePx } = getMapScaleMetrics(currentMap);
             const pawSvg = profile.pawSvg;
+
+            const pts = latLngs.map(([lat, lng]) => currentMap.latLngToLayerPoint([lat, lng]));
 
             let accumulated = 0;
             let stepIndex = 0;
 
-            for (let i = 0; i < latLngs.length - 1; i++) {
-                const [latA, lngA] = latLngs[i];
-                const [latB, lngB] = latLngs[i + 1];
-                const segMeters = calculateDistanceMeters(latA, lngA, latB, lngB);
+            for (let i = 0; i < pts.length - 1; i++) {
+                const a = pts[i];
+                const b = pts[i + 1];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const segPx = Math.hypot(dx, dy);
 
-                if (!Number.isFinite(segMeters) || segMeters < 0.5) {
+                if (!Number.isFinite(segPx) || segPx < 0.5) {
                     continue;
                 }
 
-                const bearingDeg = computeBearingDeg(currentMap, latA, lngA, latB, lngB);
-                const rad = (bearingDeg * Math.PI) / 180;
-                const perpX = Math.cos(rad);
-                const perpY = Math.sin(rad);
+                const bearingDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+                const ux = dx / segPx;
+                const uy = dy / segPx;
+                const perpX = -uy;
+                const perpY = ux;
 
-                let cursorMeters = stepDistanceMeters - accumulated;
-                while (cursorMeters <= segMeters) {
-                    const tRatio = cursorMeters / segMeters;
-                    const pLat = latA + (latB - latA) * tRatio;
-                    const pLng = lngA + (lngB - lngA) * tRatio;
-
+                let cursorPx = stepDistancePx - accumulated;
+                while (cursorPx <= segPx) {
                     const side = stepIndex % 2 === 0 ? -1 : 1;
-                    const basePt = currentMap.latLngToLayerPoint([pLat, pLng]);
                     const shiftedPt = L.point(
-                        basePt.x + perpX * lateralOffsetPx * side,
-                        basePt.y + perpY * lateralOffsetPx * side
+                        a.x + ux * cursorPx + perpX * lateralOffsetPx * side,
+                        a.y + uy * cursorPx + perpY * lateralOffsetPx * side
                     );
                     const shiftedLatLng = currentMap.layerPointToLatLng(shiftedPt);
 
@@ -1873,10 +1881,10 @@
                     }).addTo(targetGroup);
 
                     stepIndex++;
-                    cursorMeters += stepDistanceMeters;
+                    cursorPx += stepDistancePx;
                 }
 
-                accumulated = segMeters - (cursorMeters - stepDistanceMeters);
+                accumulated = segPx - (cursorPx - stepDistancePx);
             }
         }
 
@@ -1951,15 +1959,38 @@
                 if (externalMapsLinks) {
                     externalMapsLinks.hidden = true;
                 }
+                wechatCoordsBox.hidden = true;
                 return;
-            }
-
-            if (externalMapsLinks) {
-                externalMapsLinks.hidden = false;
             }
 
             const destLat = firstPoint.coordinates.lat;
             const destLng = firstPoint.coordinates.lng;
+            const coordsStr = `${destLat.toFixed(6)}, ${destLng.toFixed(6)}`;
+
+            if (isWeChatBrowser()) {
+                if (externalMapsLinks) {
+                    externalMapsLinks.hidden = true;
+                }
+                wechatCoordsBox.hidden = false;
+                wechatCoordsText.textContent = `${firstPoint.title}: ${coordsStr}`;
+                wechatCopyBtn.textContent = t("walk.wechatCopyCoords");
+                wechatCoordsHint.textContent = t("walk.wechatNavHint");
+                wechatCopyBtn.onclick = async () => {
+                    try {
+                        await navigator.clipboard.writeText(coordsStr);
+                        wechatCopyBtn.textContent = t("walk.wechatCoordsCopied");
+                    } catch {
+                        wechatCoordsText.textContent = `${firstPoint.title}: ${coordsStr}`;
+                    }
+                };
+                return;
+            }
+
+            wechatCoordsBox.hidden = true;
+            if (externalMapsLinks) {
+                externalMapsLinks.hidden = false;
+            }
+
             const hasUser = Boolean(
                 lastUserCoords &&
                 Number.isFinite(lastUserCoords.lat) &&
@@ -2149,6 +2180,7 @@
                 if (externalMapsLinks) {
                     externalMapsLinks.hidden = true;
                 }
+                wechatCoordsBox.hidden = true;
                 return;
             }
             routeToStartButton.hidden = false;
@@ -2607,6 +2639,12 @@
             }
             languageGate.hidden = true;
             document.body.style.overflow = "";
+        }
+
+        if (!hadSavedLangAtStart && !enteredFromWeChat) {
+            showLanguageGate();
+        } else {
+            hideLanguageGate();
         }
 
         function showArrivalNotification(point) {
@@ -3134,7 +3172,6 @@
             return null;
         }
 
-        // ИНИЦИАЛИЗАЦИЯ ДАННЫХ И ПРОГРЕССА ПО activeSlug
         activeWalk = await safeLoadWalk(activeSlug, activeLang);
         progressStore = new WalkProgressStore({
             walkId: activeWalk.walkId,
@@ -3518,6 +3555,9 @@
         let userMarker = null;
         let accuracyCircle = null;
 
+        const ARRIVAL_DEFAULT_RADIUS_M = 30;
+        const ARRIVAL_MAX_ACCURACY_M = 40;
+
         function handlePositionUpdate(position) {
             const lat = position.coords.latitude;
             const lng = position.coords.longitude;
@@ -3574,8 +3614,14 @@
                     point.coordinates.lat,
                     point.coordinates.lng
                 );
-                const radius = Number.isFinite(point.triggerRadius) ? point.triggerRadius : 5;
-                if (distance <= radius) {
+                const radius = Number.isFinite(point.triggerRadius)
+                    ? point.triggerRadius
+                    : ARRIVAL_DEFAULT_RADIUS_M;
+                const accuracyMeters = position.coords.accuracy;
+                const accuracyIsAcceptable =
+                    !Number.isFinite(accuracyMeters) ||
+                    accuracyMeters <= ARRIVAL_MAX_ACCURACY_M;
+                if (accuracyIsAcceptable && distance <= radius) {
                     const isFirstTime = progressStore.markArrivalNotified(point.stopId);
                     if (isFirstTime) {
                         showArrivalNotification(point);
@@ -3687,6 +3733,22 @@
             });
         }
 
+    </script>
+
+    <!-- Service Worker: отдельным обычным скриптом, чтобы работал независимо от модуля страницы -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            const registerServiceWorker = () => {
+                navigator.serviceWorker.register("../sw.js").catch((error) => {
+                    console.error("Ошибка регистрации Service Worker:", error);
+                });
+            };
+            if (document.readyState === "complete") {
+                registerServiceWorker();
+            } else {
+                window.addEventListener("load", registerServiceWorker);
+            }
+        }
     </script>
 
 </body>

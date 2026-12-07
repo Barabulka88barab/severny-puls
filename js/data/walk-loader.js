@@ -82,6 +82,10 @@ export async function loadWalk(slug, lang = "ru") {
         throw new Error(`Для прогулки "${slug}" ещё не подготовлены данные маршрута.`);
     }
 
+    if (walkEntry.status !== "published") {
+        throw new Error(`Прогулка "${slug}" ещё не опубликована.`);
+    }
+
     const walk = await readJson(walkEntry.dataPath);
 
     if (!Array.isArray(walk.stops) || walk.stops.length === 0) {
@@ -168,7 +172,7 @@ export async function loadWalk(slug, lang = "ru") {
         ...walk,
         walkVersion: walk.walkVersion ?? walkEntry.walkVersion ?? 1,
         title: resolveLocalizedText(walk.title, activeLang),
-        description: resolveLocalizedText(walk.shortDescription || catalog.walks[0]?.shortDescription, activeLang),
+        description: resolveLocalizedText(walk.shortDescription || walkEntry.shortDescription, activeLang),
         points,
         routeGeometry,
         segments
