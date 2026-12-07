@@ -5,7 +5,8 @@ import {
     setSavedLanguage,
     loadLocale,
     translate,
-    isWeChatBrowser
+    isWeChatBrowser,
+    isSupportedLanguage
 } from "./i18n.js";
 
 const RIDES_API_BASE = "http://127.0.0.1:8000";
@@ -109,8 +110,6 @@ function resolveDriverCode() {
     return "";
 }
 
-// Сегодняшняя дата по Мурманску (МСК) в формате ГГГГ-ММ-ДД.
-// toISOString() даёт дату по UTC, и с 00:00 до 03:00 подставлялось «вчера».
 function getTodayIsoDate() {
     try {
         return new Intl.DateTimeFormat("en-CA", {
@@ -474,7 +473,6 @@ function initRidesBooking() {
     });
 }
 
-// Карточка ледокола «Ленин»: прогулка пока не готова, вместо перехода на несуществующую страницу показываем «скоро».
 function initLeninCard() {
     const button = document.getElementById("lenin-guide-btn");
     if (!button) {
@@ -527,14 +525,20 @@ async function selectAndRenderLanguage(lang) {
 async function initHomePage() {
     resolveDriverCode();
 
+    let urlLang = "";
+    try {
+        urlLang = new URLSearchParams(window.location.search).get("lang") || "";
+    } catch {
+        urlLang = "";
+    }
+
     const fromWeChat = isWeChatBrowser();
     const savedLang = getSavedLanguage();
     const initialLang = getActiveLanguage();
 
     updateActiveLanguageButton(initialLang);
 
-    // Если зашли из WeChat и язык ещё не был сохранён — сразу ставим китайский и не блокируем экран окном выбора языка.
-    if (!savedLang && !fromWeChat) {
+    if (!savedLang && !fromWeChat && !isSupportedLanguage(urlLang)) {
         showLanguageGate();
     } else {
         hideLanguageGate();

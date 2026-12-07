@@ -1393,7 +1393,7 @@
 
     <!-- ЛОГИКА ПРОГУЛКИ -->
 
- <script type="module">
+    <script type="module">
 
         import {
             SUPPORTED_LANGUAGES,
@@ -1402,7 +1402,8 @@
             setSavedLanguage,
             loadLocale,
             translate,
-            isWeChatBrowser
+            isWeChatBrowser,
+            isSupportedLanguage
         } from "../js/i18n.js";
         import { loadWalk } from "../js/data/walk-loader.js";
         import {
@@ -1721,6 +1722,13 @@
                     points: []
                 };
             }
+        }
+
+        let urlLang = "";
+        try {
+            urlLang = new URLSearchParams(window.location.search).get("lang") || "";
+        } catch {
+            urlLang = "";
         }
 
         const hadSavedLangAtStart = Boolean(getSavedLanguage());
@@ -2641,7 +2649,7 @@
             document.body.style.overflow = "";
         }
 
-        if (!hadSavedLangAtStart && !enteredFromWeChat) {
+        if (!hadSavedLangAtStart && !enteredFromWeChat && !isSupportedLanguage(urlLang)) {
             showLanguageGate();
         } else {
             hideLanguageGate();
@@ -3735,7 +3743,7 @@
 
     </script>
 
-    <!-- Service Worker: отдельным обычным скриптом, чтобы работал независимо от модуля страницы -->
+    <!-- Service Worker -->
     <script>
         if ("serviceWorker" in navigator) {
             const registerServiceWorker = () => {
