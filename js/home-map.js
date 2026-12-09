@@ -1,381 +1,401 @@
+// js/home-map.js — карта главного экрана «Северного пульса» с маршрутами и POI (аптеки, туалеты, кафе)
 (function () {
-  "use strict";
+  const MURMANSK_CENTER = [68.9707, 33.0749];
+  const MURMANSK_ZOOM = 13;
+  const CATALOG_URL = "data/catalog/walks.json";
 
-  const UI_LABELS = {
+  const I18N = {
     ru: {
       title: "Карта города и маршрутов",
       collapse: "Свернуть",
       expand: "Развернуть",
-      filterRoutes: "Маршруты",
-      filterPharmacy: "Аптеки",
-      filterToilet: "Туалеты",
-      filterCafe: "Кафе",
+      routes: "Маршруты",
+      pharmacy: "Аптеки",
+      toilet: "Туалеты",
+      cafe: "Кафе",
       legendFree: "Бесплатный маршрут",
       legendPaid: "Платный маршрут",
-      openWalk: "Открыть маршрут",
-      comingSoon: "Скоро",
-      sponsored: "Партнёр",
-      inProgress: "Материал в разработке"
+      catToilet: "Туалет",
+      catPharmacy: "Аптека",
+      catCafe: "Кафе",
+      address: "Адрес",
+      hours: "Часы работы",
+      access: "Доступ",
+      phone: "Телефон",
+      notes: "Примечание",
+      needsCheck: "Требует проверки точки/режима",
+      routeTo: "Построить маршрут →",
     },
     en: {
       title: "City & Routes Map",
       collapse: "Collapse",
       expand: "Expand",
-      filterRoutes: "Routes",
-      filterPharmacy: "Pharmacies",
-      filterToilet: "Restrooms",
-      filterCafe: "Cafes",
+      routes: "Routes",
+      pharmacy: "Pharmacies",
+      toilet: "Restrooms",
+      cafe: "Cafes",
       legendFree: "Free route",
       legendPaid: "Paid route",
-      openWalk: "Open route",
-      comingSoon: "Coming soon",
-      sponsored: "Partner",
-      inProgress: "Content in progress"
+      catToilet: "Restroom",
+      catPharmacy: "Pharmacy",
+      catCafe: "Cafe",
+      address: "Address",
+      hours: "Hours",
+      access: "Access",
+      phone: "Phone",
+      notes: "Note",
+      needsCheck: "Needs location/hours check",
+      routeTo: "Directions →",
     },
     "zh-CN": {
       title: "城市与路线地图",
       collapse: "收起",
       expand: "展开",
-      filterRoutes: "步行路线",
-      filterPharmacy: "药店",
-      filterToilet: "卫生间",
-      filterCafe: "咖啡馆/餐厅",
+      routes: "路线",
+      pharmacy: "药店",
+      toilet: "洗手间",
+      cafe: "咖啡馆",
       legendFree: "免费路线",
       legendPaid: "付费路线",
-      openWalk: "打开路线",
-      comingSoon: "即将推出",
-      sponsored: "合作伙伴",
-      inProgress: "内容制作中"
+      catToilet: "洗手间",
+      catPharmacy: "药店",
+      catCafe: "咖啡馆",
+      address: "地址",
+      hours: "营业时间",
+      access: "通行说明",
+      phone: "电话",
+      notes: "备注",
+      needsCheck: "待核实位置或营业时间",
+      routeTo: "导航前往 →",
     },
     hi: {
       title: "शहर और मार्ग मानचित्र",
-      collapse: "छोटा करें",
-      expand: "खोलें",
-      filterRoutes: "मार्ग",
-      filterPharmacy: "फार्मेसी",
-      filterToilet: "शौचालय",
-      filterCafe: "कैफ़े",
+      collapse: "समेड़ें",
+      expand: "विस्तार करें",
+      routes: "मार्ग",
+      pharmacy: "फार्मेसी",
+      toilet: "शौचालय",
+      cafe: "कैफ़े",
       legendFree: "निःशुल्क मार्ग",
       legendPaid: "सशुल्क मार्ग",
-      openWalk: "मार्ग खोलें",
-      comingSoon: "जल्द आ रहा है",
-      sponsored: "पार्टनर",
-      inProgress: "सामग्री निर्माणाधीन है"
-    }
+      catToilet: "शौचालय",
+      catPharmacy: "फार्मेसी",
+      catCafe: "कैफ़े",
+      address: "पता",
+      hours: "समय",
+      access: "पहुँच",
+      phone: "फ़ोन",
+      notes: "नोट",
+      needsCheck: "स्थान या समय की जाँच आवश्यक",
+      routeTo: "मार्ग देखें →",
+    },
   };
 
-  const state = {
-    map: null,
-    lang: "ru",
-    layers: {
-      routes: null,
-      pharmacy: null,
-      toilet: null,
-      cafe: null
-    },
-    active: {
-      routes: true,
-      pharmacy: true,
-      toilet: true,
-      cafe: true
-    },
-    catalogData: [],
-    poiData: []
-  };
-
-  function getLang() {
-    const saved =
-      localStorage.getItem("sp_lang") ||
-      localStorage.getItem("lang") ||
-      document.documentElement.lang ||
-      "ru";
-    return UI_LABELS[saved] ? saved : "ru";
-  }
-
-  function t(key) {
-    const dict = UI_LABELS[state.lang] || UI_LABELS.ru;
-    return dict[key] || UI_LABELS.ru[key] || key;
-  }
-
-  // Без автоматической подстановки русского при отсутствии перевода
-  function pickLocalized(field) {
-    if (!field) return t("inProgress");
-    if (typeof field === "string") return field;
-    const val = field[state.lang];
-    return val && String(val).trim() ? String(val).trim() : t("inProgress");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
+  function escapeHtml(value) {
+    return String(value ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function getPoiVisual(item) {
-    if (item.category === "pharmacy") {
-      return item.subtype === "24h"
-        ? { icon: "24", cls: "sp-poi-pharmacy-24h" }
-        : { icon: "✚", cls: "sp-poi-pharmacy-day" };
-    }
-    if (item.category === "toilet") {
-      if (item.subtype === "gas_station") return { icon: "⛽", cls: "sp-poi-toilet-gas_station" };
-      if (item.subtype === "supermarket") return { icon: "🛒", cls: "sp-poi-toilet-supermarket" };
-      return { icon: "WC", cls: "sp-poi-toilet-free" };
-    }
-    return { icon: "☕", cls: "sp-poi-cafe" };
+  function resolveLang(lang) {
+    const candidate =
+      lang ||
+      localStorage.getItem("sp_lang") ||
+      document.documentElement.lang ||
+      "ru";
+    if (I18N[candidate]) return candidate;
+    const base = String(candidate).split("-")[0];
+    return I18N[base] ? base : "ru";
   }
 
-  function buildPoiPopup(item) {
-    const badge = item.isSponsored
-      ? `<div class="sp-popup-badge">${escapeHtml(t("sponsored"))}</div>`
+  function is24Hours(hours) {
+    const text = String(hours || "").toLowerCase();
+    return (
+      text.includes("24") ||
+      text.includes("круглосуточ") ||
+      (text.includes("00:00") && text.includes("24:00"))
+    );
+  }
+
+  function getPoiVisualMeta(item, dict) {
+    const cat = String(item.category || "").toLowerCase();
+    const sub = String(item.subcategory || "").toLowerCase();
+
+    if (cat === "pharmacy") {
+      const h24 = sub.includes("24") || is24Hours(item.opening_hours);
+      return {
+        categoryKey: "pharmacy",
+        label: dict.catPharmacy,
+        symbol: "✚",
+        modifierClass: h24 ? "sp-poi-pharmacy-24h" : "sp-poi-pharmacy-day",
+      };
+    }
+
+    if (cat === "toilet") {
+      let modifierClass = "sp-poi-toilet-free";
+      if (sub.includes("gas") || sub.includes("azs") || sub.includes("fuel")) {
+        modifierClass = "sp-poi-toilet-gas_station";
+      } else if (sub.includes("supermarket") || sub.includes("mall") || sub.includes("shop")) {
+        modifierClass = "sp-poi-toilet-supermarket";
+      }
+      return {
+        categoryKey: "toilet",
+        label: dict.catToilet,
+        symbol: "WC",
+        modifierClass,
+      };
+    }
+
+    return {
+      categoryKey: cat || "other",
+      label: dict.catCafe,
+      symbol: "☕",
+      modifierClass: "sp-poi-cafe",
+    };
+  }
+
+  function buildPoiPopupHtml(item, lat, lon, dict) {
+    const meta = getPoiVisualMeta(item, dict);
+    const title = escapeHtml(item.name || meta.label);
+    const badge = item.needs_check
+      ? `<div class="sp-popup-badge">${escapeHtml(dict.needsCheck)}</div>`
       : "";
-    const title = escapeHtml(pickLocalized(item.title));
-    const address = escapeHtml(pickLocalized(item.address));
-    const hours = escapeHtml(pickLocalized(item.hours));
-    const note = escapeHtml(pickLocalized(item.note));
+
+    const rows = [
+      item.address ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.address)}:</strong> ${escapeHtml(item.address)}</div>` : "",
+      item.opening_hours ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.hours)}:</strong> ${escapeHtml(item.opening_hours)}</div>` : "",
+      item.access ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.access)}:</strong> ${escapeHtml(item.access)}</div>` : "",
+      item.phone ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.phone)}:</strong> ${escapeHtml(item.phone)}</div>` : "",
+      item.notes ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.notes)}:</strong> ${escapeHtml(item.notes)}</div>` : "",
+    ].join("");
+
+    const osmUrl = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(lat)}&mlon=${encodeURIComponent(lon)}#map=17/${encodeURIComponent(lat)}/${encodeURIComponent(lon)}`;
 
     return `
       <div class="sp-popup">
         ${badge}
+        <div class="sp-popup-meta">${escapeHtml(meta.label)}</div>
         <div class="sp-popup-title">${title}</div>
-        <div class="sp-popup-meta">📍 ${address}</div>
-        <div class="sp-popup-meta">🕒 ${hours}</div>
-        <div class="sp-popup-meta">${note}</div>
+        ${rows}
+        <a class="sp-popup-link" href="${osmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.routeTo)}</a>
       </div>
     `;
   }
 
-  function renderPoiMarkers() {
-    state.layers.pharmacy.clearLayers();
-    state.layers.toilet.clearLayers();
-    state.layers.cafe.clearLayers();
-
-    state.poiData.forEach((item) => {
-      if (!Array.isArray(item.coords) || item.coords.length < 2) return;
-      const targetLayer = state.layers[item.category];
-      if (!targetLayer) return;
-
-      const vis = getPoiVisual(item);
-      const markerIcon = L.divIcon({
-        className: "",
-        html: `<div class="sp-poi-marker ${vis.cls}">${vis.icon}</div>`,
-        iconSize: [30, 30],
-        iconAnchor: [15, 15],
-        popupAnchor: [0, -15]
-      });
-
-      L.marker(item.coords, { icon: markerIcon })
-        .bindPopup(buildPoiPopup(item))
-        .addTo(targetLayer);
+  function createPoiDivIcon(item, dict) {
+    const meta = getPoiVisualMeta(item, dict);
+    return L.divIcon({
+      className: "",
+      iconSize: [30, 30],
+      iconAnchor: [15, 15],
+      popupAnchor: [0, -14],
+      html: `<div class="sp-poi-marker ${escapeHtml(meta.modifierClass)}" aria-hidden="true">${escapeHtml(meta.symbol)}</div>`,
     });
   }
 
-  async function loadWalkGeoJsonPaths(walkEntry) {
-    const slug = walkEntry.slug || walkEntry.id;
-    const walkUrl = walkEntry.walkFile || `data/walks/${slug}/walk.json`;
-
+  async function safeFetchJson(url) {
     try {
-      const walkRes = await fetch(walkUrl);
-      if (!walkRes.ok) return [];
-      const walkJson = await walkRes.json();
-      const segments = Array.isArray(walkJson.segments) ? walkJson.segments : [];
-      const paths = [];
-
-      for (const seg of segments) {
-        if (seg && seg.geometryFile) {
-          paths.push(seg.geometryFile);
-        }
-      }
-      if (paths.length === 0 && walkJson.geometryFile) {
-        paths.push(walkJson.geometryFile);
-      }
-      return paths;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) return null;
+      return await res.json();
     } catch (_) {
-      return [];
+      return null;
     }
   }
 
-  async function renderRoutes() {
-    state.layers.routes.clearLayers();
-    const bounds = [];
+  function initHomeOverviewMap() {
+    const section = document.getElementById("home-overview-map-section");
+    const mapContainer = document.getElementById("home-overview-map");
+    if (!section || !mapContainer || typeof L === "undefined") return;
 
-    for (const walk of state.catalogData) {
-      const isFree =
-        walk.isFree === true ||
-        Number(walk.price || 0) === 0 ||
-        walk.access === "free";
-      const isComingSoon = walk.status === "coming_soon";
-      const color = isFree ? "#10b981" : "#f59e0b";
-      const title = escapeHtml(pickLocalized(walk.title));
-      const slug = encodeURIComponent(walk.slug || walk.id || "intro");
+    const card = section.querySelector(".home-map-card");
+    const toggleBtn = section.querySelector("[data-hm-toggle]");
+    const filterButtons = Array.from(section.querySelectorAll("[data-hm-filter]"));
 
-      const geoFiles = await loadWalkGeoJsonPaths(walk);
-      for (const file of geoFiles) {
-        try {
-          const res = await fetch(file);
-          if (!res.ok) continue;
-          const geojson = await res.json();
-
-          const layer = L.geoJSON(geojson, {
-            style: {
-              color,
-              weight: 5,
-              opacity: isComingSoon ? 0.65 : 0.92,
-              dashArray: isComingSoon ? "8, 8" : null
-            }
-          });
-
-          const actionHtml = isComingSoon
-            ? `<div class="sp-popup-meta"><strong>${escapeHtml(t("comingSoon"))}</strong></div>`
-            : `<a class="sp-popup-link" href="walk.html?walk=${slug}">${escapeHtml(t("openWalk"))}</a>`;
-
-          layer.bindPopup(`
-            <div class="sp-popup">
-              <div class="sp-popup-title">${title}</div>
-              ${actionHtml}
-            </div>
-          `);
-
-          layer.addTo(state.layers.routes);
-          const layerBounds = layer.getBounds();
-          if (layerBounds && layerBounds.isValid()) {
-            bounds.push(layerBounds);
-          }
-        } catch (_) {
-          // Пропускаем недоступный файл сегмента без падения карты
-        }
-      }
-    }
-
-    if (bounds.length > 0) {
-      const total = bounds.reduce((acc, b) => acc.extend(b), L.latLngBounds(bounds[0]));
-      state.map.fitBounds(total, { padding: [28, 28], maxZoom: 15 });
-    }
-  }
-
-  function updateStaticTexts(root) {
-    const titleEl = root.querySelector("[data-hm-title]");
-    if (titleEl) titleEl.textContent = t("title");
-
-    const toggleEl = root.querySelector("[data-hm-toggle]");
-    if (toggleEl) {
-      const collapsed = root.classList.contains("is-collapsed");
-      toggleEl.textContent = collapsed ? t("expand") : t("collapse");
-    }
-
-    const mapKeys = {
-      routes: "filterRoutes",
-      pharmacy: "filterPharmacy",
-      toilet: "filterToilet",
-      cafe: "filterCafe"
+    let currentLang = resolveLang();
+    const activeFilters = {
+      routes: true,
+      pharmacy: true,
+      toilet: true,
+      cafe: true,
     };
-    Object.keys(mapKeys).forEach((layerKey) => {
-      const btn = root.querySelector(`[data-hm-filter="${layerKey}"]`);
-      if (btn) btn.textContent = t(mapKeys[layerKey]);
+
+    const map = L.map(mapContainer, {
+      center: MURMANSK_CENTER,
+      zoom: MURMANSK_ZOOM,
+      zoomControl: true,
     });
-
-    const freeEl = root.querySelector("[data-hm-legend-free]");
-    if (freeEl) freeEl.textContent = t("legendFree");
-
-    const paidEl = root.querySelector("[data-hm-legend-paid]");
-    if (paidEl) paidEl.textContent = t("legendPaid");
-  }
-
-  function syncLayersVisibility() {
-    Object.keys(state.layers).forEach((key) => {
-      const layer = state.layers[key];
-      if (!layer) return;
-      if (state.active[key]) {
-        if (!state.map.hasLayer(layer)) layer.addTo(state.map);
-      } else if (state.map.hasLayer(layer)) {
-        state.map.removeLayer(layer);
-      }
-    });
-  }
-
-  async function initHomeMap() {
-    const root = document.getElementById("home-overview-map-section");
-    const canvas = document.getElementById("home-overview-map");
-    if (!root || !canvas || typeof L === "undefined") return;
-
-    state.lang = getLang();
-    updateStaticTexts(root);
-
-    state.map = L.map(canvas, {
-      center: [68.9702, 33.0744],
-      zoom: 14,
-      zoomControl: true
-    });
+    window.map = map;
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: "&copy; OpenStreetMap"
-    }).addTo(state.map);
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
 
-    state.layers.routes = L.layerGroup().addTo(state.map);
-    state.layers.pharmacy = L.layerGroup().addTo(state.map);
-    state.layers.toilet = L.layerGroup().addTo(state.map);
-    state.layers.cafe = L.layerGroup().addTo(state.map);
+    const layers = {
+      routes: L.layerGroup().addTo(map),
+      pharmacy: L.layerGroup().addTo(map),
+      toilet: L.layerGroup().addTo(map),
+      cafe: L.layerGroup().addTo(map),
+    };
 
-    root.querySelectorAll("[data-hm-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+    const rawPoiItems = Array.isArray(window.SEVERNY_PULS_POI?.items)
+      ? window.SEVERNY_PULS_POI.items
+      : [];
+
+    function addRouteGeometry(geoJsonOrLatLngs, options = {}) {
+      if (!geoJsonOrLatLngs) return;
+      const style = Object.assign(
+        {
+          color: options.paid ? "#f59e0b" : "#10b981",
+          weight: 4,
+          opacity: 0.9,
+        },
+        options.style || {}
+      );
+      if (Array.isArray(geoJsonOrLatLngs) && geoJsonOrLatLngs.length > 0) {
+        L.polyline(geoJsonOrLatLngs, style).addTo(layers.routes);
+      } else if (typeof geoJsonOrLatLngs === "object") {
+        L.geoJSON(geoJsonOrLatLngs, { style }).addTo(layers.routes);
+      }
+    }
+
+    async function loadCatalogRoutes() {
+      const catalog = await safeFetchJson(CATALOG_URL);
+      const walks = Array.isArray(catalog?.walks) ? catalog.walks : [];
+
+      for (const entry of walks) {
+        if (!entry || entry.status === "coming_soon" || !entry.dataPath) {
+          continue;
+        }
+        const walkData = await safeFetchJson(entry.dataPath);
+        if (!walkData) continue;
+
+        const isPaid = entry.accessType === "paid" || walkData.accessType === "paid";
+        const legs = Array.isArray(walkData.legs) ? walkData.legs : [];
+
+        for (const leg of legs) {
+          if (!leg?.geometryRef) continue;
+          const geom = await safeFetchJson(leg.geometryRef);
+          if (geom) {
+            addRouteGeometry(geom, { paid: isPaid });
+          }
+        }
+      }
+    }
+
+    function renderPoiLayer(categoryKey) {
+      const group = layers[categoryKey];
+      if (!group) return;
+      group.clearLayers();
+
+      if (!activeFilters[categoryKey]) return;
+
+      const dict = I18N[currentLang] || I18N.ru;
+
+      for (const item of rawPoiItems) {
+        if (!Array.isArray(item.coords) || item.coords.length !== 2) continue;
+        const lat = Number(item.coords[0]);
+        const lon = Number(item.coords[1]);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+
+        const meta = getPoiVisualMeta(item, dict);
+        if (meta.categoryKey !== categoryKey) continue;
+
+        const marker = L.marker([lat, lon], {
+          icon: createPoiDivIcon(item, dict),
+        });
+        marker.bindPopup(buildPoiPopupHtml(item, lat, lon, dict), {
+          maxWidth: 300,
+        });
+        marker.addTo(group);
+      }
+    }
+
+    function applyLocaleTexts() {
+      const dict = I18N[currentLang] || I18N.ru;
+      const isCollapsed = card?.classList.contains("is-collapsed");
+
+      const titleEl = section.querySelector("[data-hm-title]");
+      const legendFreeEl = section.querySelector("[data-hm-legend-free]");
+      const legendPaidEl = section.querySelector("[data-hm-legend-paid]");
+
+      if (titleEl) titleEl.textContent = dict.title;
+      if (legendFreeEl) legendFreeEl.textContent = dict.legendFree;
+      if (legendPaidEl) legendPaidEl.textContent = dict.legendPaid;
+      if (toggleBtn) toggleBtn.textContent = isCollapsed ? dict.expand : dict.collapse;
+
+      for (const btn of filterButtons) {
         const key = btn.getAttribute("data-hm-filter");
-        if (!key || !(key in state.active)) return;
-        state.active[key] = !state.active[key];
-        btn.classList.toggle("is-active", state.active[key]);
-        syncLayersVisibility();
+        if (key && dict[key]) {
+          btn.textContent = dict[key];
+        }
+      }
+    }
+
+    function renderAll() {
+      renderPoiLayer("pharmacy");
+      renderPoiLayer("toilet");
+      renderPoiLayer("cafe");
+      applyLocaleTexts();
+    }
+
+    filterButtons.forEach((btn) => {
+      const key = btn.getAttribute("data-hm-filter");
+      if (!key) return;
+
+      btn.addEventListener("click", () => {
+        activeFilters[key] = !activeFilters[key];
+        btn.classList.toggle("is-active", activeFilters[key]);
+
+        if (key === "routes") {
+          if (activeFilters.routes) {
+            layers.routes.addTo(map);
+          } else {
+            map.removeLayer(layers.routes);
+          }
+        } else {
+          renderPoiLayer(key);
+        }
       });
     });
 
-    const toggleBtn = root.querySelector("[data-hm-toggle]");
-    if (toggleBtn) {
+    if (toggleBtn && card) {
       toggleBtn.addEventListener("click", () => {
-        root.classList.toggle("is-collapsed");
-        updateStaticTexts(root);
-        if (!root.classList.contains("is-collapsed")) {
-          setTimeout(() => state.map.invalidateSize(), 60);
+        card.classList.toggle("is-collapsed");
+        const collapsed = card.classList.contains("is-collapsed");
+        const dict = I18N[currentLang] || I18N.ru;
+        toggleBtn.textContent = collapsed ? dict.expand : dict.collapse;
+        if (!collapsed) {
+          setTimeout(() => map.invalidateSize(), 150);
         }
       });
     }
 
-    try {
-      const catRes = await fetch("data/catalog/walks.json");
-      if (catRes.ok) {
-        const parsed = await catRes.json();
-        state.catalogData = Array.isArray(parsed) ? parsed : (parsed.walks || []);
-      }
-    } catch (_) {}
-
-    try {
-      const poiRes = await fetch("data/poi/murmansk-poi.json");
-      if (poiRes.ok) {
-        const parsedPoi = await poiRes.json();
-        state.poiData = Array.isArray(parsedPoi.items) ? parsedPoi.items : [];
-      }
-    } catch (_) {}
-
-    await renderRoutes();
-    renderPoiMarkers();
+    renderAll();
+    loadCatalogRoutes();
 
     window.HomeOverviewMap = {
-      async setLanguage(newLang) {
-        state.lang = UI_LABELS[newLang] ? newLang : "ru";
-        updateStaticTexts(root);
-        renderPoiMarkers();
-        await renderRoutes();
+      map,
+      layers,
+      setRoutesData(geoJsonOrLatLngs, options = {}) {
+        layers.routes.clearLayers();
+        addRouteGeometry(geoJsonOrLatLngs, options);
       },
-      reload: async () => {
-        await renderRoutes();
-        renderPoiMarkers();
-      }
+      setLanguage(nextLang) {
+        currentLang = resolveLang(nextLang);
+        renderAll();
+      },
+      refresh: renderAll,
     };
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initHomeMap);
+    document.addEventListener("DOMContentLoaded", initHomeOverviewMap);
   } else {
-    initHomeMap();
+    initHomeOverviewMap();
   }
 })();
