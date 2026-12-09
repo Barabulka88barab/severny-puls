@@ -1,0 +1,130 @@
+features
+    points
+        place city : place=city
+        place town : place=town
+        place suburb : place=suburb OR place=neighbourhood
+        amenity pharmacy : amenity=pharmacy
+        amenity cafe : amenity=cafe
+
+    lines
+        highway primary : highway=primary OR highway=primary_link
+        highway secondary : highway=secondary OR highway=secondary_link
+        highway tertiary : highway=tertiary OR highway=tertiary_link
+        highway residential : highway=residential OR highway=living_street OR highway=unclassified
+        highway footway : highway=footway OR highway=path OR highway=pedestrian
+
+    areas
+        landuse residential : landuse=residential
+        landuse commercial : landuse=commercial OR landuse=retail
+        natural water : natural=water OR water=bay OR waterway=riverbank
+        leisure park : leisure=park OR leisure=garden OR landuse=forest
+
+properties
+    map-background-color : #0b192c
+    font-family : Segoe UI, Arial, sans-serif
+    text-halo-width : 25%
+    text-halo-color : #091526
+
+rules
+    target : natural water
+        define
+            fill-color : #0d2742
+            line-style : none
+        draw : fill
+
+    target : leisure park
+        define
+            fill-color : #113538
+            line-style : none
+        draw : fill
+
+    target : landuse residential
+        define
+            fill-color : #122238
+            line-style : none
+        draw : fill
+
+    target : landuse commercial
+        define
+            fill-color : #192942
+            line-style : none
+        draw : fill
+
+    target : highway footway
+        define
+            line-color : #475569
+            line-width : 1
+            line-style : dash
+            min-zoom : 14
+        draw : line
+
+    target : highway residential
+        define
+            line-color : #64748b
+            line-width : 2
+            min-zoom : 13
+        draw : line
+        define
+            font-size : 10
+            text-color : #cbd5e1
+            min-zoom : 15
+            text : @if(name:en, name:en, name)
+        draw : text
+
+    target : highway tertiary
+        define
+            line-color : #38bdf8
+            line-width : 3
+            min-zoom : 12
+        draw : line
+        define
+            font-size : 11
+            text-color : #e0f2fe
+            min-zoom : 14
+            text : @if(name:en, name:en, name)
+        draw : text
+
+    target : highway secondary
+        define
+            line-color : #0ea5e9
+            line-width : 4
+            min-zoom : 12
+        draw : line
+        define
+            font-size : 12
+            text-color : #f0f9ff
+            min-zoom : 13
+            text : @if(name:en, name:en, name)
+        draw : text
+
+    target : highway primary
+        define
+            line-color : #f59e0b
+            line-width : 5
+            min-zoom : 12
+        draw : line
+        define
+            font-size : 13
+            text-color : #fef3c7
+            min-zoom : 12
+            text : @if(name:en, name:en, name)
+        draw : text
+
+    target : place suburb
+        define
+            font-size : 12
+            font-weight : bold
+            text-color : #93c5fd
+            min-zoom : 13
+            max-zoom : 15
+            text : @if(name:en, name:en, name)
+        draw : text
+
+    target : place city
+        define
+            font-size : 15
+            font-weight : bold
+            text-color : #ffffff
+            min-zoom : 12
+            text : @if(name:en, name:en, name)
+        draw : text

@@ -1,0 +1,5 @@
+clear-map
+load-source D:\Severny_Puls\tools\maperitive-en\murmansk-en.osm
+use-ruleset location=D:\Severny_Puls\tools\maperitive-en\murmansk-en.mrules
+set-print-bounds-geo 32.90,68.88,33.25,69.05
+generate-tiles minzoom=12 maxzoom=15 outputfolder=D:\Severny_Puls\tiles\murmansk-en

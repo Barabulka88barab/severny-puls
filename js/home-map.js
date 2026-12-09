@@ -1,4 +1,4 @@
-// js/home-map.js — карта главного экрана «Северного пульса» с маршрутами и POI (аптеки, туалеты, кафе)
+// js/home-map.js — карта главного экрана «Северного пульса» с маршрутами, POI и пешеходной прокладкой
 (function () {
   const MURMANSK_CENTER = [68.9707, 33.0749];
   const MURMANSK_ZOOM = 13;
@@ -7,6 +7,11 @@
     [69.05, 33.25],
   ];
   const CATALOG_URL = "data/catalog/walks.json";
+  const FOOT_ROUTER_URLS = [
+    "https://routing.openstreetmap.de/routed-foot/route/v1/foot",
+    "https://router.project-osrm.org/route/v1/foot",
+  ];
+  const ROUTE_CACHE_PREFIX = "sp_hm_foot_v2:";
 
   const TILE_CONFIG = {
     local: {
@@ -41,9 +46,15 @@
       phone: "Телефон",
       notes: "Примечание",
       needsCheck: "Требует проверки точки/режима",
-      routeTo: "Построить маршрут →",
+      routeTo: "Построить пеший маршрут",
+      buildingRoute: "Строим пеший маршрут...",
+      walkSummaryPrefix: "Пешком",
+      walkFallbackNote: "Прямой ориентир (офлайн/фолбэк)",
       everyDay24: "Круглосуточно",
       city: "Мурманск",
+      metersUnit: "м",
+      kmUnit: "км",
+      minUnit: "мин",
     },
     en: {
       title: "City & Routes Map",
@@ -64,9 +75,15 @@
       phone: "Phone",
       notes: "Note",
       needsCheck: "Needs location/hours check",
-      routeTo: "Directions →",
+      routeTo: "Walking directions",
+      buildingRoute: "Building walking route...",
+      walkSummaryPrefix: "Walking",
+      walkFallbackNote: "Direct line (offline/fallback)",
       everyDay24: "Open 24 hours",
       city: "Murmansk",
+      metersUnit: "m",
+      kmUnit: "km",
+      minUnit: "min",
     },
     "zh-CN": {
       title: "城市与路线地图",
@@ -87,9 +104,15 @@
       phone: "电话",
       notes: "备注",
       needsCheck: "待核实位置或营业时间",
-      routeTo: "导航前往 →",
+      routeTo: "步行路线",
+      buildingRoute: "正在规划步行路线...",
+      walkSummaryPrefix: "步行",
+      walkFallbackNote: "直线参考（离线/备用）",
       everyDay24: "24小时营业",
       city: "摩尔曼斯克",
+      metersUnit: "米",
+      kmUnit: "公里",
+      minUnit: "分钟",
     },
     hi: {
       title: "शहर और मार्ग मानचित्र",
@@ -110,9 +133,15 @@
       phone: "फ़ोन",
       notes: "नोट",
       needsCheck: "स्थान या समय की जाँच आवश्यक",
-      routeTo: "मार्ग देखें →",
+      routeTo: "पैदल मार्ग बनाएं",
+      buildingRoute: "पैदल मार्ग बनाया जा रहा है...",
+      walkSummaryPrefix: "पैदल",
+      walkFallbackNote: "सीधी रेखा (ऑफ़लाइन/फ़ॉलबैक)",
       everyDay24: "24 घंटे खुला",
       city: "मुरमंस्क",
+      metersUnit: "मी",
+      kmUnit: "किमी",
+      minUnit: "मिनट",
     },
   };
 
@@ -228,6 +257,168 @@
     if (lower.startsWith("hi")) return "hi";
     if (lower.startsWith("en")) return "en";
     return "ru";
+  }
+
+  function isValidLatLng(pt) {
+    return (
+      Array.isArray(pt) &&
+      pt.length === 2 &&
+      Number.isFinite(Number(pt[0])) &&
+      Number.isFinite(Number(pt[1])) &&
+      Math.abs(Number(pt[0])) <= 90 &&
+      Math.abs(Number(pt[1])) <= 180
+    );
+  }
+
+  function haversineMeters(a, b) {
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 6371000;
+    const dLat = toRad(b[0] - a[0]);
+    const dLon = toRad(b[1] - a[1]);
+    const lat1 = toRad(a[0]);
+    const lat2 = toRad(b[0]);
+
+    const sinLat = Math.sin(dLat / 2);
+    const sinLon = Math.sin(dLon / 2);
+    const h =
+      sinLat * sinLat +
+      Math.cos(lat1) * Math.cos(lat2) * sinLon * sinLon;
+
+    return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
+
+  function getUserLocation(timeoutMs = 7000) {
+    return new Promise((resolve, reject) => {
+      if (!("geolocation" in navigator)) {
+        reject(new Error("Geolocation unavailable"));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          resolve([Number(pos.coords.latitude), Number(pos.coords.longitude)]);
+        },
+        (err) => reject(err),
+        {
+          enableHighAccuracy: true,
+          timeout: timeoutMs,
+          maximumAge: 15000,
+        }
+      );
+    });
+  }
+
+  function makeRouteCacheKey(from, to) {
+    return (
+      ROUTE_CACHE_PREFIX +
+      `${Number(from[0]).toFixed(5)},${Number(from[1]).toFixed(5)}->` +
+      `${Number(to[0]).toFixed(5)},${Number(to[1]).toFixed(5)}`
+    );
+  }
+
+  function readCachedRoute(key) {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (data && Array.isArray(data.coords) && data.coords.length >= 2) {
+        return data;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function writeCachedRoute(key, payload) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  async function requestFootEndpoint(baseUrl, start, end, timeoutMs) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    const url =
+      `${baseUrl}/${start[1]},${start[0]};${end[1]},${end[0]}` +
+      `?overview=full&geometries=geojson&steps=false`;
+
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) {
+        throw new Error(`Foot router status ${res.status}`);
+      }
+
+      const json = await res.json();
+      const firstRoute = Array.isArray(json?.routes) ? json.routes[0] : null;
+      const lineCoords = firstRoute?.geometry?.coordinates;
+
+      if (!Array.isArray(lineCoords) || lineCoords.length < 2) {
+        throw new Error("Empty foot router geometry");
+      }
+
+      const latLngs = lineCoords
+        .filter((pair) => Array.isArray(pair) && pair.length >= 2)
+        .map((pair) => [Number(pair[1]), Number(pair[0])]);
+
+      const distanceMeters = Math.round(
+        Number(firstRoute.distance) || haversineMeters(start, end)
+      );
+      const durationSec = Math.round(
+        Number(firstRoute.duration) || distanceMeters / 1.25
+      );
+
+      return {
+        coords: latLngs,
+        distanceMeters,
+        durationSec,
+        isFallback: false,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function computeFootRoute(from, to, timeoutMs = 6500) {
+    const start = [Number(from[0]), Number(from[1])];
+    const end = [Number(to[0]), Number(to[1])];
+    const cacheKey = makeRouteCacheKey(start, end);
+
+    const cached = readCachedRoute(cacheKey);
+    if (cached) return cached;
+
+    for (const baseUrl of FOOT_ROUTER_URLS) {
+      try {
+        const result = await requestFootEndpoint(baseUrl, start, end, timeoutMs);
+        writeCachedRoute(cacheKey, result);
+        return result;
+      } catch (_) {
+        // Переходим к следующему пешеходному роутеру
+      }
+    }
+
+    const directMeters = Math.round(haversineMeters(start, end));
+    return {
+      coords: [start, end],
+      distanceMeters: directMeters,
+      durationSec: Math.round(directMeters / 1.25),
+      isFallback: true,
+    };
+  }
+
+  function formatWalkingSummary(routeInfo, dict) {
+    const meters = Number(routeInfo?.distanceMeters) || 0;
+    const sec = Number(routeInfo?.durationSec) || 0;
+
+    const distStr =
+      meters >= 1000
+        ? `${(meters / 1000).toFixed(1)} ${dict.kmUnit}`
+        : `${meters} ${dict.metersUnit}`;
+
+    const mins = Math.max(1, Math.round(sec / 60));
+    const base = `${dict.walkSummaryPrefix}: ${distStr} · ~${mins} ${dict.minUnit}`;
+    return routeInfo?.isFallback ? `${base} (${dict.walkFallbackNote})` : base;
   }
 
   function transliterateRu(str) {
@@ -413,7 +604,7 @@
     };
   }
 
-  function buildPoiPopupHtml(item, lat, lon, lang, dict) {
+  function buildPoiPopupHtml(item, lat, lon, lang, dict, routeSummary = "") {
     const meta = getPoiVisualMeta(item, dict);
     const title = escapeHtml(item.name || meta.label);
     const badge = item.needs_check
@@ -430,9 +621,10 @@
       item.access ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.access)}:</strong> ${escapeHtml(item.access)}</div>` : "",
       item.phone ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.phone)}:</strong> ${escapeHtml(item.phone)}</div>` : "",
       notesText ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.notes)}:</strong> ${escapeHtml(notesText)}</div>` : "",
+      routeSummary
+        ? `<div class="sp-popup-meta" data-hm-route-summary><strong>${escapeHtml(routeSummary)}</strong></div>`
+        : `<div class="sp-popup-meta" data-hm-route-summary style="display:none;"></div>`,
     ].join("");
-
-    const osmUrl = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(lat)}&mlon=${encodeURIComponent(lon)}#map=17/${encodeURIComponent(lat)}/${encodeURIComponent(lon)}`;
 
     return `
       <div class="sp-popup">
@@ -440,7 +632,7 @@
         <div class="sp-popup-meta">${escapeHtml(meta.label)}</div>
         <div class="sp-popup-title">${title}</div>
         ${rows}
-        <a class="sp-popup-link" href="${osmUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(dict.routeTo)}</a>
+        <button type="button" class="sp-popup-link" data-hm-route-lat="${escapeHtml(lat)}" data-hm-route-lon="${escapeHtml(lon)}">${escapeHtml(dict.routeTo)}</button>
       </div>
     `;
   }
@@ -477,6 +669,8 @@
 
     let currentLang = resolveLang();
     let currentTileLayer = null;
+    let lastWalkTarget = null;
+    let lastWalkRouteInfo = null;
 
     const activeFilters = {
       routes: true,
@@ -507,7 +701,64 @@
       pharmacy: L.layerGroup().addTo(map),
       toilet: L.layerGroup().addTo(map),
       cafe: L.layerGroup().addTo(map),
+      walkRoute: L.layerGroup().addTo(map),
     };
+
+    function clearWalkingRoute() {
+      layers.walkRoute.clearLayers();
+      lastWalkTarget = null;
+      lastWalkRouteInfo = null;
+    }
+
+    async function drawWalkingRouteTo(targetLatLng, opts = {}) {
+      if (!isValidLatLng(targetLatLng)) return null;
+      const target = [Number(targetLatLng[0]), Number(targetLatLng[1])];
+
+      let origin = opts.origin;
+      if (!isValidLatLng(origin)) {
+        try {
+          origin = await getUserLocation(opts.geoTimeoutMs || 6500);
+        } catch (_) {
+          origin = MURMANSK_CENTER;
+        }
+      }
+      origin = [Number(origin[0]), Number(origin[1])];
+
+      const routeInfo = await computeFootRoute(origin, target, opts.routeTimeoutMs || 6500);
+      lastWalkTarget = target;
+      lastWalkRouteInfo = routeInfo;
+
+      layers.walkRoute.clearLayers();
+
+      const polyline = L.polyline(routeInfo.coords, {
+        color: "#0284c7",
+        weight: 5,
+        opacity: 0.95,
+        dashArray: routeInfo.isFallback ? "8, 8" : null,
+      }).addTo(layers.walkRoute);
+
+      L.circleMarker(origin, {
+        radius: 6,
+        color: "#ffffff",
+        weight: 2,
+        fillColor: "#0284c7",
+        fillOpacity: 1,
+      }).addTo(layers.walkRoute);
+
+      L.circleMarker(target, {
+        radius: 7,
+        color: "#ffffff",
+        weight: 2,
+        fillColor: "#10b981",
+        fillOpacity: 1,
+      }).addTo(layers.walkRoute);
+
+      if (opts.fitBounds !== false && routeInfo.coords.length >= 2) {
+        map.fitBounds(polyline.getBounds(), { padding: [36, 36], maxZoom: 15 });
+      }
+
+      return Object.assign({ origin, target }, routeInfo);
+    }
 
     const rawPoiItems = Array.isArray(window.SEVERNY_PULS_POI?.items)
       ? window.SEVERNY_PULS_POI.items
@@ -579,11 +830,21 @@
         const meta = getPoiVisualMeta(item, dict);
         if (meta.categoryKey !== categoryKey) continue;
 
+        const isCurrentTarget =
+          lastWalkTarget &&
+          Math.abs(lastWalkTarget[0] - lat) < 1e-6 &&
+          Math.abs(lastWalkTarget[1] - lon) < 1e-6 &&
+          lastWalkRouteInfo;
+
+        const summaryText = isCurrentTarget
+          ? formatWalkingSummary(lastWalkRouteInfo, dict)
+          : "";
+
         const marker = L.marker([lat, lon], {
           icon: createPoiDivIcon(item, dict),
         });
         marker._poiItem = item;
-        marker.bindPopup(buildPoiPopupHtml(item, lat, lon, currentLang, dict), {
+        marker.bindPopup(buildPoiPopupHtml(item, lat, lon, currentLang, dict, summaryText), {
           maxWidth: 300,
         });
         marker.addTo(group);
@@ -593,6 +854,45 @@
         }
       }
     }
+
+    map.on("popupopen", (e) => {
+      const popupEl = e.popup?.getElement();
+      if (!popupEl) return;
+
+      const routeBtn = popupEl.querySelector("[data-hm-route-lat][data-hm-route-lon]");
+      if (!routeBtn || routeBtn.dataset.hmBound === "1") return;
+      routeBtn.dataset.hmBound = "1";
+
+      routeBtn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        const dict = I18N[currentLang] || I18N.ru;
+        const lat = Number(routeBtn.getAttribute("data-hm-route-lat"));
+        const lon = Number(routeBtn.getAttribute("data-hm-route-lon"));
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+        const summaryEl = popupEl.querySelector("[data-hm-route-summary]");
+        const originalLabel = routeBtn.textContent;
+        routeBtn.disabled = true;
+        routeBtn.textContent = dict.buildingRoute;
+
+        if (summaryEl) {
+          summaryEl.style.display = "block";
+          summaryEl.innerHTML = `<strong>${escapeHtml(dict.buildingRoute)}</strong>`;
+        }
+
+        const built = await drawWalkingRouteTo([lat, lon], { fitBounds: true });
+
+        routeBtn.disabled = false;
+        routeBtn.textContent = originalLabel;
+
+        if (built && summaryEl) {
+          summaryEl.style.display = "block";
+          summaryEl.innerHTML = `<strong>${escapeHtml(formatWalkingSummary(built, dict))}</strong>`;
+        }
+      });
+    });
 
     function applyLocaleTexts() {
       const dict = I18N[currentLang] || I18N.ru;
@@ -677,6 +977,8 @@
         layers.routes.clearLayers();
         addRouteGeometry(geoJsonOrLatLngs, options);
       },
+      drawWalkingRouteTo,
+      clearWalkingRoute,
       setLanguage(nextLang) {
         currentLang = resolveLang(nextLang);
         renderAll();
