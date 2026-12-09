@@ -1,0 +1,2408 @@
+{
+  "type": "FeatureCollection",
+  "name": "severny_puls_murmansk_poi",
+  "attribution": "© OpenStreetMap contributors",
+  "generated_at": "2026-12-09T01:58:18.070373+00:00",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0915341,
+          68.9142167
+        ]
+      },
+      "properties": {
+        "id": "toilet-free-01",
+        "name": "Бесплатный общественный туалет",
+        "category": "toilet",
+        "subcategory": "public_free",
+        "address": "Проспект Кольский, 101",
+        "opening_hours": "09:00–21:00",
+        "access": "free",
+        "phone": null,
+        "status": "reported_operating_2025",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Опубликованный график; возможны временные закрытия",
+        "source": "Nord-News, 23.08.2025; сведения требуют актуальной проверки"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0685538,
+          68.9618217
+        ]
+      },
+      "properties": {
+        "id": "toilet-free-04",
+        "name": "Бесплатный общественный туалет",
+        "category": "toilet",
+        "subcategory": "public_free",
+        "address": "Театральный бульвар",
+        "opening_hours": "09:00–21:00",
+        "access": "free",
+        "phone": null,
+        "status": "reported_operating_2025",
+        "review_class": "STREET_OR_PLACE_ONLY",
+        "verified": false,
+        "notes": "Опубликованный график; возможны временные закрытия",
+        "source": "Nord-News, 23.08.2025; сведения требуют актуальной проверки"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0962489,
+          68.988846
+        ]
+      },
+      "properties": {
+        "id": "toilet-free-10",
+        "name": "Бесплатный общественный туалет",
+        "category": "toilet",
+        "subcategory": "public_free",
+        "address": "Детский городок «Сказка»",
+        "opening_hours": "11:00–21:00; кроме пн и вт",
+        "access": "free",
+        "phone": null,
+        "status": "reported_operating_2025",
+        "review_class": "STREET_OR_PLACE_ONLY",
+        "verified": false,
+        "notes": "Опубликованный график; возможны временные закрытия",
+        "source": "Nord-News, 23.08.2025; сведения требуют актуальной проверки"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0702612,
+          68.9568302
+        ]
+      },
+      "properties": {
+        "id": "toilet-mall-01",
+        "name": "Туалеты ТРК «Мурманск Молл»",
+        "category": "toilet",
+        "subcategory": "shopping_mall",
+        "address": "Проспект Ленина, 32",
+        "opening_hours": "Ежедневно 10:00–22:00",
+        "access": "public_access",
+        "phone": null,
+        "status": "official_listing",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Туалеты указаны на официальном сайте ТРК; 1 этаж.",
+        "source": "Официальный сайт murmall.ru"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0708442,
+          68.9702697
+        ]
+      },
+      "properties": {
+        "id": "toilet-mall-02",
+        "name": "Туалет ТЦ «Волна»",
+        "category": "toilet",
+        "subcategory": "shopping_mall",
+        "address": "Ленинградская улица, 20/3",
+        "opening_hours": null,
+        "access": "free_service_listed",
+        "phone": null,
+        "status": "venue_service_listed",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "ТЦ указывает туалеты среди бесплатных услуг; часы работы ТЦ обычно 10:00–21:00.",
+        "source": "murmansk.travel / страница ТЦ «Волна»"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0964211,
+          68.9797003
+        ]
+      },
+      "properties": {
+        "id": "toilet-gas-02",
+        "name": "АЗС «ЛУКОЙЛ»",
+        "category": "toilet",
+        "subcategory": "gas_station",
+        "address": "Улица Папанина, 29",
+        "opening_hours": "24/7",
+        "access": "customer_only_or_ask_staff",
+        "phone": null,
+        "status": "toilet_mentioned_in_listing",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "В описании точки прямо упоминается туалет.",
+        "source": "Карточки организаций / справочные описания; не гарантия свободного доступа"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0418601,
+          68.9499266
+        ]
+      },
+      "properties": {
+        "id": "toilet-gas-03",
+        "name": "АЗС «ЛУКОЙЛ»",
+        "category": "toilet",
+        "subcategory": "gas_station",
+        "address": "Улица Подгорная, 86А",
+        "opening_hours": "24/7",
+        "access": "customer_only_or_ask_staff",
+        "phone": null,
+        "status": "toilet_mentioned_in_listing",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "В описании точки упоминаются туалет и чистота помещения.",
+        "source": "Карточки организаций / справочные описания; не гарантия свободного доступа"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0598993,
+          68.9547027
+        ]
+      },
+      "properties": {
+        "id": "toilet-gas-04",
+        "name": "АЗС «ВиТЭК»",
+        "category": "toilet",
+        "subcategory": "gas_station",
+        "address": "Хибинский переулок, 2",
+        "opening_hours": "24/7",
+        "access": "customer_only_or_ask_staff",
+        "phone": null,
+        "status": "toilet_mentioned_in_listing",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "В описании точки и отзывах упоминается туалет.",
+        "source": "Карточки организаций / справочные описания; не гарантия свободного доступа"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1053523,
+          68.9595935
+        ]
+      },
+      "properties": {
+        "id": "toilet-gas-05",
+        "name": "АЗС «Газпромнефть»",
+        "category": "toilet",
+        "subcategory": "gas_station",
+        "address": "Рогозерская улица, 2",
+        "opening_hours": "24/7",
+        "access": "customer_only_or_ask_staff",
+        "phone": null,
+        "status": "toilet_mentioned_in_listing",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "В описании точки упоминаются restroom и магазин; перед поездкой уточнить доступ.",
+        "source": "Карточки организаций / справочные описания; не гарантия свободного доступа"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0670889,
+          68.9669297
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-001",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "24h",
+        "address": "Улица Шмидта, 45",
+        "opening_hours": "Круглосуточно",
+        "access": "public",
+        "phone": "+7 (8152) 45-96-69",
+        "status": "24h_multi_source",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "В январском сообщении Росздравнадзора отмечалась работа с перебоями; перед визитом позвонить.",
+        "source": "Аптеки.ру; Apteknet; ТВ-21 / Мурманский вестник, 25.01.2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1010447,
+          68.908695
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-002",
+        "name": "Алоэ",
+        "category": "pharmacy",
+        "subcategory": "24h",
+        "address": "Улица Шевченко, 34",
+        "opening_hours": "Круглосуточно",
+        "access": "public",
+        "phone": "+7 (8152) 55-04-15 (доб. 5059)",
+        "status": "24h_multi_source",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Аптека в магазине «Лента»; график 24/7 указан в нескольких справочниках.",
+        "source": "Аптеки.ру; Apteknet; ТВ-21 / Мурманский вестник, 25.01.2026"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0963293,
+          69.0061507
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-003",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "24h_listed",
+        "address": "Улица Александра Невского, 98",
+        "opening_hours": "Круглосуточно по каталогу",
+        "access": "public",
+        "phone": "8 (800) 700-93-00",
+        "status": "24h_catalog_only",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "В каталоге указано 24/7, но январский список Росздравнадзора не подтверждает этот адрес как круглосуточный; перепроверить.",
+        "source": "Аптеки.ру; каталог"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.092976,
+          69.020843
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-004",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Адмирала Флота Лобова, 26",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (911) 340-20-86",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1126632,
+          68.9944987
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-006",
+        "name": "Здравсити",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Свердлова, 16/9",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (911) 061-00-37",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.2174424,
+          69.0491453
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-007",
+        "name": "Фармадом",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Североморское шоссе, 16А",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (8152) 47-00-23",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0862793,
+          68.9129821
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-008",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Баумана, 17",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (8152) 53-72-42",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0958184,
+          69.0014021
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-009",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Героев-Североморцев, 38",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (911) 800-19-54",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0699232,
+          68.9620373
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-011",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Театральный бульвар, 8",
+        "opening_hours": "пн–пт 10:00–20:00; сб–вс 11:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 340-16-95",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0906948,
+          68.9022551
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-013",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 196",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (911) 340-19-46",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0953096,
+          68.9076186
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-014",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 178А",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 340-16-89",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0769102,
+          68.9132983
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-015",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Бочкова, 23",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (911) 800-26-62",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0700494,
+          68.9667506
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-016",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Самойловой, 12",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 800 777-03-03",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0887039,
+          68.9707802
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-017",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Софьи Перовской, 27",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (911) 063-21-12",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0873504,
+          69.0241117
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-018",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Адмирала Флота Лобова, 40",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (981) 300-10-39",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.087062,
+          68.978197
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-020",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Челюскинцев, 20",
+        "opening_hours": "пн–пт 09:00–20:00; сб 10:00–20:00; вс 11:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 800-21-61",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0868981,
+          68.9731263
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-021",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 77",
+        "opening_hours": "ежедневно 10:00–19:00",
+        "access": "public",
+        "phone": "8 800 777-03-03",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.097384,
+          69.0057878
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-022",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Героев-Североморцев, 58",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "8 800 777-03-03",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0901655,
+          68.9592093
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-024",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Академика Книповича, 37",
+        "opening_hours": "пн–пт 09:00–21:00; сб–вс 10:00–21:00",
+        "access": "public",
+        "phone": "+7 (911) 301-61-93",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0899831,
+          68.9051354
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-025",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 135",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 340-19-76",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1021636,
+          68.9439832
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-029",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 44",
+        "opening_hours": "пн–пт 09:00–17:00",
+        "access": "public",
+        "phone": "+7 (8152) 25-30-07",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1015805,
+          69.0085968
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-030",
+        "name": "Алоэ",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Героев-Североморцев, 61/21",
+        "opening_hours": "пн–пт 09:00–21:00; сб–вс 11:00–19:00",
+        "access": "public",
+        "phone": "+7 (8152) 55-04-15 (доб. 5058)",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.091638,
+          69.0208096
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-031",
+        "name": "Фармадом",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Адмирала Флота Лобова, 33/2",
+        "opening_hours": "пн–пт 09:00–19:00",
+        "access": "public",
+        "phone": "+7 (8152) 21-54-43",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0717775,
+          68.9498936
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-032",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Марата, 16",
+        "opening_hours": "пн–пт 09:00–20:00; сб 12:00–18:00",
+        "access": "public",
+        "phone": "+7 (8152) 25-53-49",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0844071,
+          68.973505
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-034",
+        "name": "Аптекарский домъ Ивгиль",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 88",
+        "opening_hours": "ежедневно 09:00–20:00",
+        "access": "public",
+        "phone": "+7 (921) 286-95-28",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1060786,
+          69.0113534
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-035",
+        "name": "Здравсити",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Героев-Североморцев, 77",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "8 800 500-92-62",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0788064,
+          68.9039149
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-036",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Бондарная улица, 30",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1143383,
+          68.9751903
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-037",
+        "name": "Планета здоровья",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Скальная, 27",
+        "opening_hours": "ежедневно 08:00–22:00",
+        "access": "public",
+        "phone": "+7 (8152) 56-75-97",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1061707,
+          69.0120845
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-038",
+        "name": "Бюджетная",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Героев-Североморцев, 83/1",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "+7 (967) 345-05-62",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0880257,
+          69.0227777
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-039",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Адмирала Флота Лобова, 39/13",
+        "opening_hours": "ежедневно 08:00–20:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0867509,
+          68.9609015
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-040",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Полярные Зори, 2",
+        "opening_hours": "ежедневно 08:00–20:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0886151,
+          68.9649085
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-041",
+        "name": "Планета здоровья",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Полярные Зори, 40",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (8152) 56-75-97",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0814777,
+          69.0222394
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-042",
+        "name": "Невис",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Сафонова, 24/26",
+        "opening_hours": "пн–пт 09:00–20:00; сб–вс 10:00–19:00",
+        "access": "public",
+        "phone": "+7 (812) 703-45-30",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1085004,
+          69.0143151
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-045",
+        "name": "Магнит Аптека",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Героев-Североморцев, 62А",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "+7 (918) 972-78-98",
+        "status": "catalog_entry_unverified",
+        "review_class": "STREET_MATCH_NUMBER_UNCONFIRMED",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0748373,
+          68.9737028
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-046",
+        "name": "Невис",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Коминтерна, 22",
+        "opening_hours": "пн–сб 10:00–19:00",
+        "access": "public",
+        "phone": "+7 (812) 703-45-30",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0999189,
+          68.9471527
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-047",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Капитана Пономарёва, 3",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0983537,
+          68.9594957
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-048",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Академика Книповича, 18/11",
+        "opening_hours": null,
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "STREET_MATCH_NUMBER_UNCONFIRMED",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0156411,
+          68.9784624
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-049",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Лесная улица, 12",
+        "opening_hours": "пн,ср,пт 10:00–17:00",
+        "access": "public",
+        "phone": "+7 (8152) 42-69-01",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0936685,
+          68.9555163
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-050",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Гвардейская улица, 13",
+        "opening_hours": "ежедневно 10:00–21:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0741536,
+          68.9657529
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-051",
+        "name": "Невис",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 61",
+        "opening_hours": "пн–пт 09:00–20:00; сб 10:00–19:00; вс 12:00–18:00",
+        "access": "public",
+        "phone": "+7 (812) 703-45-30",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0892207,
+          69.0233152
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-052",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Нахимова, 11А",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0853773,
+          69.0020593
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-053",
+        "name": "Аптека Бюджетная",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Чумбарова-Лучинского, 21",
+        "opening_hours": null,
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1141648,
+          68.975805
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-054",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Скальная, 31",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1014828,
+          69.0153457
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-057",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Адмирала Флота Лобова, 9",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.092844,
+          68.975917
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-059",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 98",
+        "opening_hours": null,
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0675936,
+          68.9569079
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-060",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 34",
+        "opening_hours": "ежедневно 10:00–22:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0955565,
+          68.9153826
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-061",
+        "name": "Здравсити",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Беринга, 4",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 310-43-88",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1109578,
+          68.9606106
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-064",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Рогозерская улица, 4",
+        "opening_hours": "ежедневно 10:00–22:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0844986,
+          68.9767875
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-065",
+        "name": "Алоэ",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Челюскинцев, 9",
+        "opening_hours": "пн–пт 09:00–21:00; сб–вс 10:00–19:00",
+        "access": "public",
+        "phone": "8 800 550-13-07",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0732563,
+          68.9674292
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-066",
+        "name": "Алоэ",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 78",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 550-13-07",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0982964,
+          68.985121
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-067",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Верхне-Ростинское шоссе, 2",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0856151,
+          68.9112446
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-070",
+        "name": "Планета здоровья",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Баумана, 24",
+        "opening_hours": "ежедневно 08:00–22:00",
+        "access": "public",
+        "phone": "+7 (8152) 56-75-97",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0999538,
+          69.0052295
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-071",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Юрия Гагарина, 24",
+        "opening_hours": "пн–пт 09:00–21:00; сб–вс 10:00–20:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1133245,
+          68.939522
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-072",
+        "name": "Фармадом",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Морская улица, 9",
+        "opening_hours": "пн–пт 09:00–16:00",
+        "access": "public",
+        "phone": "8 800 551-09-49",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0755098,
+          68.9517539
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-073",
+        "name": "Здравсити",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Марата, 26",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 061-81-09",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0718203,
+          68.9621931
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-075",
+        "name": "Бюджетная",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 60",
+        "opening_hours": "ежедневно 11:00–20:00",
+        "access": "public",
+        "phone": "+7 (958) 170-89-64",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1318515,
+          69.0125822
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-076",
+        "name": "Еврофарма",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Транспортная улица, 10",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "8 800 777-16-27",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.094762,
+          68.9156944
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-080",
+        "name": "Здравсити",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Беринга, 2",
+        "opening_hours": "ежедневно 10:00–20:00",
+        "access": "public",
+        "phone": "8 800 500-92-62",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0960304,
+          68.9705556
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-081",
+        "name": "Невис",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Папанина, 2",
+        "opening_hours": "пн–сб 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (812) 703-45-30",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0825307,
+          68.9532867
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-082",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 19А",
+        "opening_hours": "ежедневно 10:00–19:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0901379,
+          68.9636348
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-083",
+        "name": "Росгосфарм",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Полярные Зори, 3",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "+7 (958) 170-97-56",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1048697,
+          68.9378512
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-084",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 60",
+        "opening_hours": "пн–сб 09:00–21:00; вс 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 301-25-67",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0848086,
+          68.9739824
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-085",
+        "name": "Фармация Мурманска",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Карла Маркса, 8/2",
+        "opening_hours": "пн–пт 09:00–17:00",
+        "access": "public",
+        "phone": "+7 (8152) 42-27-27",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0747906,
+          68.9673843
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-086",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 65",
+        "opening_hours": "пн–пт 09:00–19:00; сб 11:00–19:00",
+        "access": "public",
+        "phone": "+7 (8152) 56-01-15",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0933333,
+          68.9638181
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-087",
+        "name": "Алоэ",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Сполохи, 10",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 550-13-07",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0961584,
+          68.9497175
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-088",
+        "name": "Ригла",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Кирова, 51А",
+        "opening_hours": "пн–пт 09:00–21:00; сб–вс 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (911) 800-15-04",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0886411,
+          68.9038907
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-089",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 141",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (8152) 53-66-37",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1137709,
+          68.9332912
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-090",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 100",
+        "opening_hours": "пн–сб 09:00–21:00; вс 11:00–19:00",
+        "access": "public",
+        "phone": "+7 (8152) 25-52-21",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0877804,
+          68.9987686
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-091",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проезд Ивана Халатина, 4",
+        "opening_hours": "пн–пт 12:00–19:00; сб 12:00–18:00",
+        "access": "public",
+        "phone": "+7 (8152) 43-46-49",
+        "status": "catalog_entry_unverified",
+        "review_class": "STREET_MATCH_NUMBER_UNCONFIRMED",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.110327,
+          68.9336626
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-092",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 84",
+        "opening_hours": "ежедневно 08:00–20:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0909979,
+          68.906655
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-094",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 131А",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1089565,
+          68.9344764
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-095",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 80",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1156565,
+          68.9210937
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-096",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 134",
+        "opening_hours": "ежедневно 10:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0963238,
+          68.9147564
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-097",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 154",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.107075,
+          68.9361729
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-098",
+        "name": "Аптека Первая",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Кольский проспект, 70",
+        "opening_hours": "пн–пт 09:00–20:00; сб–вс 12:00–18:00",
+        "access": "public",
+        "phone": "+7 (8152) 56-38-85",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0974988,
+          68.9511755
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-099",
+        "name": "Здравсити",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Кирова, 62А",
+        "opening_hours": "пн–пт 08:00–20:00; сб–вс 09:00–20:00",
+        "access": "public",
+        "phone": "8 800 500-92-62",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0991072,
+          68.9508997
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-100",
+        "name": "Бюджетная",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Кирова, 53А",
+        "opening_hours": null,
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0938272,
+          68.9500928
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-101",
+        "name": "Бюджетная",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Кирова, 49",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "+7 (8152) 23-82-33",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0953893,
+          68.950603
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-102",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Кирова, 58",
+        "opening_hours": "ежедневно 08:00–20:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0978199,
+          68.9515232
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-103",
+        "name": "АптекиПлюс",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Кирова, 62",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "+7 (8152) 56-70-66",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0709169,
+          68.959375
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-104",
+        "name": "Планета здоровья",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 48",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (8152) 56-75-97",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.081166,
+          68.9535722
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-105",
+        "name": "Апрель",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 19",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": null,
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.075087,
+          68.968723
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-106",
+        "name": "АптекиПлюс",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Проспект Ленина, 67",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "+7 (8152) 56-70-66",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0855589,
+          68.979363
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-107",
+        "name": "Невис",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Карла Либкнехта, 25",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "+7 (812) 703-45-30",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.0829064,
+          69.0013908
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-108",
+        "name": "Невис",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Чумбарова-Лучинского, 24",
+        "opening_hours": "пн–пт 09:00–20:00; сб–вс 10:00–20:00",
+        "access": "public",
+        "phone": "+7 (812) 703-45-30",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.1122528,
+          68.997018
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-109",
+        "name": "Алоэ",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Улица Подстаницкого, 20А",
+        "opening_hours": "ежедневно 09:00–21:00",
+        "access": "public",
+        "phone": "8 800 550-13-07",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          33.2240876,
+          69.051301
+        ]
+      },
+      "properties": {
+        "id": "pharmacy-110",
+        "name": "Горздрав",
+        "category": "pharmacy",
+        "subcategory": "day_or_unverified",
+        "address": "Советская улица, 1, Росляково",
+        "opening_hours": null,
+        "access": "public",
+        "phone": "8 800 700-93-00",
+        "status": "catalog_entry_unverified",
+        "review_class": "ADDRESS_MATCH_CANDIDATE",
+        "verified": false,
+        "notes": "Справочный каталог; перед публикацией проверить, что филиал действует и часы актуальны.",
+        "source": "Аптеки.ру, каталог Мурманска; извлечённые страницы 1–4"
+      }
+    }
+  ]
+}
