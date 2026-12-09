@@ -167,7 +167,7 @@
     </header>
 
 
-    <!-- МАРШРУТЫ, КАРТА ГОРОДА/ТОЧЕК, ЛЕДОКОЛ «ЛЕНИН» И ПОЕЗДКИ ПО СЕВЕРУ -->
+    <!-- МАРШРУТЫ, ЛЕДОКОЛ «ЛЕНИН», ПОЕЗДКИ ПО СЕВЕРУ И КАРТА ТОЧЕК -->
 
     <main>
 
@@ -181,35 +181,6 @@
 
             <div id="routes-list"></div>
 
-        </section>
-
-        <!-- БЛОК КАРТЫ МАРШРУТОВ, АПТЕК, ТУАЛЕТОВ И КАФЕ -->
-
-        <section id="home-overview-map-section" class="home-map-card">
-            <div class="home-map-header">
-                <h2 class="home-map-title" data-hm-title>Карта города и маршрутов</h2>
-                <button type="button" class="home-map-toggle" data-hm-toggle>Свернуть</button>
-            </div>
-
-            <div class="home-map-filters">
-                <button type="button" class="home-map-chip is-active" data-hm-filter="routes">Маршруты</button>
-                <button type="button" class="home-map-chip is-active" data-hm-filter="pharmacy">Аптеки</button>
-                <button type="button" class="home-map-chip is-active" data-hm-filter="toilet">Туалеты</button>
-                <button type="button" class="home-map-chip is-active" data-hm-filter="cafe">Кафе</button>
-            </div>
-
-            <div id="home-overview-map" class="home-map-canvas"></div>
-
-            <div class="home-map-legend">
-                <span class="home-map-legend-item">
-                    <i class="home-map-line-sample home-map-line-free"></i>
-                    <span data-hm-legend-free>Бесплатный маршрут</span>
-                </span>
-                <span class="home-map-legend-item">
-                    <i class="home-map-line-sample home-map-line-paid"></i>
-                    <span data-hm-legend-paid>Платный маршрут</span>
-                </span>
-            </div>
         </section>
 
         <section id="icebreaker-lenin" class="routes-section routes-section--compact" aria-labelledby="lenin-heading">
@@ -371,6 +342,37 @@
                 </form>
             </div>
 
+        </section>
+
+        <!-- БЛОК КАРТЫ МАРШРУТОВ, АПТЕК, ТУАЛЕТОВ И КАФЕ В КОНЦЕ -->
+
+        <section id="home-overview-map-section" class="home-map-section" aria-labelledby="home-map-heading">
+            <div class="home-map-card">
+                <div class="home-map-header">
+                    <h3 id="home-map-heading" class="home-map-title" data-hm-title>Карта города и маршрутов</h3>
+                    <button type="button" class="home-map-toggle" data-hm-toggle>Свернуть</button>
+                </div>
+
+                <div class="home-map-filters">
+                    <button type="button" class="home-map-chip is-active" data-hm-filter="routes">Маршруты</button>
+                    <button type="button" class="home-map-chip is-active" data-hm-filter="pharmacy">Аптеки</button>
+                    <button type="button" class="home-map-chip is-active" data-hm-filter="toilet">Туалеты</button>
+                    <button type="button" class="home-map-chip is-active" data-hm-filter="cafe">Кафе</button>
+                </div>
+
+                <div id="home-overview-map" class="home-map-canvas"></div>
+
+                <div class="home-map-legend">
+                    <span class="home-map-legend-item">
+                        <i class="home-map-line-sample home-map-line-free"></i>
+                        <span data-hm-legend-free>Бесплатный маршрут</span>
+                    </span>
+                    <span class="home-map-legend-item">
+                        <i class="home-map-line-sample home-map-line-paid"></i>
+                        <span data-hm-legend-paid>Платный маршрут</span>
+                    </span>
+                </div>
+            </div>
         </section>
 
     </main>
