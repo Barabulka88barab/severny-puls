@@ -13,6 +13,7 @@
       url: "tiles/murmansk/{z}/{x}/{y}.png",
       options: {
         minZoom: 12,
+        maxNativeZoom: 14,
         maxZoom: 15,
         bounds: MURMANSK_BOUNDS,
         attribution: "&copy; OpenStreetMap contributors",
