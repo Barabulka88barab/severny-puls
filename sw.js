@@ -1,4 +1,4 @@
-const CACHE_NAME = "severny-puls-v13";
+const CACHE_NAME = "severny-puls-v14";
 const CACHE_PREFIX = "severny-puls-";
 
 // Только заранее разрешённые статические файлы.
@@ -60,6 +60,12 @@ const APP_FILES = [
     "images/points/intervention-victims/pziview.jpg",
     "images/points/cod-monument/treskamain.jpg",
     "images/points/cod-monument/treskaipalo.jpg",
+
+    // Флаги переключателя языка на странице прогулки
+    "icons/ru.png",
+    "icons/en.png",
+    "icons/zh-cn.png",
+    "icons/hi.png",
 
     // Иконки приложения
     "images/icons/severny_puls_icon_192x192.png",

@@ -1,0 +1,225 @@
+.home-map-card {
+  margin: 18px auto 22px;
+  max-width: 960px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(10, 28, 48, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  color: #f8fafc;
+}
+
+.home-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.home-map-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.home-map-toggle {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.home-map-toggle:hover {
+  background: rgba(117, 202, 255, 0.18);
+  border-color: rgba(133, 212, 255, 0.5);
+}
+
+.home-map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.home-map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.home-map-chip.is-active {
+  background: rgba(82, 185, 255, 0.24);
+  border-color: rgba(117, 214, 255, 0.75);
+  color: #ffffff;
+}
+
+.home-map-canvas {
+  width: 100%;
+  height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #07182b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 1;
+}
+
+.home-map-card.is-collapsed .home-map-filters,
+.home-map-card.is-collapsed .home-map-canvas,
+.home-map-card.is-collapsed .home-map-legend {
+  display: none;
+}
+
+.home-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #dbeafe;
+}
+
+.home-map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-map-line-sample {
+  display: inline-block;
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.home-map-line-free {
+  background: #10b981;
+}
+
+.home-map-line-paid {
+  background: #f59e0b;
+}
+
+/* Маркеры слоёв без лишних рамок */
+.sp-poi-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.sp-poi-pharmacy-day {
+  background: #16a34a;
+}
+
+.sp-poi-pharmacy-24h {
+  background: #dc2626;
+}
+
+.sp-poi-toilet-free {
+  background: #0284c7;
+}
+
+.sp-poi-toilet-gas_station {
+  background: #4f46e5;
+}
+
+.sp-poi-toilet-supermarket {
+  background: #0d9488;
+}
+
+.sp-poi-cafe {
+  background: #d97706;
+}
+
+.sp-popup {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #f8fafc;
+  min-width: 190px;
+}
+
+.sp-popup-badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.25);
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+}
+
+.sp-popup-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.sp-popup-meta {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 3px;
+}
+
+.sp-popup-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5ec2ff, #1b6ed6);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .home-map-card {
+    margin: 14px 10px 18px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .home-map-canvas {
+    height: 290px;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-map-toggle,
+  .home-map-chip {
+    transition: none;
+  }
+}

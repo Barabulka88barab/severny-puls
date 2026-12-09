@@ -47,6 +47,8 @@
     <title>Северный пульс — Мурманск</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/home-map.css">
 </head>
 
 <body>
@@ -165,7 +167,7 @@
     </header>
 
 
-    <!-- МАРШРУТЫ, ЛЕДОКОЛ «ЛЕНИН» И ПОЕЗДКИ ПО СЕВЕРУ -->
+    <!-- МАРШРУТЫ, КАРТА ГОРОДА/ТОЧЕК, ЛЕДОКОЛ «ЛЕНИН» И ПОЕЗДКИ ПО СЕВЕРУ -->
 
     <main>
 
@@ -179,6 +181,35 @@
 
             <div id="routes-list"></div>
 
+        </section>
+
+        <!-- БЛОК КАРТЫ МАРШРУТОВ, АПТЕК, ТУАЛЕТОВ И КАФЕ -->
+
+        <section id="home-overview-map-section" class="home-map-card">
+            <div class="home-map-header">
+                <h2 class="home-map-title" data-hm-title>Карта города и маршрутов</h2>
+                <button type="button" class="home-map-toggle" data-hm-toggle>Свернуть</button>
+            </div>
+
+            <div class="home-map-filters">
+                <button type="button" class="home-map-chip is-active" data-hm-filter="routes">Маршруты</button>
+                <button type="button" class="home-map-chip is-active" data-hm-filter="pharmacy">Аптеки</button>
+                <button type="button" class="home-map-chip is-active" data-hm-filter="toilet">Туалеты</button>
+                <button type="button" class="home-map-chip is-active" data-hm-filter="cafe">Кафе</button>
+            </div>
+
+            <div id="home-overview-map" class="home-map-canvas"></div>
+
+            <div class="home-map-legend">
+                <span class="home-map-legend-item">
+                    <i class="home-map-line-sample home-map-line-free"></i>
+                    <span data-hm-legend-free>Бесплатный маршрут</span>
+                </span>
+                <span class="home-map-legend-item">
+                    <i class="home-map-line-sample home-map-line-paid"></i>
+                    <span data-hm-legend-paid>Платный маршрут</span>
+                </span>
+            </div>
         </section>
 
         <section id="icebreaker-lenin" class="routes-section routes-section--compact" aria-labelledby="lenin-heading">
@@ -356,8 +387,32 @@
     </footer>
 
 
-    <!-- ОСНОВНОЙ JAVASCRIPT -->
+    <!-- КАРТА ГЛАВНОГО ЭКРАНА И ОСНОВНОЙ JAVASCRIPT -->
 
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="js/home-map.js"></script>
+    <script>
+        (function () {
+            const langContainer = document.getElementById("language-gate-options");
+            const badge = document.getElementById("current-lang-badge");
+            if (!langContainer) return;
+
+            langContainer.addEventListener("click", (event) => {
+                const btn = event.target.closest("[data-lang]");
+                if (!btn) return;
+                const lang = btn.getAttribute("data-lang");
+                if (lang) {
+                    localStorage.setItem("sp_lang", lang);
+                    if (badge) {
+                        badge.textContent = lang === "zh-CN" ? "zh-CN" : lang.toUpperCase();
+                    }
+                    if (window.HomeOverviewMap && typeof window.HomeOverviewMap.setLanguage === "function") {
+                        window.HomeOverviewMap.setLanguage(lang);
+                    }
+                }
+            });
+        })();
+    </script>
     <script type="module" src="js/app.js"></script>
 
 </body>

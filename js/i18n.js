@@ -16,7 +16,8 @@ function projectUrl(path) {
 
 export function isWeChatBrowser() {
     try {
-        return /MicroMessenger/i.test(navigator.userAgent || "");
+        const ua = navigator.userAgent || "";
+        return /MicroMessenger|WeChat/i.test(ua);
     } catch {
         return false;
     }
@@ -35,30 +36,6 @@ export function getSavedLanguage() {
     }
 }
 
-export function getActiveLanguage() {
-    const saved = getSavedLanguage();
-    if (saved) {
-        return saved;
-    }
-
-    try {
-        const fromUrl = new URLSearchParams(window.location.search).get("lang");
-        if (isSupportedLanguage(fromUrl)) {
-            setSavedLanguage(fromUrl);
-            return fromUrl;
-        }
-    } catch {
-        // Игнорируем ошибку URLSearchParams
-    }
-
-    if (isWeChatBrowser()) {
-        setSavedLanguage("zh-CN");
-        return "zh-CN";
-    }
-
-    return "ru";
-}
-
 export function setSavedLanguage(code) {
     if (!isSupportedLanguage(code)) {
         return false;
@@ -72,6 +49,30 @@ export function setSavedLanguage(code) {
 
     document.documentElement.lang = code;
     return true;
+}
+
+export function getActiveLanguage() {
+    try {
+        const fromUrl = new URLSearchParams(window.location.search).get("lang");
+        if (isSupportedLanguage(fromUrl)) {
+            setSavedLanguage(fromUrl);
+            return fromUrl;
+        }
+    } catch {
+        // Игнорируем ошибку URLSearchParams
+    }
+
+    const saved = getSavedLanguage();
+    if (saved) {
+        return saved;
+    }
+
+    if (isWeChatBrowser()) {
+        setSavedLanguage("zh-CN");
+        return "zh-CN";
+    }
+
+    return "ru";
 }
 
 export async function loadLocale(code) {

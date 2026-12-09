@@ -642,9 +642,7 @@ button:focus-visible {
     inset: 0;
     z-index: 0;
     background-color: #0b2440;
-    background-image:
-        url("../images/lenin.jpg"),
-        url("images/lenin.jpg");
+    background-image: url("../images/lenin.jpg");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;

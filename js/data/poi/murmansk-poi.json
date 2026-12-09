@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "city": "murmansk",
+  "items": [
+    {
+      "id": "poi-pharmacy-shmidta-45",
+      "category": "pharmacy",
+      "subtype": "24h",
+      "coords": [68.9693, 33.0736],
+      "isSponsored": false,
+      "title": {
+        "ru": "Аптека Первая (24/7)",
+        "en": "Apteka Pervaya (24/7)",
+        "zh-CN": "第一药店（24小时）",
+        "hi": "फार्मेसी पेरवाया (24/7)"
+      },
+      "address": {
+        "ru": "ул. Шмидта, 45",
+        "en": "45 Shmidta St",
+        "zh-CN": "施密特街45号",
+        "hi": "श्मिटा स्ट्रीट, 45"
+      },
+      "hours": {
+        "ru": "Круглосуточно",
+        "en": "Open 24 hours",
+        "zh-CN": "24小时营业",
+        "hi": "24 घंटे खुला"
+      },
+      "note": {
+        "ru": "Круглосуточная дежурная аптека в центре",
+        "en": "24-hour pharmacy in the city center",
+        "zh-CN": "市中心24小时值班药店",
+        "hi": "शहर के केंद्र में 24 घंटे खुली दवा की दुकान"
+      }
+    },
+    {
+      "id": "poi-pharmacy-lenina-82",
+      "category": "pharmacy",
+      "subtype": "day",
+      "coords": [68.9708, 33.0752],
+      "isSponsored": false,
+      "title": {
+        "ru": "Аптека (дневная)",
+        "en": "Pharmacy (Daytime)",
+        "zh-CN": "日间药店",
+        "hi": "फार्मेसी (दिन के समय)"
+      },
+      "address": {
+        "ru": "пр. Ленина, 82 (рядом с Пятью Углами)",
+        "en": "82 Lenina Ave (near Five Corners)",
+        "zh-CN": "列宁大道82号（五角广场旁）",
+        "hi": "लेनिना एवेन्यू, 82 (फाइव कॉर्नर्स के पास)"
+      },
+      "hours": {
+        "ru": "08:00 – 22:00",
+        "en": "08:00 – 22:00",
+        "zh-CN": "08:00 – 22:00",
+        "hi": "08:00 – 22:00"
+      },
+      "note": {
+        "ru": "Аптека на центральной площади",
+        "en": "Pharmacy at the central square",
+        "zh-CN": "中心广场药店",
+        "hi": "केंद्रीय चौक पर दवा की दुकान"
+      }
+    },
+    {
+      "id": "poi-toilet-five-corners",
+      "category": "toilet",
+      "subtype": "free",
+      "coords": [68.9702, 33.0744],
+      "isSponsored": false,
+      "title": {
+        "ru": "Городской туалет (бесплатный)",
+        "en": "Public Restroom (Free)",
+        "zh-CN": "公共卫生间（免费）",
+        "hi": "सार्वजनिक शौचालय (निःशुल्क)"
+      },
+      "address": {
+        "ru": "сквер у площади Пять Углов",
+        "en": "Five Corners Square Park",
+        "zh-CN": "五角广场公园",
+        "hi": "फाइव कॉर्नर्स स्क्वायर पार्क"
+      },
+      "hours": {
+        "ru": "08:00 – 22:00",
+        "en": "08:00 – 22:00",
+        "zh-CN": "08:00 – 22:00",
+        "hi": "08:00 – 22:00"
+      },
+      "note": {
+        "ru": "Бесплатный общественный модуль рядом со стартом маршрута",
+        "en": "Free public restroom module near the walk start",
+        "zh-CN": "步行起点附近的免费公共卫生间",
+        "hi": "वॉक स्टार्ट के पास निःशुल्क सार्वजनिक शौचालय"
+      }
+    },
+    {
+      "id": "poi-toilet-supermarket-volna",
+      "category": "toilet",
+      "subtype": "supermarket",
+      "coords": [68.9698, 33.0764],
+      "isSponsored": false,
+      "title": {
+        "ru": "Туалет в ТЦ / супермаркете",
+        "en": "Restroom in Mall / Supermarket",
+        "zh-CN": "商场/超市内卫生间",
+        "hi": "मॉल / सुपरमार्केट में शौचालय"
+      },
+      "address": {
+        "ru": "пр. Ленина, 75 (ТЦ «Волна»)",
+        "en": "75 Lenina Ave (Volna Mall)",
+        "zh-CN": "列宁大道75号（Volna购物中心）",
+        "hi": "लेनिना एवेन्यू, 75 (वोल्ना मॉल)"
+      },
+      "hours": {
+        "ru": "10:00 – 21:00",
+        "en": "10:00 – 21:00",
+        "zh-CN": "10:00 – 21:00",
+        "hi": "10:00 – 21:00"
+      },
+      "note": {
+        "ru": "Бесплатный санузел для посетителей торгового центра",
+        "en": "Free restroom for mall visitors",
+        "zh-CN": "购物中心访客免费卫生间",
+        "hi": "मॉल आगंतुकों के लिए निःशुल्क शौचालय"
+      }
+    },
+    {
+      "id": "poi-toilet-azs-shmidta",
+      "category": "toilet",
+      "subtype": "gas_station",
+      "coords": [68.9635, 33.0685],
+      "isSponsored": false,
+      "title": {
+        "ru": "Туалет на АЗС (24/7)",
+        "en": "Gas Station Restroom (24/7)",
+        "zh-CN": "加油站卫生间（24小时）",
+        "hi": "पेट्रोल पंप शौचालय (24/7)"
+      },
+      "address": {
+        "ru": "ул. Шмидта (АЗС)",
+        "en": "Shmidta St (Gas Station)",
+        "zh-CN": "施密特街（加油站）",
+        "hi": "श्मिटा स्ट्रीट (पेट्रोल पंप)"
+      },
+      "hours": {
+        "ru": "Круглосуточно",
+        "en": "Open 24 hours",
+        "zh-CN": "24小时营业",
+        "hi": "24 घंटे खुला"
+      },
+      "note": {
+        "ru": "Доступ для клиентов АЗС в любое время суток",
+        "en": "Available 24/7 for station customers",
+        "zh-CN": "全天候向加油站顾客开放",
+        "hi": "स्टेशन ग्राहकों के लिए 24/7 उपलब्ध"
+      }
+    },
+    {
+      "id": "poi-cafe-example-partner",
+      "category": "cafe",
+      "subtype": "partner",
+      "coords": [68.9714, 33.0761],
+      "isSponsored": true,
+      "title": {
+        "ru": "Кафе (партнёрская точка)",
+        "en": "Cafe (Partner Spot)",
+        "zh-CN": "合作餐厅/咖啡馆",
+        "hi": "कैफ़े (पार्टनर स्थान)"
+      },
+      "address": {
+        "ru": "центр Мурманска (пример точки)",
+        "en": "Murmansk Center (Sample Spot)",
+        "zh-CN": "摩尔曼斯克市中心（示例点位）",
+        "hi": "मर्मान्स्क केंद्र (उदाहरण स्थान)"
+      },
+      "hours": {
+        "ru": "11:00 – 23:00",
+        "en": "11:00 – 23:00",
+        "zh-CN": "11:00 – 23:00",
+        "hi": "11:00 – 23:00"
+      },
+      "note": {
+        "ru": "Тёплый зал, горячий чай и местная кухня",
+        "en": "Warm hall, hot tea, and local cuisine",
+        "zh-CN": "温暖大厅、热茶及当地特色美食",
+        "hi": "गर्म हॉल, गर्म चाय और स्थानीय व्यंजन"
+      }
+    }
+  ]
+}

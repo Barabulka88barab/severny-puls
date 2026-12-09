@@ -9,8 +9,15 @@ import {
     isSupportedLanguage
 } from "./i18n.js";
 
-const RIDES_API_BASE = "http://127.0.0.1:8000";
-const RIDES_DEMO_MODE = true;
+// Адрес API: задайте до загрузки скрипта, например <script>window.SP_API_BASE = "https://api.example.com"</script>.
+// Локально по умолчанию http://127.0.0.1:8000, на боевом домене — тот же origin (если API проксируется туда же).
+const RIDES_API_BASE = String(
+    window.SP_API_BASE ??
+        (["localhost", "127.0.0.1"].includes(window.location.hostname) ? "http://127.0.0.1:8000" : "")
+).replace(/\/$/, "");
+// Демо-режим (заявки только в sessionStorage) включается явно: ?demo=1 в адресе страницы.
+const RIDES_DEMO_MODE = new URLSearchParams(window.location.search).get("demo") === "1";
+const RIDES_REQUEST_TIMEOUT_MS = 15000;
 const DRIVER_SESSION_KEY = "severny_puls_qr_driver";
 const DEMO_RIDES_STORAGE_KEY = "severny_puls_demo_rides";
 const WALK_PAGE_PATH = "routes/intro.html";
@@ -26,14 +33,20 @@ let currentDict = null;
 let activeDriverCode = "";
 let shouldScrollToRidesAfterGate = false;
 
-function resolveLocalizedField(field, lang) {
-    if (!field || typeof field !== "object") {
-        return "";
+function resolveLocalizedField(field, lang, dict = null) {
+    if (!field) {
+        return dict ? translate(dict, "home.inProgress") : "";
+    }
+    if (typeof field === "string") {
+        return field;
+    }
+    if (typeof field !== "object") {
+        return dict ? translate(dict, "home.inProgress") : "";
     }
     if (typeof field[lang] === "string" && field[lang].trim() !== "") {
         return field[lang];
     }
-    return field.ru || "";
+    return dict ? translate(dict, "home.inProgress") : "";
 }
 
 async function fetchCatalog() {
@@ -71,7 +84,8 @@ function normalizeDriverCode(raw) {
     if (typeof raw !== "string") {
         return "";
     }
-    return raw.trim().slice(0, 80);
+    // Сервер принимает коды до 32 символов; лишнее (пробелы, спецсимволы) отбрасываем сразу
+    return raw.trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32);
 }
 
 function resolveDriverCode() {
@@ -123,6 +137,21 @@ function getTodayIsoDate() {
         const pad = (value) => String(value).padStart(2, "0");
         return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     }
+}
+
+// Поездка в прошлом по Москве (сервер проверяет так же): ловим на клиенте, чтобы ответ был на языке туриста
+function isRideInPast(dateStr, timeStr) {
+    const time = /^\d{2}:\d{2}$/.test(timeStr) ? `${timeStr}:00` : timeStr;
+    const ts = Date.parse(`${dateStr}T${time}+03:00`); // Москва — UTC+3 без перехода на летнее время
+    return Number.isFinite(ts) && ts < Date.now() - 5 * 60 * 1000;
+}
+
+// FastAPI в detail отдаёт строку (бизнес-ошибка) или массив (ошибка валидации 422)
+function formatApiError(detail, status) {
+    if (Array.isArray(detail)) {
+        return detail.map((item) => item && item.msg).filter(Boolean).join("; ") || `HTTP ${status}`;
+    }
+    return typeof detail === "string" && detail ? detail : `HTTP ${status}`;
 }
 
 function saveDemoRide(payload) {
@@ -201,6 +230,18 @@ function applyRidesTranslations(dict) {
     setText("label-name", "rides.name");
     setText("label-note", "rides.note");
     setText("ride-submit-btn", "rides.submit");
+
+    const setPlaceholder = (id, key) => {
+        const el = document.getElementById(id);
+        const value = translate(dict, key);
+        if (el && value) {
+            el.setAttribute("placeholder", value);
+        }
+    };
+    setPlaceholder("ride-pickup", "rides.pickupPlaceholder");
+    setPlaceholder("ride-dropoff", "rides.dropoffPlaceholder");
+    setPlaceholder("ride-contact-value", "rides.contactPlaceholder");
+    setPlaceholder("ride-note", "rides.notePlaceholder");
 
     const driverCode = resolveDriverCode();
     const banner = document.getElementById("ride-driver-banner");
@@ -306,11 +347,11 @@ function renderCatalogCards(catalog, dict, lang) {
         );
 
         const title = document.createElement("h3");
-        const walkTitle = resolveLocalizedField(walk.title, lang);
+        const walkTitle = resolveLocalizedField(walk.title, lang, dict);
         title.textContent = walkTitle;
 
         const description = document.createElement("p");
-        description.textContent = resolveLocalizedField(walk.shortDescription, lang);
+        description.textContent = resolveLocalizedField(walk.shortDescription, lang, dict);
 
         const info = document.createElement("div");
         info.className = "route-info";
@@ -409,6 +450,14 @@ function initRidesBooking() {
             return;
         }
 
+        if (isRideInPast(rideDate, rideTime)) {
+            showFeedback(
+                translate(currentDict, "rides.errPast") || "Время поездки уже прошло — выберите будущую дату и время.",
+                "error"
+            );
+            return;
+        }
+
         const payload = {
             source: currentDriver
                 ? "qr_driver"
@@ -439,20 +488,31 @@ function initRidesBooking() {
             if (RIDES_DEMO_MODE) {
                 result = saveDemoRide(payload);
             } else {
-                const response = await fetch(`${RIDES_API_BASE}/api/rides`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
+                const controller = new AbortController();
+                const timeoutId = window.setTimeout(() => controller.abort(), RIDES_REQUEST_TIMEOUT_MS);
+                let response;
+                try {
+                    response = await fetch(`${RIDES_API_BASE}/api/rides`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+                } finally {
+                    window.clearTimeout(timeoutId);
+                }
 
                 result = await response.json().catch(() => ({}));
                 if (!response.ok) {
-                    throw new Error(result.detail || `HTTP ${response.status}`);
+                    throw new Error(formatApiError(result.detail, response.status));
                 }
             }
 
             const okMsg = translate(currentDict, "rides.success", { id: result.id });
-            const driverSuffix = currentDriver ? ` · Водитель: ${currentDriver}` : "";
+            const driverLabel = currentDriver
+                ? (translate(currentDict, "rides.driverBadge", { code: currentDriver }) || `${currentDriver}`)
+                : "";
+            const driverSuffix = driverLabel ? ` · ${driverLabel}` : "";
             showFeedback(
                 (okMsg || `Заявка №${result.id} отправлена на согласование.`) + driverSuffix,
                 "success"
@@ -463,8 +523,10 @@ function initRidesBooking() {
             }
         } catch (err) {
             const errMsg = translate(currentDict, "rides.errSend");
+            // Причину от сервера (например, занятое время) показываем рядом с общим текстом; обрыв по таймауту — без неё
+            const reason = err && err.name !== "AbortError" && err.message ? ` (${err.message})` : "";
             showFeedback(
-                errMsg || `Не удалось отправить заявку: ${err.message}`,
+                errMsg ? `${errMsg}${reason}` : `Не удалось отправить заявку${reason}`,
                 "error"
             );
         } finally {
@@ -511,6 +573,14 @@ async function selectAndRenderLanguage(lang) {
     setSavedLanguage(lang);
     updateActiveLanguageButton(lang);
 
+    if (window.HomeOverviewMap && typeof window.HomeOverviewMap.setLanguage === "function") {
+        try {
+            await window.HomeOverviewMap.setLanguage(lang);
+        } catch (error) {
+            console.error("Ошибка обновления карты при смене языка:", error);
+        }
+    }
+
     try {
         currentDict = await loadLocale(lang);
         applyHomeTranslations(currentDict, lang);
@@ -544,10 +614,7 @@ async function initHomePage() {
         hideLanguageGate();
     }
 
-    await selectAndRenderLanguage(initialLang);
-    initRidesBooking();
-    initLeninCard();
-
+    // Обработчики вешаем ДО загрузки словаря и каталога: иначе при медленной сети окно выбора языка «мёртвое»
     if (languageGate) {
         languageGate.querySelectorAll(".language-choice-btn").forEach((button) => {
             button.addEventListener("click", async () => {
@@ -560,6 +627,10 @@ async function initHomePage() {
             });
         });
     }
+
+    await selectAndRenderLanguage(initialLang);
+    initRidesBooking();
+    initLeninCard();
 
     if (openLanguageGateBtn) {
         openLanguageGateBtn.addEventListener("click", () => {

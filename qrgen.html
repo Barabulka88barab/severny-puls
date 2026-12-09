@@ -244,7 +244,8 @@
 
             function buildTargetUrl() {
                 const rawBase = (baseInput.value || detectDefaultBaseUrl()).trim();
-                const cleanCode = (codeInput.value || "").trim();
+                // Допустимы только символы, которые принимает сайт и сервер (латиница, цифры, _ и -), до 32 знаков
+                const cleanCode = (codeInput.value || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32);
 
                 let normalizedBase = rawBase.replace(/\/+$/, "");
                 if (!/\/index\.html$/i.test(normalizedBase)) {

@@ -1431,7 +1431,7 @@
             "walk.pageTitleSuffix": "Северный пульс",
             "walk.heroSubtitle": "ТВОЁ ПУТЕШЕСТВИЕ НА СЕВЕР",
             "walk.errorTitle": "Не удалось загрузить прогулку",
-            "walk.errorDescription": "Проверь запуск через локальный веб-сервер и наличие файлов в папке data/.",
+            "walk.errorDescription": "Проверьте интернет-соединение и обновите страницу. Если ошибка повторится, сообщите нам.",
             "walk.comingSoonDescription": "Этот маршрут сейчас готовится и скоро появится в каталоге.",
             "walk.seePointsButton": "Смотреть точки прогулки ↓",
             "walk.pointsHeading": "Точки прогулки",
@@ -2117,7 +2117,13 @@
             const timeoutId = window.setTimeout(() => controller.abort(), 7500);
 
             try {
-                const url = `https://router.project-osrm.org/route/v1/foot/${userLng},${userLat};${destLng},${destLat}?overview=full&geometries=geojson`;
+                // Турист далеко от Мурманска (например, планирует поездку из дома): пешеходный маршрут бессмыслен,
+                // а свои координаты во внешний сервис отправлять незачем — сразу показываем «по прямой».
+                if (calculateDistanceMeters(userLat, userLng, destLat, destLng) > 150000) {
+                    throw new Error("Too far for pedestrian routing");
+                }
+                // Координаты пользователя уходят в публичный OSRM — округляем до ~1 м
+                const url = `https://router.project-osrm.org/route/v1/foot/${userLng.toFixed(5)},${userLat.toFixed(5)};${destLng},${destLat}?overview=full&geometries=geojson`;
                 const response = await fetch(url, { signal: controller.signal });
                 window.clearTimeout(timeoutId);
 
