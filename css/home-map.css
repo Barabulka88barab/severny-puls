@@ -110,6 +110,11 @@
   z-index: 1;
 }
 
+/* Убираем встроенный флажок Leaflet в атрибуции */
+#home-overview-map .leaflet-attribution-flag {
+  display: none !important;
+}
+
 .home-map-card.is-collapsed .home-map-filters,
 .home-map-card.is-collapsed .home-map-canvas,
 .home-map-card.is-collapsed .home-map-legend {
