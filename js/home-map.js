@@ -4,6 +4,24 @@
   const MURMANSK_ZOOM = 13;
   const CATALOG_URL = "data/catalog/walks.json";
 
+  const TILE_CONFIG = {
+    ru: {
+      url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      options: {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors",
+      },
+    },
+    en: {
+      url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png",
+      options: {
+        subdomains: "abcd",
+        maxZoom: 20,
+        attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+      },
+    },
+  };
+
   const I18N = {
     ru: {
       title: "Карта города и маршрутов",
@@ -213,6 +231,10 @@
     return "ru";
   }
 
+  function resolveTileMode(lang) {
+    return lang === "ru" ? "ru" : "en";
+  }
+
   function transliterateRu(str) {
     return String(str || "")
       .toLowerCase()
@@ -235,7 +257,6 @@
     let s = String(segment || "").trim();
     if (!s) return "";
 
-    // Если это просто номер дома/строения (например, "17/1", "49/6", "10 к2")
     if (/^\d+(?:\s*(?:\/|к|корп\.?|стр\.?)\s*\d+[а-яa-z]*)?$/i.test(s)) {
       return transliterateHouseSuffix(s);
     }
@@ -252,7 +273,6 @@
 
     s = s.replace(/\s+/g, " ").trim();
 
-    // Отделяем номер дома, если он написан внутри того же сегмента без запятой
     const houseMatch = s.match(/^(.*?)\s+(\d+(?:\s*(?:\/|к|корп\.?|стр\.?)\s*\d+[а-яa-z]*)?)$/i);
     let streetPart = s;
     let housePart = "";
@@ -461,6 +481,9 @@
     const filterButtons = Array.from(section.querySelectorAll("[data-hm-filter]"));
 
     let currentLang = resolveLang();
+    let activeTileMode = null;
+    let currentTileLayer = null;
+
     const activeFilters = {
       routes: true,
       pharmacy: true,
@@ -475,10 +498,18 @@
     });
     window.map = map;
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "&copy; OpenStreetMap contributors",
-    }).addTo(map);
+    function applyBaseTileLayer(lang) {
+      const nextMode = resolveTileMode(lang);
+      if (nextMode === activeTileMode && currentTileLayer) return;
+
+      const cfg = TILE_CONFIG[nextMode] || TILE_CONFIG.en;
+      const nextLayer = L.tileLayer(cfg.url, cfg.options).addTo(map);
+      if (currentTileLayer) {
+        map.removeLayer(currentTileLayer);
+      }
+      currentTileLayer = nextLayer;
+      activeTileMode = nextMode;
+    }
 
     const layers = {
       routes: L.layerGroup().addTo(map),
@@ -594,6 +625,7 @@
     }
 
     function renderAll() {
+      applyBaseTileLayer(currentLang);
       renderPoiLayer("pharmacy");
       renderPoiLayer("toilet");
       renderPoiLayer("cafe");
