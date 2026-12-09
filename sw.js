@@ -1,5 +1,9 @@
-const CACHE_NAME = "severny-puls-v14";
+const CACHE_NAME = "severny-puls-v19";
 const CACHE_PREFIX = "severny-puls-";
+const TILE_REL_PREFIXES = [
+    "tiles/murmansk/",
+    "tiles/murmansk-en/"
+];
 
 // Только заранее разрешённые статические файлы.
 // API, персональные данные, платный контент и видео сюда не добавлять.
@@ -15,6 +19,7 @@ const APP_FILES = [
     "js/i18n.js",
     "js/walk-progress.js",
     "js/data/walk-loader.js",
+    "js/home-map.js",
 
     // Словари локализации
     "data/locales/ru.json",
@@ -184,8 +189,57 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Проверяем точное совпадение пути с белым списком
-    if (!ALLOWED_PATHS.has(url.pathname)) {
+    const isMapTile =
+        url.pathname.endsWith(".png") &&
+        TILE_REL_PREFIXES.some((prefix) =>
+            url.pathname.startsWith(BASE_PATH + prefix)
+        );
+
+    // Проверяем точное совпадение пути с белым списком или тайлы карты
+    if (!ALLOWED_PATHS.has(url.pathname) && !isMapTile) {
+        return;
+    }
+
+    // Для тайлов карты используем cache-first: быстро и надёжно в офлайне
+    if (isMapTile) {
+        event.respondWith(
+
+            caches.open(CACHE_NAME).then(async (cache) => {
+
+                const cached = await cache.match(url.pathname);
+
+                if (cached) {
+                    return cached;
+                }
+
+                try {
+
+                    const response = await fetch(request);
+
+                    if (
+                        response.ok &&
+                        response.status === 200 &&
+                        response.type === "basic"
+                    ) {
+
+                        await cache.put(
+                            url.pathname,
+                            response.clone()
+                        );
+
+                    }
+
+                    return response;
+
+                } catch (_) {
+
+                    return Response.error();
+
+                }
+
+            })
+
+        );
         return;
     }
 

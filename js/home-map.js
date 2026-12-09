@@ -12,10 +12,21 @@
     "https://router.project-osrm.org/route/v1/foot",
   ];
   const ROUTE_CACHE_PREFIX = "sp_hm_foot_v2:";
+  const LANG_STORAGE_KEYS = ["severny_puls_lang", "sp_lang", "lang"];
 
   const TILE_CONFIG = {
-    local: {
+    ru: {
       url: "tiles/murmansk/{z}/{x}/{y}.png",
+      options: {
+        minZoom: 12,
+        maxNativeZoom: 15,
+        maxZoom: 15,
+        bounds: MURMANSK_BOUNDS,
+        attribution: "&copy; OpenStreetMap contributors",
+      },
+    },
+    en: {
+      url: "tiles/murmansk-en/{z}/{x}/{y}.png",
       options: {
         minZoom: 12,
         maxNativeZoom: 15,
@@ -244,11 +255,20 @@
       .replace(/'/g, "&#39;");
   }
 
+  function readStoredLang() {
+    for (const key of LANG_STORAGE_KEYS) {
+      try {
+        const val = window.localStorage.getItem(key);
+        if (val) return val;
+      } catch (_) {}
+    }
+    return "";
+  }
+
   function resolveLang(lang) {
     const candidate =
       lang ||
-      localStorage.getItem("sp_lang") ||
-      localStorage.getItem("lang") ||
+      readStoredLang() ||
       document.documentElement.lang ||
       "ru";
     if (I18N[candidate]) return candidate;
@@ -257,6 +277,41 @@
     if (lower.startsWith("hi")) return "hi";
     if (lower.startsWith("en")) return "en";
     return "ru";
+  }
+
+  function getTileModeForLang(lang) {
+    return resolveLang(lang) === "ru" ? "ru" : "en";
+  }
+
+  function extractCoords(item) {
+    if (!item || typeof item !== "object") return [NaN, NaN];
+    const c = item.coords;
+    if (Array.isArray(c) && c.length >= 2) {
+      return [Number(c[0]), Number(c[1])];
+    }
+    if (c && typeof c === "object") {
+      return [
+        Number(c.lat ?? c.latitude),
+        Number(c.lon ?? c.lng ?? c.longitude),
+      ];
+    }
+    return [
+      Number(item.lat ?? item.latitude),
+      Number(item.lon ?? item.lng ?? item.longitude),
+    ];
+  }
+
+  function resolvePoiTitle(item, lang, fallbackLabel) {
+    if (item?.title && typeof item.title === "object") {
+      const localized = item.title[lang] || item.title.en || item.title.ru;
+      if (typeof localized === "string" && localized.trim()) {
+        return localized.trim();
+      }
+    }
+    if (typeof item?.name === "string" && item.name.trim()) {
+      return item.name.trim();
+    }
+    return fallbackLabel;
   }
 
   function isValidLatLng(pt) {
@@ -558,8 +613,9 @@
       .join("; ");
   }
 
-  function is24Hours(hours) {
-    const text = String(hours || "").toLowerCase();
+  function is24Hours(item, hoursText) {
+    if (item?.is24h === true) return true;
+    const text = String(hoursText || "").toLowerCase();
     return (
       text.includes("24") ||
       text.includes("круглосуточ") ||
@@ -569,10 +625,11 @@
 
   function getPoiVisualMeta(item, dict) {
     const cat = String(item.category || "").toLowerCase();
-    const sub = String(item.subcategory || item.subtype || "").toLowerCase();
+    const sub = String(item.subtype || item.subcategory || "").toLowerCase();
+    const rawHours = item.opening_hours || item.hours || "";
 
     if (cat === "pharmacy" || cat === "pharmacy_point") {
-      const h24 = sub.includes("24") || is24Hours(item.opening_hours);
+      const h24 = sub.includes("24") || is24Hours(item, rawHours);
       return {
         categoryKey: "pharmacy",
         label: dict.catPharmacy,
@@ -606,14 +663,17 @@
 
   function buildPoiPopupHtml(item, lat, lon, lang, dict, routeSummary = "") {
     const meta = getPoiVisualMeta(item, dict);
-    const title = escapeHtml(item.name || meta.label);
+    const title = escapeHtml(resolvePoiTitle(item, lang, meta.label));
     const badge = item.needs_check
       ? `<div class="sp-popup-badge">${escapeHtml(dict.needsCheck)}</div>`
       : "";
 
+    const rawHours = item.opening_hours || item.hours || "";
+    const rawNotes = item.notes || item.note || "";
+
     const addressText = localizeAddress(item.address, lang, dict);
-    const hoursText = localizeHours(item.opening_hours, lang, dict);
-    const notesText = localizeNotes(item.notes, lang);
+    const hoursText = localizeHours(rawHours, lang, dict);
+    const notesText = localizeNotes(rawNotes, lang);
 
     const rows = [
       addressText ? `<div class="sp-popup-meta"><strong>${escapeHtml(dict.address)}:</strong> ${escapeHtml(addressText)}</div>` : "",
@@ -668,6 +728,7 @@
     const filterButtons = Array.from(section.querySelectorAll("[data-hm-filter]"));
 
     let currentLang = resolveLang();
+    let currentTileMode = null;
     let currentTileLayer = null;
     let lastWalkTarget = null;
     let lastWalkRouteInfo = null;
@@ -691,9 +752,20 @@
     window.map = map;
 
     function applyBaseTileLayer() {
-      if (currentTileLayer) return;
-      const cfg = TILE_CONFIG.local;
+      const nextMode = getTileModeForLang(currentLang);
+      if (currentTileLayer && currentTileMode === nextMode) return;
+
+      if (currentTileLayer) {
+        map.removeLayer(currentTileLayer);
+        currentTileLayer = null;
+      }
+
+      const cfg = TILE_CONFIG[nextMode] || TILE_CONFIG.en;
       currentTileLayer = L.tileLayer(cfg.url, cfg.options).addTo(map);
+      if (typeof currentTileLayer.bringToBack === "function") {
+        currentTileLayer.bringToBack();
+      }
+      currentTileMode = nextMode;
     }
 
     const layers = {
@@ -760,10 +832,6 @@
       return Object.assign({ origin, target }, routeInfo);
     }
 
-    const rawPoiItems = Array.isArray(window.SEVERNY_PULS_POI?.items)
-      ? window.SEVERNY_PULS_POI.items
-      : [];
-
     function addRouteGeometry(geoJsonOrLatLngs, options = {}) {
       if (!geoJsonOrLatLngs) return;
       const style = Object.assign(
@@ -781,6 +849,19 @@
       }
     }
 
+    function extractRouteCoords(walkData) {
+      if (!walkData || typeof walkData !== "object") return null;
+      if (walkData.routeGeoJson) return walkData.routeGeoJson;
+      if (Array.isArray(walkData.route) && walkData.route.length > 1) return walkData.route;
+      if (Array.isArray(walkData.points) && walkData.points.length > 1) {
+        const pts = walkData.points
+          .map((p) => (Array.isArray(p) ? p : [p?.lat, p?.lon ?? p?.lng]))
+          .filter(isValidLatLng);
+        if (pts.length > 1) return pts;
+      }
+      return null;
+    }
+
     async function loadCatalogRoutes() {
       const catalog = await safeFetchJson(CATALOG_URL);
       const walks = Array.isArray(catalog?.walks) ? catalog.walks : [];
@@ -792,199 +873,210 @@
         const walkData = await safeFetchJson(entry.dataPath);
         if (!walkData) continue;
 
-        const isPaid = entry.accessType === "paid" || walkData.accessType === "paid";
-        const legs = Array.isArray(walkData.legs) ? walkData.legs : [];
+        const isPaid =
+          entry.accessType === "paid" ||
+          walkData.accessType === "paid" ||
+          Boolean(entry.isPaid) ||
+          Boolean(walkData.isPaid);
 
-        for (const leg of legs) {
-          if (!leg?.geometryRef) continue;
-          const geom = await safeFetchJson(leg.geometryRef);
-          if (geom) {
-            addRouteGeometry(geom, { paid: isPaid });
-          }
+        if (walkData.routeUrl) {
+          const geo = await safeFetchJson(walkData.routeUrl);
+          if (geo) addRouteGeometry(geo, { paid: isPaid });
+        }
+
+        const inlineGeom = extractRouteCoords(walkData);
+        if (inlineGeom) {
+          addRouteGeometry(inlineGeom, { paid: isPaid });
         }
       }
     }
 
-    function renderPoiLayer(categoryKey) {
-      const group = layers[categoryKey];
-      if (!group) return;
-
-      let openPoiId = null;
-      group.eachLayer((layer) => {
-        if (layer.isPopupOpen && layer.isPopupOpen() && layer._poiItem) {
-          openPoiId = layer._poiItem.id;
-        }
-      });
-
-      group.clearLayers();
-      if (!activeFilters[categoryKey]) return;
-
+    function renderPoiMarkers() {
       const dict = I18N[currentLang] || I18N.ru;
+      const items = Array.isArray(window.SEVERNY_PULS_POI?.items)
+        ? window.SEVERNY_PULS_POI.items
+        : [];
 
-      for (const item of rawPoiItems) {
-        if (!Array.isArray(item.coords) || item.coords.length !== 2) continue;
-        const lat = Number(item.coords[0]);
-        const lon = Number(item.coords[1]);
-        if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      layers.pharmacy.clearLayers();
+      layers.toilet.clearLayers();
+      layers.cafe.clearLayers();
+
+      for (const item of items) {
+        if (!item) continue;
+        const [lat, lon] = extractCoords(item);
+        if (!isValidLatLng([lat, lon])) continue;
 
         const meta = getPoiVisualMeta(item, dict);
-        if (meta.categoryKey !== categoryKey) continue;
-
-        const isCurrentTarget =
-          lastWalkTarget &&
-          Math.abs(lastWalkTarget[0] - lat) < 1e-6 &&
-          Math.abs(lastWalkTarget[1] - lon) < 1e-6 &&
-          lastWalkRouteInfo;
-
-        const summaryText = isCurrentTarget
-          ? formatWalkingSummary(lastWalkRouteInfo, dict)
-          : "";
+        const targetLayer = layers[meta.categoryKey];
+        if (!targetLayer) continue;
 
         const marker = L.marker([lat, lon], {
           icon: createPoiDivIcon(item, dict),
         });
-        marker._poiItem = item;
-        marker.bindPopup(buildPoiPopupHtml(item, lat, lon, currentLang, dict, summaryText), {
-          maxWidth: 300,
-        });
-        marker.addTo(group);
 
-        if (openPoiId && item.id === openPoiId) {
-          marker.openPopup();
+        const existingSummary =
+          lastWalkTarget &&
+          haversineMeters(lastWalkTarget, [lat, lon]) < 2 &&
+          lastWalkRouteInfo
+            ? formatWalkingSummary(lastWalkRouteInfo, dict)
+            : "";
+
+        marker.bindPopup(() =>
+          buildPoiPopupHtml(item, lat, lon, currentLang, dict, existingSummary)
+        );
+        marker.addTo(targetLayer);
+      }
+    }
+
+    function applyFilters() {
+      const layerKeys = ["routes", "pharmacy", "toilet", "cafe"];
+      for (const key of layerKeys) {
+        const grp = layers[key];
+        if (!grp) continue;
+        if (activeFilters[key]) {
+          if (!map.hasLayer(grp)) map.addLayer(grp);
+        } else if (map.hasLayer(grp)) {
+          map.removeLayer(grp);
         }
       }
     }
 
-    map.on("popupopen", (e) => {
-      const popupEl = e.popup?.getElement();
-      if (!popupEl) return;
+    function applyLocalization() {
+      applyBaseTileLayer();
 
-      const routeBtn = popupEl.querySelector("[data-hm-route-lat][data-hm-route-lon]");
-      if (!routeBtn || routeBtn.dataset.hmBound === "1") return;
-      routeBtn.dataset.hmBound = "1";
-
-      routeBtn.addEventListener("click", async (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-
-        const dict = I18N[currentLang] || I18N.ru;
-        const lat = Number(routeBtn.getAttribute("data-hm-route-lat"));
-        const lon = Number(routeBtn.getAttribute("data-hm-route-lon"));
-        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-
-        const summaryEl = popupEl.querySelector("[data-hm-route-summary]");
-        const originalLabel = routeBtn.textContent;
-        routeBtn.disabled = true;
-        routeBtn.textContent = dict.buildingRoute;
-
-        if (summaryEl) {
-          summaryEl.style.display = "block";
-          summaryEl.innerHTML = `<strong>${escapeHtml(dict.buildingRoute)}</strong>`;
-        }
-
-        const built = await drawWalkingRouteTo([lat, lon], { fitBounds: true });
-
-        routeBtn.disabled = false;
-        routeBtn.textContent = originalLabel;
-
-        if (built && summaryEl) {
-          summaryEl.style.display = "block";
-          summaryEl.innerHTML = `<strong>${escapeHtml(formatWalkingSummary(built, dict))}</strong>`;
-        }
-      });
-    });
-
-    function applyLocaleTexts() {
       const dict = I18N[currentLang] || I18N.ru;
-      const isCollapsed = card?.classList.contains("is-collapsed");
-
       const titleEl = section.querySelector("[data-hm-title]");
-      const legendFreeEl = section.querySelector("[data-hm-legend-free]");
-      const legendPaidEl = section.querySelector("[data-hm-legend-paid]");
-
       if (titleEl) titleEl.textContent = dict.title;
+
+      const legendFreeEl = section.querySelector("[data-hm-legend-free]");
       if (legendFreeEl) legendFreeEl.textContent = dict.legendFree;
+
+      const legendPaidEl = section.querySelector("[data-hm-legend-paid]");
       if (legendPaidEl) legendPaidEl.textContent = dict.legendPaid;
-      if (toggleBtn) toggleBtn.textContent = isCollapsed ? dict.expand : dict.collapse;
 
       for (const btn of filterButtons) {
         const key = btn.getAttribute("data-hm-filter");
+        const labelEl = btn.querySelector("[data-hm-filter-label]") || btn;
         if (key && dict[key]) {
-          btn.textContent = dict[key];
+          labelEl.textContent = dict[key];
+        }
+      }
+
+      if (toggleBtn) {
+        const collapsed = Boolean(card?.classList.contains("is-collapsed"));
+        toggleBtn.textContent = collapsed ? dict.expand : dict.collapse;
+      }
+
+      renderPoiMarkers();
+
+      if (lastWalkRouteInfo) {
+        const popupEl = mapContainer.querySelector(".leaflet-popup-content");
+        const summaryEl = popupEl?.querySelector("[data-hm-route-summary]");
+        if (summaryEl) {
+          summaryEl.style.display = "";
+          summaryEl.innerHTML = `<strong>${escapeHtml(
+            formatWalkingSummary(lastWalkRouteInfo, dict)
+          )}</strong>`;
         }
       }
     }
 
-    function renderAll() {
-      applyBaseTileLayer();
-      renderPoiLayer("pharmacy");
-      renderPoiLayer("toilet");
-      renderPoiLayer("cafe");
-      applyLocaleTexts();
+    function applyLanguage(nextLang) {
+      currentLang = resolveLang(nextLang);
+      applyLocalization();
     }
 
     filterButtons.forEach((btn) => {
       const key = btn.getAttribute("data-hm-filter");
-      if (!key) return;
+      if (!key || !(key in activeFilters)) return;
+      btn.setAttribute("aria-pressed", String(activeFilters[key]));
+      btn.classList.toggle("is-active", activeFilters[key]);
 
       btn.addEventListener("click", () => {
         activeFilters[key] = !activeFilters[key];
+        btn.setAttribute("aria-pressed", String(activeFilters[key]));
         btn.classList.toggle("is-active", activeFilters[key]);
-
-        if (key === "routes") {
-          if (activeFilters.routes) {
-            layers.routes.addTo(map);
-          } else {
-            map.removeLayer(layers.routes);
-          }
-        } else {
-          renderPoiLayer(key);
-        }
+        applyFilters();
       });
     });
 
     if (toggleBtn && card) {
       toggleBtn.addEventListener("click", () => {
-        card.classList.toggle("is-collapsed");
-        const collapsed = card.classList.contains("is-collapsed");
+        const nextCollapsed = !card.classList.contains("is-collapsed");
+        card.classList.toggle("is-collapsed", nextCollapsed);
         const dict = I18N[currentLang] || I18N.ru;
-        toggleBtn.textContent = collapsed ? dict.expand : dict.collapse;
-        if (!collapsed) {
-          setTimeout(() => map.invalidateSize(), 150);
+        toggleBtn.textContent = nextCollapsed ? dict.expand : dict.collapse;
+        if (!nextCollapsed) {
+          setTimeout(() => map.invalidateSize(), 120);
         }
       });
     }
 
-    const htmlObserver = new MutationObserver(() => {
-      const nextLang = resolveLang(document.documentElement.lang);
-      if (nextLang !== currentLang) {
-        currentLang = nextLang;
-        renderAll();
+    mapContainer.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-hm-route-lat][data-hm-route-lon]");
+      if (!btn) return;
+
+      const lat = Number(btn.getAttribute("data-hm-route-lat"));
+      const lon = Number(btn.getAttribute("data-hm-route-lon"));
+      if (!isValidLatLng([lat, lon])) return;
+
+      const dict = I18N[currentLang] || I18N.ru;
+      const popupContent = btn.closest(".leaflet-popup-content");
+      const summaryEl = popupContent?.querySelector("[data-hm-route-summary]");
+
+      btn.disabled = true;
+      const prevLabel = btn.textContent;
+      btn.textContent = dict.buildingRoute;
+      if (summaryEl) {
+        summaryEl.style.display = "";
+        summaryEl.textContent = dict.buildingRoute;
+      }
+
+      try {
+        const res = await drawWalkingRouteTo([lat, lon]);
+        if (res && summaryEl) {
+          summaryEl.innerHTML = `<strong>${escapeHtml(
+            formatWalkingSummary(res, dict)
+          )}</strong>`;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
       }
     });
-    htmlObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["lang"],
+
+    window.addEventListener("sp:langchange", (ev) => {
+      applyLanguage(ev?.detail?.lang);
     });
 
-    renderAll();
-    loadCatalogRoutes();
+    window.addEventListener("storage", (ev) => {
+      if (!ev.key || LANG_STORAGE_KEYS.includes(ev.key)) {
+        applyLanguage(ev.newValue);
+      }
+    });
 
-    window.HomeOverviewMap = {
+    const langSelect = document.querySelector("[data-lang-select], #lang-select");
+    if (langSelect) {
+      langSelect.addEventListener("change", () => {
+        applyLanguage(langSelect.value);
+      });
+    }
+
+    const mapApi = {
       map,
-      layers,
-      setRoutesData(geoJsonOrLatLngs, options = {}) {
-        layers.routes.clearLayers();
-        addRouteGeometry(geoJsonOrLatLngs, options);
-      },
       drawWalkingRouteTo,
       clearWalkingRoute,
-      setLanguage(nextLang) {
-        currentLang = resolveLang(nextLang);
-        renderAll();
-      },
-      refresh: renderAll,
+      setLang: applyLanguage,
+      setLanguage: applyLanguage,
     };
+
+    window.SevernyPulsHomeMap = Object.assign({}, window.SevernyPulsHomeMap, mapApi);
+    window.HomeOverviewMap = Object.assign({}, window.HomeOverviewMap, mapApi);
+
+    applyBaseTileLayer();
+    applyFilters();
+    applyLocalization();
+    loadCatalogRoutes();
   }
 
   if (document.readyState === "loading") {
