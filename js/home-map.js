@@ -2,22 +2,20 @@
 (function () {
   const MURMANSK_CENTER = [68.9707, 33.0749];
   const MURMANSK_ZOOM = 13;
+  const MURMANSK_BOUNDS = [
+    [68.88, 32.90],
+    [69.05, 33.25],
+  ];
   const CATALOG_URL = "data/catalog/walks.json";
 
   const TILE_CONFIG = {
-    ru: {
-      url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    local: {
+      url: "tiles/murmansk/{z}/{x}/{y}.png",
       options: {
-        maxZoom: 19,
+        minZoom: 12,
+        maxZoom: 15,
+        bounds: MURMANSK_BOUNDS,
         attribution: "&copy; OpenStreetMap contributors",
-      },
-    },
-    en: {
-      url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png",
-      options: {
-        subdomains: "abcd",
-        maxZoom: 20,
-        attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
       },
     },
   };
@@ -229,10 +227,6 @@
     if (lower.startsWith("hi")) return "hi";
     if (lower.startsWith("en")) return "en";
     return "ru";
-  }
-
-  function resolveTileMode(lang) {
-    return lang === "ru" ? "ru" : "en";
   }
 
   function transliterateRu(str) {
@@ -481,7 +475,6 @@
     const filterButtons = Array.from(section.querySelectorAll("[data-hm-filter]"));
 
     let currentLang = resolveLang();
-    let activeTileMode = null;
     let currentTileLayer = null;
 
     const activeFilters = {
@@ -494,21 +487,18 @@
     const map = L.map(mapContainer, {
       center: MURMANSK_CENTER,
       zoom: MURMANSK_ZOOM,
+      minZoom: 12,
+      maxZoom: 15,
+      maxBounds: MURMANSK_BOUNDS,
+      maxBoundsViscosity: 1.0,
       zoomControl: true,
     });
     window.map = map;
 
-    function applyBaseTileLayer(lang) {
-      const nextMode = resolveTileMode(lang);
-      if (nextMode === activeTileMode && currentTileLayer) return;
-
-      const cfg = TILE_CONFIG[nextMode] || TILE_CONFIG.en;
-      const nextLayer = L.tileLayer(cfg.url, cfg.options).addTo(map);
-      if (currentTileLayer) {
-        map.removeLayer(currentTileLayer);
-      }
-      currentTileLayer = nextLayer;
-      activeTileMode = nextMode;
+    function applyBaseTileLayer() {
+      if (currentTileLayer) return;
+      const cfg = TILE_CONFIG.local;
+      currentTileLayer = L.tileLayer(cfg.url, cfg.options).addTo(map);
     }
 
     const layers = {
@@ -625,7 +615,7 @@
     }
 
     function renderAll() {
-      applyBaseTileLayer(currentLang);
+      applyBaseTileLayer();
       renderPoiLayer("pharmacy");
       renderPoiLayer("toilet");
       renderPoiLayer("cafe");
