@@ -110,6 +110,64 @@
   z-index: 1;
 }
 
+/* Компактные кнопки масштаба в стиле сайта */
+#home-overview-map .leaflet-top.leaflet-left {
+  top: 10px;
+  left: 10px;
+}
+
+#home-overview-map .leaflet-control-zoom {
+  display: flex;
+  flex-direction: column;
+  width: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(9, 28, 50, 0.78);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#home-overview-map .leaflet-control-zoom a {
+  width: 30px;
+  height: 30px;
+  line-height: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: #eef7ff;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+#home-overview-map .leaflet-control-zoom a:last-child {
+  border-bottom: none;
+}
+
+#home-overview-map .leaflet-control-zoom a:hover:not(.leaflet-disabled),
+#home-overview-map .leaflet-control-zoom a:focus-visible:not(.leaflet-disabled) {
+  background: linear-gradient(
+    135deg,
+    rgba(100, 197, 255, 0.32),
+    rgba(29, 108, 214, 0.28)
+  );
+  color: #ffffff;
+}
+
+#home-overview-map .leaflet-control-zoom a:active:not(.leaflet-disabled) {
+  background: rgba(100, 197, 255, 0.42);
+}
+
+#home-overview-map .leaflet-control-zoom a.leaflet-disabled {
+  color: rgba(184, 205, 224, 0.28);
+  background: rgba(9, 28, 50, 0.45);
+  cursor: default;
+}
+
 /* Убираем встроенный флажок Leaflet в атрибуции */
 #home-overview-map .leaflet-attribution-flag {
   display: none !important;
@@ -304,6 +362,23 @@
     border-radius: 15px;
   }
 
+  #home-overview-map .leaflet-top.leaflet-left {
+    top: 8px;
+    left: 8px;
+  }
+
+  #home-overview-map .leaflet-control-zoom {
+    width: 26px;
+    border-radius: 8px;
+  }
+
+  #home-overview-map .leaflet-control-zoom a {
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
+    font-size: 14px;
+  }
+
   .sp-popup {
     min-width: 135px;
     max-width: 185px;
@@ -330,11 +405,16 @@
   .home-map-card {
     background: rgba(12, 36, 62, 0.94);
   }
+
+  #home-overview-map .leaflet-control-zoom {
+    background: rgba(9, 28, 50, 0.94);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-map-toggle,
-  .home-map-chip {
+  .home-map-chip,
+  #home-overview-map .leaflet-control-zoom a {
     transition: none;
   }
 }
