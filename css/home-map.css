@@ -174,78 +174,52 @@
 }
 
 .home-map-card.is-collapsed .home-map-filters,
-.home-map-card.is-collapsed .home-map-canvas,
-.home-map-card.is-collapsed .home-map-legend {
+.home-map-card.is-collapsed .home-map-canvas {
   display: none;
 }
 
-.home-map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 12px;
-  font-size: 12px;
-  color: #dcefff;
-}
-
-.home-map-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.home-map-line-sample {
-  display: inline-block;
-  width: 22px;
-  height: 4px;
-  border-radius: 2px;
-}
-
-.home-map-line-free {
-  background: #10b981;
-}
-
-.home-map-line-paid {
-  background: #f59e0b;
-}
-
-/* Маркеры слоёв без лишних рамок */
+/* Компактные маркеры слоёв (размер как красный значок на скриншоте) */
 .sp-poi-marker {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 800;
   line-height: 1;
   color: #ffffff;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
 }
 
 .sp-poi-pharmacy-day {
   background: #16a34a;
+  font-size: 11px;
 }
 
 .sp-poi-pharmacy-24h {
   background: #dc2626;
+  font-size: 11px;
 }
 
 .sp-poi-toilet-free {
   background: #0284c7;
+  font-size: 6.5px;
+  letter-spacing: -0.35px;
 }
 
 .sp-poi-toilet-gas_station {
   background: #4f46e5;
+  font-size: 6.5px;
+  letter-spacing: -0.35px;
 }
 
 .sp-poi-toilet-supermarket {
   background: #0d9488;
-}
-
-.sp-poi-cafe {
-  background: #d97706;
+  font-size: 6.5px;
+  letter-spacing: -0.35px;
 }
 
 /* Компактное окно описания POI */

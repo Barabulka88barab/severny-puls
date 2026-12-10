@@ -1,4 +1,4 @@
-// js/home-map.js — карта главного экрана «Северного пульса» с маршрутами, POI и пешеходной прокладкой
+// js/home-map.js — карта главного экрана «Северного пульса» (аптеки, туалеты и пешеходная прокладка)
 (function () {
   const MURMANSK_CENTER = [68.9707, 33.0749];
   const MURMANSK_ZOOM = 13;
@@ -6,7 +6,6 @@
     [68.88, 32.90],
     [69.05, 33.25],
   ];
-  const CATALOG_URL = "data/catalog/walks.json";
   const FOOT_ROUTER_URLS = [
     "https://routing.openstreetmap.de/routed-foot/route/v1/foot",
     "https://router.project-osrm.org/route/v1/foot",
@@ -42,15 +41,10 @@
       title: "Карта города и маршрутов",
       collapse: "Свернуть",
       expand: "Развернуть",
-      routes: "Маршруты",
       pharmacy: "Аптеки",
       toilet: "Туалеты",
-      cafe: "Кафе",
-      legendFree: "Бесплатный маршрут",
-      legendPaid: "Платный маршрут",
       catToilet: "Туалет",
       catPharmacy: "Аптека",
-      catCafe: "Кафе",
       address: "Адрес",
       hours: "Часы работы",
       access: "Доступ",
@@ -71,15 +65,10 @@
       title: "City & Routes Map",
       collapse: "Collapse",
       expand: "Expand",
-      routes: "Routes",
       pharmacy: "Pharmacies",
       toilet: "Restrooms",
-      cafe: "Cafes",
-      legendFree: "Free route",
-      legendPaid: "Paid route",
       catToilet: "Restroom",
       catPharmacy: "Pharmacy",
-      catCafe: "Cafe",
       address: "Address",
       hours: "Hours",
       access: "Access",
@@ -100,15 +89,10 @@
       title: "城市与路线地图",
       collapse: "收起",
       expand: "展开",
-      routes: "路线",
       pharmacy: "药店",
       toilet: "洗手间",
-      cafe: "咖啡馆",
-      legendFree: "免费路线",
-      legendPaid: "付费路线",
       catToilet: "洗手间",
       catPharmacy: "药店",
-      catCafe: "咖啡馆",
       address: "地址",
       hours: "营业时间",
       access: "通行说明",
@@ -129,15 +113,10 @@
       title: "शहर और मार्ग मानचित्र",
       collapse: "समेड़ें",
       expand: "विस्तार करें",
-      routes: "मार्ग",
       pharmacy: "फार्मेसी",
       toilet: "शौचालय",
-      cafe: "कैफ़े",
-      legendFree: "निःशुल्क मार्ग",
-      legendPaid: "सशुल्क मार्ग",
       catToilet: "शौचालय",
       catPharmacy: "फार्मेसी",
-      catCafe: "कैफ़े",
       address: "पता",
       hours: "समय",
       access: "पहुँच",
@@ -178,13 +157,6 @@
     "оптика": { en: "Optics", "zh-CN": "眼镜店", hi: "ऑप्टिक्स" },
     "доставка лекарств": { en: "Medicine delivery", "zh-CN": "药品配送", hi: "दवा डिलीवरी" },
     "заказ лекарств": { en: "Medicine order", "zh-CN": "药品预订", hi: "दवा ऑर्डर" },
-    "доставка еды": { en: "Food delivery", "zh-CN": "外卖配送", hi: "फूड डिलीवरी" },
-    "бары": { en: "Bars", "zh-CN": "酒吧", hi: "बार" },
-    "гастробары": { en: "Gastropubs", "zh-CN": "美食酒吧", hi: "गैस्ट्रोबार" },
-    "кафе": { en: "Cafes", "zh-CN": "咖啡馆", hi: "कैफे" },
-    "кофейни": { en: "Coffee shops", "zh-CN": "咖啡店", hi: "कॉफी शॉप" },
-    "рестораны": { en: "Restaurants", "zh-CN": "餐厅", hi: "रेस्तरां" },
-    "быстрое питание": { en: "Fast food", "zh-CN": "快餐", hi: "फास्ट फूड" },
     "общественные туалеты": { en: "Public restrooms", "zh-CN": "公共卫生间", hi: "सार्वजनिक शौचालय" },
     "туалеты": { en: "Restrooms", "zh-CN": "卫生间", hi: "शौचालय" },
     "азс": { en: "Gas stations", "zh-CN": "加油站", hi: "पेट्रोल पंप" },
@@ -192,7 +164,6 @@
     "торговые центры": { en: "Shopping malls", "zh-CN": "购物中心", hi: "शॉपिंग मॉल" },
     "супермаркеты": { en: "Supermarkets", "zh-CN": "超市", hi: "सुपरमार्केट" },
     "гипермаркеты": { en: "Hypermarkets", "zh-CN": "大卖场", hi: "हाइपरमार्केट" },
-    "гостиницы": { en: "Hotels", "zh-CN": "酒店", hi: "होटल" },
   };
 
   const STREET_TYPE_RULES = [
@@ -633,7 +604,7 @@
       return {
         categoryKey: "pharmacy",
         label: dict.catPharmacy,
-        symbol: "✚",
+        symbol: "+",
         modifierClass: h24 ? "sp-poi-pharmacy-24h" : "sp-poi-pharmacy-day",
       };
     }
@@ -653,16 +624,10 @@
       };
     }
 
-    return {
-      categoryKey: cat || "other",
-      label: dict.catCafe,
-      symbol: "☕",
-      modifierClass: "sp-poi-cafe",
-    };
+    return null;
   }
 
-  function buildPoiPopupHtml(item, lat, lon, lang, dict, routeSummary = "") {
-    const meta = getPoiVisualMeta(item, dict);
+  function buildPoiPopupHtml(item, lat, lon, lang, dict, meta, routeSummary = "") {
     const title = escapeHtml(resolvePoiTitle(item, lang, meta.label));
     const badge = item.needs_check
       ? `<div class="sp-popup-badge">${escapeHtml(dict.needsCheck)}</div>`
@@ -697,25 +662,14 @@
     `;
   }
 
-  function createPoiDivIcon(item, dict) {
-    const meta = getPoiVisualMeta(item, dict);
+  function createPoiDivIcon(meta) {
     return L.divIcon({
       className: "",
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
-      popupAnchor: [0, -14],
+      iconSize: [16, 16],
+      iconAnchor: [8, 8],
+      popupAnchor: [0, -8],
       html: `<div class="sp-poi-marker ${escapeHtml(meta.modifierClass)}" aria-hidden="true">${escapeHtml(meta.symbol)}</div>`,
     });
-  }
-
-  async function safeFetchJson(url) {
-    try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) return null;
-      return await res.json();
-    } catch (_) {
-      return null;
-    }
   }
 
   function initHomeOverviewMap() {
@@ -734,10 +688,8 @@
     let lastWalkRouteInfo = null;
 
     const activeFilters = {
-      routes: true,
       pharmacy: true,
       toilet: true,
-      cafe: true,
     };
 
     const map = L.map(mapContainer, {
@@ -769,10 +721,8 @@
     }
 
     const layers = {
-      routes: L.layerGroup().addTo(map),
       pharmacy: L.layerGroup().addTo(map),
       toilet: L.layerGroup().addTo(map),
-      cafe: L.layerGroup().addTo(map),
       walkRoute: L.layerGroup().addTo(map),
     };
 
@@ -832,65 +782,6 @@
       return Object.assign({ origin, target }, routeInfo);
     }
 
-    function addRouteGeometry(geoJsonOrLatLngs, options = {}) {
-      if (!geoJsonOrLatLngs) return;
-      const style = Object.assign(
-        {
-          color: options.paid ? "#f59e0b" : "#10b981",
-          weight: 4,
-          opacity: 0.9,
-        },
-        options.style || {}
-      );
-      if (Array.isArray(geoJsonOrLatLngs) && geoJsonOrLatLngs.length > 0) {
-        L.polyline(geoJsonOrLatLngs, style).addTo(layers.routes);
-      } else if (typeof geoJsonOrLatLngs === "object") {
-        L.geoJSON(geoJsonOrLatLngs, { style }).addTo(layers.routes);
-      }
-    }
-
-    function extractRouteCoords(walkData) {
-      if (!walkData || typeof walkData !== "object") return null;
-      if (walkData.routeGeoJson) return walkData.routeGeoJson;
-      if (Array.isArray(walkData.route) && walkData.route.length > 1) return walkData.route;
-      if (Array.isArray(walkData.points) && walkData.points.length > 1) {
-        const pts = walkData.points
-          .map((p) => (Array.isArray(p) ? p : [p?.lat, p?.lon ?? p?.lng]))
-          .filter(isValidLatLng);
-        if (pts.length > 1) return pts;
-      }
-      return null;
-    }
-
-    async function loadCatalogRoutes() {
-      const catalog = await safeFetchJson(CATALOG_URL);
-      const walks = Array.isArray(catalog?.walks) ? catalog.walks : [];
-
-      for (const entry of walks) {
-        if (!entry || entry.status === "coming_soon" || !entry.dataPath) {
-          continue;
-        }
-        const walkData = await safeFetchJson(entry.dataPath);
-        if (!walkData) continue;
-
-        const isPaid =
-          entry.accessType === "paid" ||
-          walkData.accessType === "paid" ||
-          Boolean(entry.isPaid) ||
-          Boolean(walkData.isPaid);
-
-        if (walkData.routeUrl) {
-          const geo = await safeFetchJson(walkData.routeUrl);
-          if (geo) addRouteGeometry(geo, { paid: isPaid });
-        }
-
-        const inlineGeom = extractRouteCoords(walkData);
-        if (inlineGeom) {
-          addRouteGeometry(inlineGeom, { paid: isPaid });
-        }
-      }
-    }
-
     function renderPoiMarkers() {
       const dict = I18N[currentLang] || I18N.ru;
       const items = Array.isArray(window.SEVERNY_PULS_POI?.items)
@@ -899,7 +790,6 @@
 
       layers.pharmacy.clearLayers();
       layers.toilet.clearLayers();
-      layers.cafe.clearLayers();
 
       for (const item of items) {
         if (!item) continue;
@@ -907,11 +797,13 @@
         if (!isValidLatLng([lat, lon])) continue;
 
         const meta = getPoiVisualMeta(item, dict);
+        if (!meta) continue;
+
         const targetLayer = layers[meta.categoryKey];
         if (!targetLayer) continue;
 
         const marker = L.marker([lat, lon], {
-          icon: createPoiDivIcon(item, dict),
+          icon: createPoiDivIcon(meta),
         });
 
         const existingSummary =
@@ -922,14 +814,14 @@
             : "";
 
         marker.bindPopup(() =>
-          buildPoiPopupHtml(item, lat, lon, currentLang, dict, existingSummary)
+          buildPoiPopupHtml(item, lat, lon, currentLang, dict, meta, existingSummary)
         );
         marker.addTo(targetLayer);
       }
     }
 
     function applyFilters() {
-      const layerKeys = ["routes", "pharmacy", "toilet", "cafe"];
+      const layerKeys = ["pharmacy", "toilet"];
       for (const key of layerKeys) {
         const grp = layers[key];
         if (!grp) continue;
@@ -947,12 +839,6 @@
       const dict = I18N[currentLang] || I18N.ru;
       const titleEl = section.querySelector("[data-hm-title]");
       if (titleEl) titleEl.textContent = dict.title;
-
-      const legendFreeEl = section.querySelector("[data-hm-legend-free]");
-      if (legendFreeEl) legendFreeEl.textContent = dict.legendFree;
-
-      const legendPaidEl = section.querySelector("[data-hm-legend-paid]");
-      if (legendPaidEl) legendPaidEl.textContent = dict.legendPaid;
 
       for (const btn of filterButtons) {
         const key = btn.getAttribute("data-hm-filter");
@@ -1076,7 +962,6 @@
     applyBaseTileLayer();
     applyFilters();
     applyLocalization();
-    loadCatalogRoutes();
   }
 
   if (document.readyState === "loading") {

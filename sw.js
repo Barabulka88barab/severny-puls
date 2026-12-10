@@ -1,4 +1,4 @@
-const CACHE_NAME = "severny-puls-v19";
+const CACHE_NAME = "severny-puls-v21";
 const CACHE_PREFIX = "severny-puls-";
 const TILE_REL_PREFIXES = [
     "tiles/murmansk/",
@@ -15,6 +15,7 @@ const APP_FILES = [
 
     // Основные стили и скрипты
     "css/style.css",
+    "css/home-map.css",
     "js/app.js",
     "js/i18n.js",
     "js/walk-progress.js",
