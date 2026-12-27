@@ -1,0 +1,146 @@
+{
+  "priceRub": 500,
+  "productSlug": "gastro-walk",
+  "locales": {
+    "ru": {
+      "pageTitle": "Гастромаршрут по Мурманску (3 дня) — Северный пульс",
+      "backToHome": "← На главную",
+      "teaserBadge": "ГАСТРОМАРШРУТ · 3 ДНЯ",
+      "teaserTitle": "Гастромаршрут по Мурманску: 3 дня арктической кухни",
+      "teaserSubtitle": "Готовый план вкусного путешествия в столице Заполярья: три гастрономических дня с проверенными заведениями, хитами меню, советами и кнопками «Показать официанту».",
+      "aboutHeading": "О чём этот гид",
+      "aboutText": "Северная кухня в Мурманске — это отдельное приключение: баренцевоморские морепродукты, дичь, поморские рецепты и десерты с арктической морошкой. Внутри собраны три готовых дня — от утреннего кофе и бранчей до ужинов с копчением, морепродуктами и блюдами на гриле.",
+      "insideHeading": "Что внутри",
+      "insideItems": [
+        "День 1. «Кольский экспресс: сытно и по-северному» — «Ёж и Рис», «Хо-Го», Gray Goose.",
+        "День 2. «Арктическая классика: от кафе до дровяной печи и коптильни» — «Белый Кролик», «Поморы» и «SAMPO».",
+        "День 3. «Северный шик и морепродукты» — «Терраса», «Тундра» и «Царская охота».",
+        "Удобный экран «Показать официанту» у каждого блюда с точным названием на русском языке."
+      ],
+      "unlockButton": "Открыть гастромаршрут — 500 ₽",
+      "lockAgainButton": "Сбросить демо-доступ",
+      "fullBadge": "ПОЛНЫЙ ГИД АКТИВИРОВАН",
+      "labels": {
+        "dayPrefix": "День",
+        "howDesigned": "Как устроен этот день",
+        "beforeGo": "Важно перед выходом",
+        "time": "Рекомендуемое время",
+        "address": "Адрес",
+        "avgBill": "Средний чек",
+        "booking": "Бронь",
+        "atmosphere": "Атмосфера и стиль",
+        "menuHits": "Что заказывать (хиты меню)",
+        "showWaiter": "Показать официанту",
+        "copyAddress": "Скопировать адрес",
+        "copied": "Скопировано",
+        "waiterModalHint": "Покажите этот экран официанту при заказе",
+        "close": "Закрыть"
+      }
+    },
+    "zh-CN": {
+      "pageTitle": "摩尔曼斯克美食漫步（3天） — 北极脉动",
+      "backToHome": "← 返回首页",
+      "teaserBadge": "美食攻略 · 3天",
+      "teaserTitle": "摩尔曼斯克美食漫步：3天北极风味之旅",
+      "teaserSubtitle": "专为北极之都打造的三日美食攻略：精选餐厅、菜单爆款、行前贴士及“出示给服务员”俄文菜名卡片。",
+      "aboutHeading": "攻略简介",
+      "aboutText": "摩尔曼斯克的北方料理是一场独特的探险：巴伦支海鲜味、本地驯鹿肉、古老波莫尔人传统食谱，以及点缀着北极云莓的甜点。完整攻略涵盖三天路线：北极经典、北方格调与海鲜盛宴、科拉快车。",
+      "insideHeading": "内容包含",
+      "insideItems": [
+        "第1天：“科拉快车：扎实丰盛的北方风味”（Ёж и Рис、Хо-Го、Gray Goose）",
+        "第2天：“北极经典：从咖啡馆到柴火烤炉与烟熏坊”（白兔、波莫尔、SAMPO）。",
+        "第3天：“北方格调与海鲜盛宴”（Terrasa、Tundra、沙皇狩猎）。",
+        "每道推荐菜均配有“出示给服务员”按钮，直接展示俄文原名。"
+      ],
+      "unlockButton": "解锁完整美食路线 — 500 ₽",
+      "lockAgainButton": "重置演示权限",
+      "fullBadge": "完整攻略已解锁",
+      "labels": {
+        "dayPrefix": "第",
+        "howDesigned": "今日行程安排",
+        "beforeGo": "出发前须知",
+        "time": "建议时间",
+        "address": "地址",
+        "avgBill": "人均消费",
+        "booking": "预订",
+        "atmosphere": "氛围与风格",
+        "menuHits": "必点推荐（菜单爆款）",
+        "showWaiter": "出示给服务员",
+        "copyAddress": "复制地址",
+        "copied": "已复制",
+        "waiterModalHint": "点餐时请将此屏幕出示给服务员",
+        "close": "关闭"
+      }
+    },
+    "hi": {
+      "pageTitle": "मुरमान्स्क गैस्ट्रो वॉक (3 दिन) — सेवर्नी पुल्स",
+      "backToHome": "← मुख्य पृष्ठ",
+      "teaserBadge": "गैस्ट्रो वॉक · 3 दिन",
+      "teaserTitle": "मुरमान्स्क गैस्ट्रो वॉक: 3 दिन आर्कटिक व्यंजन",
+      "teaserSubtitle": "आर्कटिक राजधानी में 3 दिन का तैयार फ़ूड गाइड: चुनिंदा रेस्टोरेंट, मेनू हिट्स, ज़रूरी सुझाव और हर डिश के लिए 'वेटर को दिखाएँ' बटन।",
+      "aboutHeading": "इस गाइड के बारे में",
+      "aboutText": "मुरमान्स्क का उत्तरी भोजन अपने आप में एक रोमांच है: बैरेंट्स सागर के सीफ़ूड, स्थानीय हिरण का मांस, पारंपरिक पोमोर रेसिपी और आर्कटिक क्लाउडबेरी की मिठाइयाँ। इस पूरे गाइड में 3 दिन शामिल हैं: आर्कटिक क्लासिक्स, उत्तरी ठाठ और सीफ़ूड, तथा कोला एक्सप्रेस।",
+      "insideHeading": "गाइड में क्या शामिल है",
+      "insideItems": [
+        "दिन 1: \"कोला एक्सप्रेस: पेटभर और पारंपरिक उत्तरी स्वाद\" (Ёж и Рис, Хо-Го, Gray Goose).",
+        "दिन 2: \"आर्कटिक क्लासिक्स: कैफ़े से वुड-फ़ायर्ड ओवन और स्मोकहाउस तक\" (बेली क्रोलिक, पोमोरी, SAMPO)।",
+        "दिन 3: \"उत्तरी ठाठ और सीफ़ूड\" (टेरासा, टुंड्रा, त्सार्स्काया ओखोता)।",
+        "हर डिश के साथ 'वेटर को दिखाएँ' बटन, जो स्क्रीन पर सटीक रूसी नाम दिखाता है।"
+      ],
+      "unlockButton": "गैस्ट्रो रूट अनलॉक करें — 500 ₽",
+      "lockAgainButton": "डेमो एक्सेस रीसेट करें",
+      "fullBadge": "पूरा गाइड अनलॉक है",
+      "labels": {
+        "dayPrefix": "दिन",
+        "howDesigned": "यह दिन कैसे तैयार किया गया है",
+        "beforeGo": "निकलने से पहले ज़रूरी बातें",
+        "time": "सुझाया गया समय",
+        "address": "पता",
+        "avgBill": "औसत खर्च",
+        "booking": "बुकिंग",
+        "atmosphere": "माहौल और शैली",
+        "menuHits": "क्या ऑर्डर करें (मेनू हिट्स)",
+        "showWaiter": "वेटर को दिखाएँ",
+        "copyAddress": "पता कॉपी करें",
+        "copied": "कॉपी हो गया",
+        "waiterModalHint": "ऑर्डर करते समय यह स्क्रीन वेटर को दिखाएँ",
+        "close": "बंद करें"
+      }
+    },
+    "en": {
+      "pageTitle": "Murmansk Gastro Walk (3 Days) — Severny Puls",
+      "backToHome": "← Home",
+      "teaserBadge": "GASTRO WALK · 3 DAYS",
+      "teaserTitle": "Murmansk Gastro Walk: 3 Days of Arctic Cuisine",
+      "teaserSubtitle": "A ready-to-go 3-day food itinerary in the Arctic capital: hand-picked venues, menu hits, tips, and 'Show to waiter' cards.",
+      "aboutHeading": "About This Guide",
+      "aboutText": "Northern cuisine in Murmansk is an adventure of its own: Barents Sea seafood, local venison, Pomor recipes, and Arctic cloudberry desserts. Inside are three full days: Arctic Classics, Northern Chic & Seafood, and Kola Express.",
+      "insideHeading": "What’s Inside",
+      "insideItems": [
+        "Day 1. \"Kola Express: Hearty & Northern\" (Yozh i Ris, Ho-Go, Gray Goose).",
+        "Day 2. \"Arctic Classics: From Café to Wood-Fired Oven & Smokehouse\" (Bely Krolik, Pomory, SAMPO).",
+        "Day 3. \"Northern Chic & Seafood\" (Terrasa, Tundra, Tsarskaya Okhota).",
+        "A 'Show to waiter' modal on every dish displaying the exact Russian name on screen."
+      ],
+      "unlockButton": "Unlock Gastro Walk — 500 ₽",
+      "lockAgainButton": "Reset demo access",
+      "fullBadge": "FULL GUIDE UNLOCKED",
+      "labels": {
+        "dayPrefix": "Day",
+        "howDesigned": "How This Day Is Designed",
+        "beforeGo": "Important Before You Go",
+        "time": "Recommended time",
+        "address": "Address",
+        "avgBill": "Average check",
+        "booking": "Reservation",
+        "atmosphere": "Atmosphere & Style",
+        "menuHits": "What to Order (Menu Hits)",
+        "showWaiter": "Show to waiter",
+        "copyAddress": "Copy address",
+        "copied": "Copied",
+        "waiterModalHint": "Show this screen to the waiter when ordering",
+        "close": "Close"
+      }
+    }
+  }
+}

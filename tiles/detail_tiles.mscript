@@ -1,0 +1,15 @@
+// Maperitive: File > Run script. Подробные тайлы 16-17 вокруг маршрутов.
+// Перед запуском выберите свой набор правил (русский или английский), как для прошлых тайлов.
+// Папку tilesdir поменяйте на tiles\murmansk-en для английской версии.
+
+bounds-set 33.070,68.968,33.083,68.974
+download-osm
+generate-tiles minzoom=16 maxzoom=17 tilesdir=D:\Severny_Puls\tiles\murmansk
+
+bounds-set 33.065,68.983,33.100,68.996
+download-osm
+generate-tiles minzoom=16 maxzoom=17 tilesdir=D:\Severny_Puls\tiles\murmansk
+
+bounds-set 33.055,68.973,33.064,68.977
+download-osm
+generate-tiles minzoom=16 maxzoom=17 tilesdir=D:\Severny_Puls\tiles\murmansk

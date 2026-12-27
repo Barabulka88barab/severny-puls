@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "city": "murmansk",
+  "items": [
+    {
+      "id": "poi-pharmacy-24h-1",
+      "category": "pharmacy",
+      "subtype": "24h",
+      "coords": [68.9693, 33.0736],
+      "isSponsored": false,
+      "title": {
+        "ru": "Аптека (круглосуточная)",
+        "en": "24-Hour Pharmacy",
+        "zh-CN": "24小时药店",
+        "hi": "24 घंटे खुली फार्मेसी"
+      },
+      "address": {
+        "ru": "ул. Шмидта, (уточните дом)",
+        "en": "Shmidta St (check building number)",
+        "zh-CN": "施密特街（请核对门牌号）",
+        "hi": "श्मिटा स्ट्रीट (मकान नंबर जांचें)"
+      },
+      "hours": {
+        "ru": "Круглосуточно",
+        "en": "Open 24 hours",
+        "zh-CN": "24小时营业",
+        "hi": "24 घंटे खुला"
+      },
+      "note": {
+        "ru": "Круглосуточная аптека в центре города",
+        "en": "24/7 pharmacy in the city center",
+        "zh-CN": "市中心全天候药店",
+        "hi": "शहर के केंद्र में 24/7 फार्मेसी"
+      }
+    },
+    {
+      "id": "poi-pharmacy-day-1",
+      "category": "pharmacy",
+      "subtype": "day",
+      "coords": [68.9708, 33.0752],
+      "isSponsored": false,
+      "title": {
+        "ru": "Аптека (дневная)",
+        "en": "Daytime Pharmacy",
+        "zh-CN": "日间药店",
+        "hi": "दिन में खुली फार्मेसी"
+      },
+      "address": {
+        "ru": "пр. Ленина, (уточните дом)",
+        "en": "Lenina Ave (check building number)",
+        "zh-CN": "列宁大道（请核对门牌号）",
+        "hi": "लेनिना एवेन्यू (मकान नंबर जांचें)"
+      },
+      "hours": {
+        "ru": "08:00 – 22:00",
+        "en": "08:00 – 22:00",
+        "zh-CN": "08:00 – 22:00",
+        "hi": "08:00 – 22:00"
+      },
+      "note": {
+        "ru": "Дневная аптека рядом с прогулочной зоной",
+        "en": "Daytime pharmacy near the walking area",
+        "zh-CN": "步行区附近的日间药店",
+        "hi": "वॉक क्षेत्र के पास दिन की फार्मेसी"
+      }
+    },
+    {
+      "id": "poi-toilet-free-1",
+      "category": "toilet",
+      "subtype": "free",
+      "coords": [68.9702, 33.0744],
+      "isSponsored": false,
+      "title": {
+        "ru": "Городской туалет (бесплатный)",
+        "en": "Public Restroom (Free)",
+        "zh-CN": "免费公共卫生间",
+        "hi": "निःशुल्क सार्वजनिक शौचालय"
+      },
+      "address": {
+        "ru": "площадь Пять Углов / сквер",
+        "en": "Five Corners Square / Park",
+        "zh-CN": "五角广场 / 街心公园",
+        "hi": "फाइव कॉर्नर्स स्क्वायर / पार्क"
+      },
+      "hours": {
+        "ru": "08:00 – 22:00",
+        "en": "08:00 – 22:00",
+        "zh-CN": "08:00 – 22:00",
+        "hi": "08:00 – 22:00"
+      },
+      "note": {
+        "ru": "Бесплатный доступ",
+        "en": "Free access",
+        "zh-CN": "免费使用",
+        "hi": "निःशुल्क प्रवेश"
+      }
+    },
+    {
+      "id": "poi-toilet-supermarket-1",
+      "category": "toilet",
+      "subtype": "supermarket",
+      "coords": [68.9698, 33.0764],
+      "isSponsored": false,
+      "title": {
+        "ru": "Туалет в супермаркете / ТЦ",
+        "en": "Supermarket / Mall Restroom",
+        "zh-CN": "超市 / 购物中心卫生间",
+        "hi": "सुपरमार्केट / मॉल शौचालय"
+      },
+      "address": {
+        "ru": "пр. Ленина / ТЦ (уточните адрес)",
+        "en": "Lenina Ave / Mall (check address)",
+        "zh-CN": "列宁大道 / 商场（请核对地址）",
+        "hi": "लेनिना एवेन्यू / मॉल (पता जांचें)"
+      },
+      "hours": {
+        "ru": "09:00 – 22:00",
+        "en": "09:00 – 22:00",
+        "zh-CN": "09:00 – 22:00",
+        "hi": "09:00 – 22:00"
+      },
+      "note": {
+        "ru": "Вход внутри торгового зала / ТЦ",
+        "en": "Located inside the store / mall",
+        "zh-CN": "位于超市或商场内部",
+        "hi": "स्टोर या मॉल के अंदर स्थित"
+      }
+    },
+    {
+      "id": "poi-toilet-gas-1",
+      "category": "toilet",
+      "subtype": "gas_station",
+      "coords": [68.9635, 33.0685],
+      "isSponsored": false,
+      "title": {
+        "ru": "Туалет на АЗС",
+        "en": "Gas Station Restroom",
+        "zh-CN": "加油站卫生间",
+        "hi": "पेट्रोल पंप शौचालय"
+      },
+      "address": {
+        "ru": "АЗС по маршруту (уточните адрес)",
+        "en": "Gas station along route (check address)",
+        "zh-CN": "路线沿途加油站（请核对地址）",
+        "hi": "मार्ग पर पेट्रोल पंप (पता जांचें)"
+      },
+      "hours": {
+        "ru": "Круглосуточно",
+        "en": "Open 24 hours",
+        "zh-CN": "24小时营业",
+        "hi": "24 घंटे खुला"
+      },
+      "note": {
+        "ru": "Точка на АЗС",
+        "en": "Location at a gas station",
+        "zh-CN": "加油站内点位",
+        "hi": "पेट्रोल पंप पर स्थान"
+      }
+    }
+  ]
+}

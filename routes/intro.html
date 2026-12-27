@@ -1,0 +1,4087 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#07182b">
+    <meta name="color-scheme" content="dark">
+
+    <meta
+        name="description"
+        content="Прогулка по Мурманску с картой, GPS-навигацией и цифровым аудиогидом."
+    >
+
+    <title>Прогулка — Северный пульс</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+
+    <style>
+        /* 1. КАРТА */
+
+        #map {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 25px 0 12px;
+            border: 1px solid rgba(255,255,255,0.28);
+
+            box-shadow:
+                0 18px 45px rgba(0,0,0,0.30),
+                0 4px 12px rgba(0,0,0,0.15),
+                inset 0 1px 1px rgba(255,255,255,0.25);
+
+            z-index: 1;
+        }
+
+        /* 2. ИНФОРМАЦИОННЫЕ БЛОКИ */
+
+        .map-note {
+            color: #e3f1ff;
+            font-size: 13px;
+            line-height: 1.4;
+            text-align: center;
+            margin-top: 3px;
+            margin-bottom: 5px;
+            padding: 3px 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+        }
+
+        /* 3. GPS И МАРШРУТ ДО ТОЧКИ */
+
+        .gps-panel {
+            position: relative;
+            text-align: center;
+            margin: 14px 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .nav-buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .nav-action-btn {
+            flex: 1 1 220px;
+            max-width: 340px;
+            min-height: 48px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.10);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.25;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.15s ease,
+                filter 0.2s ease;
+        }
+
+        .nav-action-btn:hover {
+            filter: brightness(1.08);
+            border-color: rgba(133, 212, 255, 0.55);
+        }
+
+        .nav-action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .nav-action-btn.is-tracking,
+        .nav-action-btn.is-active {
+            border-color: rgba(117, 214, 255, 0.78);
+            background: linear-gradient(
+                135deg,
+                rgba(82, 185, 255, 0.28),
+                rgba(29, 108, 214, 0.22)
+            );
+            color: #e8f6ff;
+        }
+
+        .nav-action-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .gps-panel .map-note {
+            margin-top: 6px;
+            margin-bottom: 0;
+            padding: 2px 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .start-route-status {
+            margin: 4px 0 0;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #ffe3b3;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        .external-maps-links {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .external-maps-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 32px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            background: rgba(255, 255, 255, 0.07);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6f3ff;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .external-maps-links a:hover {
+            background: rgba(117, 202, 255, 0.18);
+            border-color: rgba(133, 212, 255, 0.45);
+        }
+
+        /* ЧИСТОЕ ЛИЦО ЖИВОТНОГО БЕЗ ПОДЛОЖКИ И ОБВОДКИ + СЛЕДЫ ЛАПОК НА КАРТЕ */
+
+        .animal-user-marker {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .animal-face-cutout {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 21%;
+            transform: scale(1.48);
+            transform-origin: 50% 23%;
+            display: block;
+            pointer-events: none;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+        }
+
+        .paw-print-marker {
+            background: transparent !important;
+            border: none !important;
+            pointer-events: none;
+        }
+
+        .paw-print-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+        }
+
+        .paw-print-inner svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* 4. НУМЕРОВАННЫЕ МАРКЕРЫ */
+
+        .numbered-map-marker {
+            background: transparent;
+            border: none;
+        }
+
+        .numbered-map-marker div {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #64c5ff,
+                #1765d1
+            );
+
+            border: 2px solid rgba(255,255,255,0.95);
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            box-shadow:
+                0 4px 14px rgba(0,0,0,0.45),
+                inset 0 1px 2px rgba(255,255,255,0.45);
+        }
+
+        .numbered-map-marker.is-visited div {
+            background: linear-gradient(
+                135deg,
+                #47e0a6,
+                #138a5e
+            );
+        }
+
+        /* Карта: выше, спокойнее цвета, крупные кнопки */
+        #map { height: min(65vh, 540px) !important; box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
+        #map .leaflet-tile-pane { filter: saturate(0.72) brightness(1.02) contrast(1.08); }
+        #map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+        .map-go { display: block; margin-top: 8px; width: 100%; min-height: 36px; border: 0; border-radius: 10px; background: #1968d1; color: #fff; cursor: pointer; }
+
+        /* Ряд меток для прогулки по ледоколу */
+        .numbered-map-marker.is-row div {
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+        }
+
+        /* 5. ВСПЛЫВАЮЩИЕ ОКНА LEAFLET */
+
+        .leaflet-popup-content-wrapper {
+            background: rgba(13,38,64,0.86);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 16px;
+
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.35),
+                inset 0 1px 1px rgba(255,255,255,0.12);
+        }
+
+        .leaflet-popup-tip {
+            background: rgba(13,38,64,0.90);
+        }
+
+        .leaflet-popup-content {
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 13px 16px;
+        }
+
+        .leaflet-popup-content strong {
+            color: #9cddff;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button {
+            color: #ffffff;
+        }
+
+        /* 6. КНОПКИ УПРАВЛЕНИЯ КАРТОЙ */
+
+        .leaflet-bar a {
+            background: rgba(12,39,66,0.88) !important;
+            color: #ffffff !important;
+            border-color: rgba(255,255,255,0.20) !important;
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .leaflet-bar a:hover {
+            background: rgba(55,120,180,0.92) !important;
+        }
+
+        /* 7. ВОЗВРАТ НА ГЛАВНУЮ */
+
+        .back-home {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* 8. КАРТОЧКИ ТОЧЕК (КОМПАКТНЫЙ ВИД) */
+
+        #points-container {
+            margin-top: 20px;
+        }
+
+        #points-container .route-card {
+            margin-bottom: 14px;
+            scroll-margin-top: 24px;
+        }
+
+        #points-container .route-card .route-content {
+            padding: 20px 22px;
+        }
+
+        #points-container .route-card.is-next-target {
+            border-color: rgba(117, 202, 255, 0.65);
+            box-shadow:
+                0 14px 36px rgba(24, 118, 210, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+
+        .point-card-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .point-card-top .route-label {
+            margin-bottom: 0;
+        }
+
+        .point-top-actions {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .point-mini-action-btn {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(115, 214, 180, 0.45);
+            color: #7ef2c8;
+            font-family: inherit;
+            line-height: 1.25;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .point-mini-action-btn:hover {
+            background: rgba(115, 214, 180, 0.12);
+            border-color: rgba(115, 214, 180, 0.78);
+        }
+
+        .point-mini-action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .point-mini-action-btn.is-active-state {
+            background: rgba(115, 214, 180, 0.16);
+            border-color: rgba(150, 245, 210, 0.85);
+            color: #b7ffea;
+        }
+
+        .point-card-title {
+            margin: 0;
+        }
+
+        .point-card-title.is-expandable {
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .point-card-title.is-expandable:hover {
+            opacity: 0.86;
+        }
+
+        .route-card.is-collapsed .point-card-top,
+        .route-card.is-collapsed .point-collapsible-body {
+            display: none !important;
+        }
+
+        .route-card.is-collapsed .route-content {
+            padding: 16px 20px;
+        }
+
+        .point-short-description {
+            color: #cce7ff;
+            font-size: 14px;
+            line-height: 1.45;
+            font-weight: 500;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .point-audio-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            border-radius: 14px;
+            font-size: 13px;
+            color: #d7ecff;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        /* 8.1. АУДИОПЛЕЕР ОСТАНОВКИ */
+
+        .point-audio-player {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 18px;
+            background: linear-gradient(
+                145deg,
+                rgba(42, 128, 212, 0.20),
+                rgba(11, 34, 60, 0.65)
+            );
+            border: 1px solid rgba(117, 202, 255, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+        }
+
+        .point-audio-player.is-playing {
+            border-color: rgba(110, 245, 193, 0.55);
+            box-shadow:
+                0 6px 20px rgba(34, 152, 214, 0.22),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        .point-audio-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            color: #bfe6ff;
+        }
+
+        .point-audio-listened-badge {
+            font-size: 11px;
+            font-weight: 650;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(53, 211, 155, 0.18);
+            border: 1px solid rgba(110, 245, 193, 0.38);
+            color: #bdfee3;
+        }
+
+        .point-audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .point-audio-play-btn {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(154, 217, 255, 0.55);
+            background: linear-gradient(135deg, #5ec2ff, #1b6ed6);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+
+        .point-audio-play-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .point-audio-play-btn:active {
+            transform: scale(0.94);
+        }
+
+        .point-audio-timeline {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .point-audio-seek {
+            width: 100%;
+            accent-color: #67d4ff;
+            cursor: pointer;
+            height: 6px;
+        }
+
+        .point-audio-times {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #cbe7ff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .point-audio-error {
+            font-size: 12px;
+            color: #ffb8b8;
+        }
+
+        /* 8.2. КНОПКА РАЗВОРАЧИВАНИЯ ТЕКСТА */
+
+        .point-text-toggle {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e6f4ff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .point-text-toggle:hover {
+            background: rgba(117, 202, 255, 0.16);
+            border-color: rgba(133, 212, 255, 0.45);
+        }
+
+        .point-text-toggle[aria-expanded="true"] {
+            background: rgba(82, 185, 255, 0.18);
+            border-color: rgba(117, 214, 255, 0.55);
+            color: #ffffff;
+        }
+
+        .point-text-chevron {
+            font-size: 13px;
+            line-height: 1;
+            color: #9ce0ff;
+            transition: transform 0.22s ease;
+        }
+
+        .point-text-toggle[aria-expanded="true"] .point-text-chevron {
+            transform: rotate(180deg);
+        }
+
+        .point-collapsible-text {
+            margin-top: 2px;
+            margin-bottom: 10px;
+            padding: 13px 15px;
+            border-radius: 18px;
+            background: linear-gradient(
+                145deg,
+                rgba(42, 128, 212, 0.20),
+                rgba(11, 34, 60, 0.65)
+            );
+            border: 1px solid rgba(117, 202, 255, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+        }
+
+        .point-collapsible-text[hidden] {
+            display: none;
+        }
+
+        .point-story {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .point-story p {
+            margin-bottom: 0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .point-planned-note {
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            color: #d7ecff;
+            background: rgba(255,255,255,0.07);
+            border: 1px dashed rgba(255,255,255,0.25);
+        }
+
+        /* 9. ФОТОГАЛЕРЕИ ОСТАНОВОК */
+
+        .point-gallery {
+            position: relative;
+            width: 100%;
+            margin: 14px 0;
+            overflow: hidden;
+            border-radius: 18px;
+            background: rgba(5, 20, 36, 0.75);
+            border: 1px solid rgba(255,255,255,0.20);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .point-gallery-image {
+            display: block;
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            object-position: center;
+            cursor: zoom-in;
+            opacity: 1;
+            transition: opacity 0.45s ease;
+            -webkit-user-drag: none;
+        }
+
+        .point-gallery-image.is-changing {
+            opacity: 0;
+        }
+
+        .gallery-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 12px;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .gallery-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            pointer-events: auto;
+        }
+
+        .gallery-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border: none;
+            border-radius: 50%;
+            padding: 0;
+            background: rgba(255,255,255,0.70);
+            cursor: pointer;
+
+            box-shadow: 0 1px 5px rgba(0,0,0,0.55);
+
+            transition:
+                background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .gallery-dot.active {
+            background: #75caff;
+            transform: scale(1.45);
+            box-shadow: 0 0 8px rgba(117,202,255,0.75);
+        }
+
+        .gallery-dot:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 4px;
+        }
+
+        /* 11. УВЕДОМЛЕНИЕ «ВЫ ПРИБЫЛИ!» */
+
+        .arrival-toast {
+            position: fixed;
+            top: max(16px, env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9500;
+
+            width: calc(100% - 28px);
+            max-width: 460px;
+            padding: 16px 18px;
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(18, 66, 108, 0.94),
+                    rgba(10, 34, 60, 0.96)
+                );
+            border: 1px solid rgba(133, 212, 255, 0.55);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .arrival-toast[hidden] {
+            display: none;
+        }
+
+        .arrival-toast-title {
+            font-size: 15px;
+            font-weight: 750;
+            color: #9ce0ff;
+            margin-bottom: 2px;
+        }
+
+        .arrival-toast-subtitle {
+            font-size: 13px;
+            color: #f0f8ff;
+        }
+
+        .arrival-toast-btn {
+            min-height: 36px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            background: rgba(117, 202, 255, 0.22);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* 11.1. ЭКРАН ЗАВЕРШЕНИЯ И ПАМЯТНАЯ ОТКРЫТКА */
+
+        .completion-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9800;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding:
+                max(20px, env(safe-area-inset-top))
+                16px
+                max(20px, env(safe-area-inset-bottom));
+
+            background: rgba(3, 14, 29, 0.80);
+            backdrop-filter: blur(24px) saturate(165%);
+            -webkit-backdrop-filter: blur(24px) saturate(165%);
+            overflow-y: auto;
+        }
+
+        .completion-modal[hidden] {
+            display: none;
+        }
+
+        .completion-fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .postcard-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            padding: 28px 22px;
+            border-radius: 30px;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    150deg,
+                    rgba(255, 255, 255, 0.16) 0%,
+                    rgba(64, 156, 232, 0.12) 50%,
+                    rgba(14, 43, 76, 0.88) 100%
+                );
+            border: 1px solid rgba(155, 224, 255, 0.42);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.50),
+                inset 0 1px 1px rgba(255, 255, 255, 0.36);
+        }
+
+        .postcard-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #9ce4ff;
+            margin-bottom: 10px;
+        }
+
+        .postcard-title {
+            font-size: 28px;
+            line-height: 1.15;
+            font-weight: 750;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .postcard-subtitle {
+            font-size: 14px;
+            color: #dcefff;
+            margin-bottom: 18px;
+        }
+
+        .postcard-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .postcard-stat-chip {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #eff8ff;
+        }
+
+        .postcard-feedback {
+            min-height: 18px;
+            font-size: 12px;
+            color: #9cf5cf;
+            margin-bottom: 14px;
+        }
+
+        .postcard-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .postcard-secondary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .postcard-btn {
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .postcard-btn.is-primary {
+            background: linear-gradient(
+                135deg,
+                rgba(100, 197, 255, 0.32),
+                rgba(48, 138, 232, 0.28)
+            );
+            border-color: #9ad9ff;
+        }
+
+        /* 12. ПРОСМОТР ФОТО В ПОЛНОМ РАЗМЕРЕ */
+
+        .photo-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+            background: rgba(0,0,0,0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .photo-lightbox[hidden] {
+            display: none;
+        }
+
+        .lightbox-image {
+            display: block;
+            max-width: 100%;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: max(18px, env(safe-area-inset-top));
+            right: 18px;
+
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* 13. МОБИЛЬНАЯ АДАПТАЦИЯ */
+
+        @media (max-width: 600px) {
+            #map {
+                height: 350px;
+                border-radius: 20px;
+                margin-bottom: 8px;
+            }
+
+            .gps-panel {
+                margin: 12px 0;
+                padding: 0;
+            }
+
+            .nav-buttons-row {
+                gap: 8px;
+            }
+
+            .nav-action-btn {
+                flex: 1 1 160px;
+                min-height: 44px;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .map-note {
+                font-size: 12px;
+                line-height: 1.35;
+                margin-top: 4px;
+                margin-bottom: 4px;
+                padding: 2px 0;
+            }
+
+            .gps-panel .map-note {
+                margin-top: 4px;
+                padding: 2px 0;
+            }
+
+            #points-container .route-card .route-content {
+                padding: 16px 16px;
+            }
+
+            .point-gallery {
+                border-radius: 15px;
+                margin: 12px 0;
+            }
+
+            .point-gallery-image {
+                height: 230px;
+            }
+
+            .gallery-bottom {
+                padding: 11px 12px;
+            }
+
+            .postcard-secondary-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 14. БРАУЗЕРЫ БЕЗ BACKDROP-FILTER */
+
+        @supports not (backdrop-filter: blur(10px)) {
+            .map-note {
+                background: transparent;
+            }
+
+            .leaflet-popup-content-wrapper,
+            .postcard-card {
+                background: #102b46;
+            }
+        }
+
+        /* УМЕНЬШЕННАЯ АНИМАЦИЯ ПО НАСТРОЙКАМ УСТРОЙСТВА */
+
+        @media (prefers-reduced-motion: reduce) {
+            .point-gallery-image,
+            .gallery-dot,
+            .nav-action-btn,
+            .external-maps-links a,
+            .point-text-toggle,
+            .point-text-chevron,
+            .point-mini-action-btn {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ОБЩИЙ ВИДЕОФОН -->
+
+    <div class="background-video-container" aria-hidden="true">
+        <video
+            class="background-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+        >
+            <source
+                src="../images/backlive.mp4"
+                type="video/mp4"
+            >
+        </video>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ «ВЫ ПРИБЫЛИ!» -->
+
+    <div
+        id="arrival-toast"
+        class="arrival-toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+        <div>
+            <div class="arrival-toast-title" id="arrival-toast-title">
+                Вы прибыли!
+            </div>
+            <div class="arrival-toast-subtitle" id="arrival-toast-subtitle"></div>
+        </div>
+        <button
+            type="button"
+            id="arrival-toast-close"
+            class="arrival-toast-btn"
+        >
+            Понятно
+        </button>
+    </div>
+
+    <!-- ЭКРАН ЗАВЕРШЕНИЯ И ПАМЯТНАЯ ОТКРЫТКА -->
+
+    <div
+        id="completion-modal"
+        class="completion-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="postcard-title"
+        hidden
+    >
+        <canvas id="completion-fx-canvas" class="completion-fx-canvas" aria-hidden="true"></canvas>
+
+        <div class="postcard-card">
+            <div class="postcard-badge" id="postcard-badge">
+                ПАМЯТНАЯ ОТКРЫТКА · МУРМАНСК
+            </div>
+
+            <h2 class="postcard-title" id="postcard-title">
+                Маршрут пройден!
+            </h2>
+
+            <p class="postcard-subtitle" id="postcard-subtitle"></p>
+
+            <div class="postcard-stats">
+                <span class="postcard-stat-chip" id="postcard-stat-visited"></span>
+                <span class="postcard-stat-chip" id="postcard-stat-skipped"></span>
+                <span class="postcard-stat-chip" id="postcard-stat-remaining"></span>
+            </div>
+
+            <div class="postcard-feedback" id="postcard-feedback" aria-live="polite"></div>
+
+            <div class="postcard-actions">
+                <button
+                    type="button"
+                    id="postcard-download-btn"
+                    class="postcard-btn is-primary"
+                >
+                    ⬇ Скачать открытку
+                </button>
+
+                <div class="postcard-secondary-row">
+                    <button
+                        type="button"
+                        id="postcard-share-btn"
+                        class="postcard-btn"
+                    >
+                        📤 Поделиться итогом
+                    </button>
+
+                    <button
+                        type="button"
+                        id="postcard-close-btn"
+                        class="postcard-btn"
+                    >
+                        Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МЕНЮ ВЫБОРА ЯЗЫКА -->
+
+    <div
+        id="language-gate"
+        class="language-gate"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="language-gate-title"
+        hidden
+    >
+        <div class="language-gate-card">
+            <div class="language-gate-brand" id="language-gate-title">
+                СЕВЕРНЫЙ ПУЛЬС
+            </div>
+
+            <p class="language-gate-welcome" id="language-gate-welcome">
+                Выберите язык · Choose language · 选择语言 · भाषा चुनें
+            </p>
+
+            <div class="language-gate-grid" id="language-gate-options">
+                <button type="button" class="language-choice-btn" data-lang="ru">
+                    <span class="language-choice-native">Русский</span>
+                    <span class="language-choice-code">RU</span>
+                </button>
+
+                <button type="button" class="language-choice-btn" data-lang="en">
+                    <span class="language-choice-native">English</span>
+                    <span class="language-choice-code">EN</span>
+                </button>
+
+                <button type="button" class="language-choice-btn" data-lang="zh-CN">
+                    <span class="language-choice-native">中文</span>
+                    <span class="language-choice-code">zh-CN</span>
+                </button>
+
+                <button type="button" class="language-choice-btn" data-lang="hi">
+                    <span class="language-choice-native">हिन्दी</span>
+                    <span class="language-choice-code">HI</span>
+                </button>
+            </div>
+
+            <p class="language-gate-hint" id="language-gate-hint">
+                Choose your language to continue · 请选择语言
+            </p>
+        </div>
+    </div>
+
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА -->
+
+    <div class="home-lang-bar">
+        <button
+            type="button"
+            id="open-language-gate"
+            class="lang-switch-pill"
+            aria-label="Язык"
+        >
+            🌐 <span id="current-lang-badge">RU</span>
+        </button>
+    </div>
+
+    <!-- ГЛАВНЫЙ ЭКРАН ПРОГУЛКИ -->
+
+    <header class="hero">
+        <div class="hero-content">
+
+            <div class="logo" id="walk-logo">
+                СЕВЕРНЫЙ ПУЛЬС
+            </div>
+
+            <div class="hero-subtitle" id="walk-hero-subtitle">
+                ТВОЁ ПУТЕШЕСТВИЕ НА СЕВЕР
+            </div>
+
+            <h1 id="route-title">
+                Загрузка прогулки...
+            </h1>
+
+            <p
+                class="hero-description"
+                id="route-description"
+            ></p>
+
+            <a href="#route-points" class="start-button" id="see-points-button">
+                Смотреть точки прогулки ↓
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+
+    <main>
+        <section
+            id="route-points"
+            class="routes-section"
+        >
+
+            <h2 id="points-heading">Точки прогулки</h2>
+
+            <p class="section-description" id="points-description">
+                Исследуй Мурманск в собственном темпе.
+            </p>
+
+            <!-- КАРТА -->
+
+            <div id="map"></div>
+
+            <p class="map-note" id="map-note">
+                Нажми на отметку, чтобы узнать название места.
+                Карту можно перемещать и масштабировать.
+            </p>
+
+            <p id="route-status" class="map-note">
+                Загружаем сохранённый пешеходный маршрут...
+            </p>
+
+            <!-- GPS И МАРШРУТ ДО ТОЧКИ -->
+
+            <div class="gps-panel">
+
+                <div class="nav-buttons-row">
+                    <button
+                        id="locate-button"
+                        class="nav-action-btn"
+                        type="button"
+                    >
+                        📍 Включить GPS-навигатор
+                    </button>
+
+                    <button
+                        id="route-to-start-button"
+                        class="nav-action-btn"
+                        type="button"
+                        hidden
+                    >
+                        🧭 Маршрут до 1 точки
+                    </button>
+                </div>
+
+                <p id="gps-status" class="map-note">
+                    Нажми кнопку, чтобы включить слежение и подсказки по маршруту.
+                </p>
+
+                <p id="start-route-status" class="start-route-status" aria-live="polite"></p>
+
+                <div id="external-maps-links" class="external-maps-links" hidden>
+                    <a
+                        id="link-yandex-maps"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Яндекс Карты</a>
+                    <a
+                        id="link-apple-maps"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Apple Maps</a>
+                    <a
+                        id="link-google-maps"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Google Maps</a>
+                </div>
+
+            </div>
+
+            <!-- КАРТОЧКИ ТОЧЕК -->
+
+            <div id="points-container"></div>
+
+            <!-- ВОЗВРАТ НА ГЛАВНУЮ -->
+
+            <div class="back-home">
+                <a
+                    href="../index.html"
+                    class="start-button"
+                    id="back-home-button"
+                >
+                    ← Вернуться на главную
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ПРОСМОТР ФОТО -->
+
+    <div
+        id="photo-lightbox"
+        class="photo-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Просмотр фотографии"
+        hidden
+    >
+        <button
+            id="lightbox-close"
+            class="lightbox-close"
+            type="button"
+            aria-label="Закрыть фотографию"
+        >
+            ×
+        </button>
+
+        <img
+            id="lightbox-image"
+            class="lightbox-image"
+            src=""
+            alt=""
+        >
+    </div>
+
+    <!-- ПОДВАЛ -->
+
+    <footer>
+        <p id="walk-footer-copyright">Северный пульс © 2026</p>
+    </footer>
+
+    <!-- ЛОКАЛЬНЫЙ LEAFLET 1.9.4 -->
+
+    <script src="../vendor/leaflet/leaflet.js"></script>
+
+    <!-- ЛОГИКА ПРОГУЛКИ -->
+
+    <script type="module" src="../js/source.js"></script>
+    <script type="module">
+
+        import {
+            SUPPORTED_LANGUAGES,
+            getSavedLanguage,
+            getActiveLanguage,
+            setSavedLanguage,
+            loadLocale,
+            translate,
+            isWeChatBrowser,
+            isSupportedLanguage
+        } from "../js/i18n.js";
+        import { loadWalk } from "../js/data/walk-loader.js";
+        import {
+            WalkProgressStore,
+            calculateDistanceMeters,
+            sliceRemainingRoute
+        } from "../js/walk-progress.js";
+        import { hasWalkAccess } from "../js/access-control.js";
+        import { openPaywallModal } from "../js/paywall-modal.js";
+
+        const FALLBACK_LENIN_CENTER = [68.974779, 33.059482];
+        const FALLBACK_LENIN_ZOOM = 17;
+
+        const LOCAL_TILE_BOUNDS = [
+            [68.88, 32.90],
+            [69.05, 33.25]
+        ];
+
+        function getLocalTileConfig(lang) {
+            const isRu = lang === "ru";
+            return {
+                url: isRu
+                    ? "../tiles/murmansk/{z}/{x}/{y}.png"
+                    : "../tiles/murmansk-en/{z}/{x}/{y}.png",
+                options: {
+                    minZoom: 12,
+                    maxNativeZoom: 15,
+                    maxZoom: 18,
+                    bounds: LOCAL_TILE_BOUNDS,
+                    attribution: "© OpenStreetMap"
+                }
+            };
+        }
+
+        function resolveWalkSlug() {
+            const params = new URLSearchParams(window.location.search);
+            const rawSlug = params.get("slug");
+            if (typeof rawSlug === "string" && rawSlug.trim() !== "") {
+                return rawSlug.trim();
+            }
+            return "intro";
+        }
+
+        const activeSlug = resolveWalkSlug();
+
+        const FALLBACK_WALK_STRINGS = {
+            "home.logo": "СЕВЕРНЫЙ ПУЛЬС",
+            "home.footerCopyright": "Северный пульс © 2026",
+            "home.footerLocation": "Мурманск · Россия",
+            "home.changeLanguageLabel": "Язык",
+            "walk.pageTitleSuffix": "Северный пульс",
+            "walk.heroSubtitle": "ТВОЁ ПУТЕШЕСТВИЕ НА СЕВЕР",
+            "walk.errorTitle": "Не удалось загрузить прогулку",
+            "walk.errorDescription": "Проверьте интернет-соединение и обновите страницу. Если ошибка повторится, сообщите нам.",
+            "walk.comingSoonDescription": "Этот маршрут сейчас готовится и скоро появится в каталоге.",
+            "walk.seePointsButton": "Смотреть точки прогулки ↓",
+            "walk.pointsHeading": "Точки прогулки",
+            "walk.pointsDescription": "Исследуй Мурманск в собственном темпе.",
+            "walk.mapNote": "Нажми на отметку, чтобы узнать название места. Карту можно перемещать и масштабировать.",
+            "walk.routeLoading": "Загружаем сохранённый пешеходный маршрут...",
+            "walk.routeLoaded": "Пешеходный маршрут загружен. Расстояние: {km} км. Время в пути: {min} мин.",
+            "walk.routeError": "Не удалось загрузить сохранённый маршрут. Проверь файл геометрии маршрута.",
+            "walk.locateButton": "📍 Включить GPS-навигатор",
+            "walk.locateButtonTracking": "🛰 GPS-навигатор активен",
+            "walk.gpsIdle": "Нажми кнопку, чтобы включить слежение и подсказки по маршруту.",
+            "walk.gpsLocating": "Определяем ваше местоположение...",
+            "walk.gpsTracking": "GPS активен · точность ~{accuracy} м",
+            "walk.gpsYouAreHere": "Вы находитесь здесь",
+            "walk.gpsDenied": "Доступ к местоположению запрещён. Разреши GPS в браузере.",
+            "walk.gpsUnavailable": "Не удалось определить местоположение.",
+            "walk.gpsTimeout": "Время ожидания GPS истекло. Пробуем снова...",
+            "walk.gpsGenericError": "Ошибка определения местоположения.",
+            "walk.gpsUnsupported": "Ваш браузер не поддерживает определение местоположения.",
+            "walk.routeToStartButton": "🧭 Маршрут до {order} точки",
+            "walk.routeToStartHide": "✕ Скрыть маршрут до {order} точки",
+            "walk.routeToStartAllDone": "Все точки маршрута отмечены посещёнными",
+            "walk.routeToStartNeedGps": "Включаем GPS, чтобы построить маршрут от вашей позиции до {order} точки...",
+            "walk.routeToStartNoPoint": "Целевая точка прогулки не найдена.",
+            "walk.routeToStartBuilding": "Строим пешеходный маршрут до {order} точки...",
+            "walk.routeToStartReady": "До {order} точки («{title}»): {distance} · ~{min} мин пешком",
+            "walk.routeToStartFallback": "До {order} точки («{title}») по прямой: {distance} (маршрут по улицам недоступен)",
+            "walk.externalYandexMaps": "Яндекс Карты",
+            "walk.externalAppleMaps": "Apple Maps",
+            "walk.externalGoogleMaps": "Google Maps",
+            "walk.wechatCopyCoords": "📋 Скопировать координаты точки",
+            "walk.wechatCoordsCopied": "✓ Координаты скопированы",
+            "walk.wechatNavHint": "В WeChat внешние навигаторы могут не открываться — скопируйте координаты для карты.",
+            "walk.pointBadge": "ТОЧКА {order}",
+            "walk.galleryRegionLabel": "Фотогалерея: {title}",
+            "walk.prevPhotoLabel": "Предыдущая фотография",
+            "walk.nextPhotoLabel": "Следующая фотография",
+            "walk.showPhotoLabel": "Показать фотографию {index}",
+            "walk.lightboxDialogLabel": "Просмотр фотографии",
+            "walk.lightboxCloseLabel": "Закрыть фотографию",
+            "walk.backHomeButton": "← Вернуться на главную",
+            "walk.inDevelopmentSoon": "В разработке, скоро!",
+            "walk.audioInDevelopment": "🎧 Аудиогид: в разработке, скоро!",
+            "walk.audioGuideTitle": "🎧 Аудиогид",
+            "walk.audioPlayLabel": "Слушать аудиогид",
+            "walk.audioPauseLabel": "Пауза",
+            "walk.audioSeekLabel": "Позиция воспроизведения",
+            "walk.audioListenedBadge": "✓ Прослушано",
+            "walk.audioLoadError": "Не удалось воспроизвести аудиофайл.",
+            "walk.textExpandLabel": "Читать текст",
+            "walk.textCollapseLabel": "Свернуть текст",
+            "walk.textInDevelopment": "Текст истории для выбранного языка: в разработке, скоро!",
+            "walk.distanceMeters": "{m} м",
+            "walk.distanceKm": "{km} км",
+            "walk.btnMarkVisited": "✓ Отметить посещённой",
+            "walk.btnUnmarkVisited": "↩ Снять отметку",
+            "walk.arrivalTitle": "Вы прибыли!",
+            "walk.arrivalSubtitle": "Остановка {order}: {title}",
+            "walk.arrivalClose": "Понятно",
+            "walk.postcardBadge": "ПАМЯТНАЯ ОТКРЫТКА · МУРМАНСК",
+            "walk.postcardTitleFull": "Маршрут пройден!",
+            "walk.postcardTitlePartial": "Итоги прогулки",
+            "walk.postcardSubtitleFull": "Вы прошли все остановки ознакомительного маршрута за Полярным кругом.",
+            "walk.postcardSubtitlePartial": "Частичное прохождение — вы можете продолжить или сохранить текущую открытку.",
+            "walk.postcardStatVisited": "Посещено: {visited} из {total}",
+            "walk.postcardStatSkipped": "Пропущено: {skipped}",
+            "walk.postcardStatRemaining": "Осталось: {remaining}",
+            "walk.postcardDownload": "⬇ Скачать открытку",
+            "walk.postcardShare": "📤 Поделиться итогом",
+            "walk.postcardCopied": "Итог прогулки скопирован в буфер обмена",
+            "walk.postcardClose": "Закрыть",
+            "walk.postcardShareText": "Северный пульс · {walkTitle}: посещено {visited} из {total} остановок (пропущено: {skipped})."
+        };
+
+        const ANIMAL_PROFILES = {
+            ru: {
+                code: "ru",
+                imageSrc: "../icons/ru.png",
+                pawColor: "#074d66",
+                label: {
+                    ru: "Белый медведь",
+                    en: "Polar Bear",
+                    "zh-CN": "北极熊",
+                    hi: "ध्रुवीय भालू"
+                },
+                pawSvg: `<svg viewBox="0 0 52 54" aria-hidden="true">
+                    <path d="M9.2 15.5 L8.0 9.5 L11.2 14.8 Z" fill="#dff3ff"/>
+                    <path d="M16.2 12.2 L16.0 5.8 L18.6 11.6 Z" fill="#dff3ff"/>
+                    <path d="M25.5 11.4 L25.8 4.8 L28.0 11.4 Z" fill="#dff3ff"/>
+                    <path d="M34.2 12.6 L35.8 6.4 L36.6 13.4 Z" fill="#dff3ff"/>
+                    <path d="M41.5 16.2 L44.2 10.6 L43.4 17.4 Z" fill="#dff3ff"/>
+                    <ellipse cx="9.6" cy="20.2" rx="3.5" ry="4.4" transform="rotate(-18 9.6 20.2)" fill="#074d66"/>
+                    <ellipse cx="16.6" cy="16.6" rx="3.8" ry="4.9" transform="rotate(-9 16.6 16.6)" fill="#074d66"/>
+                    <ellipse cx="25.8" cy="15.8" rx="4.0" ry="5.1" fill="#074d66"/>
+                    <ellipse cx="34.6" cy="17.2" rx="3.8" ry="4.9" transform="rotate(9 34.6 17.2)" fill="#074d66"/>
+                    <ellipse cx="41.8" cy="21.0" rx="3.4" ry="4.3" transform="rotate(18 41.8 21.0)" fill="#074d66"/>
+                    <path d="M26 24.0 C15.8 24.0 10.6 30.2 11.6 39.2 C12.2 44.2 17.8 45.8 26 43.8 C34.2 45.8 39.8 44.2 40.4 39.2 C41.4 30.2 36.2 24.0 26 24.0 Z" fill="#074d66"/>
+                </svg>`
+            },
+            en: {
+                code: "en",
+                imageSrc: "../icons/en.png",
+                pawColor: "#48585e",
+                label: {
+                    ru: "Хаски",
+                    en: "Husky",
+                    "zh-CN": "哈士奇",
+                    hi: "हस्की"
+                },
+                pawSvg: `<svg viewBox="0 0 48 52" aria-hidden="true">
+                    <path d="M10.2 14.2 L9.0 7.6 L12.2 13.4 Z" fill="#aeb8c4"/>
+                    <path d="M18.8 11.8 L18.8 4.8 L21.2 11.2 Z" fill="#aeb8c4"/>
+                    <path d="M27.8 12.0 L29.2 5.2 L30.0 12.4 Z" fill="#aeb8c4"/>
+                    <path d="M35.8 15.0 L38.4 9.0 L37.6 16.0 Z" fill="#aeb8c4"/>
+                    <ellipse cx="10.6" cy="19.2" rx="3.9" ry="5.4" transform="rotate(-16 10.6 19.2)" fill="#48585e"/>
+                    <ellipse cx="19.0" cy="16.2" rx="4.2" ry="6.0" transform="rotate(-5 19.0 16.2)" fill="#48585e"/>
+                    <ellipse cx="28.0" cy="16.6" rx="4.2" ry="6.0" transform="rotate(6 28.0 16.6)" fill="#48585e"/>
+                    <ellipse cx="36.0" cy="20.0" rx="3.8" ry="5.3" transform="rotate(17 36.0 20.0)" fill="#48585e"/>
+                    <path d="M24 24.2 C16.0 24.2 11.2 30.0 11.8 38.0 C12.3 43.0 17.5 44.4 24 42.4 C30.5 44.4 35.7 43.0 36.2 38.0 C36.8 30.0 32.0 24.2 24 24.2 Z" fill="#48585e"/>
+                </svg>`
+            },
+            "zh-CN": {
+                code: "zh-CN",
+                imageSrc: "../icons/zh-cn.png",
+                pawColor: "#23272e",
+                label: {
+                    ru: "Панда",
+                    en: "Panda",
+                    "zh-CN": "熊猫",
+                    hi: "पांडा"
+                },
+                pawSvg: `<svg viewBox="0 0 48 52" aria-hidden="true">
+                    <ellipse cx="11.2" cy="18.5" rx="4.5" ry="4.9" transform="rotate(-12 11.2 18.5)" fill="#23272e"/>
+                    <ellipse cx="19.2" cy="15.4" rx="4.8" ry="5.3" transform="rotate(-4 19.2 15.4)" fill="#23272e"/>
+                    <ellipse cx="28.0" cy="15.6" rx="4.8" ry="5.3" transform="rotate(5 28.0 15.6)" fill="#23272e"/>
+                    <ellipse cx="35.8" cy="18.8" rx="4.4" ry="4.8" transform="rotate(14 35.8 18.8)" fill="#23272e"/>
+                    <path d="M24 23.2 C15.0 23.2 10.6 29.0 11.5 37.4 C12.1 42.4 16.9 44.0 24 42.2 C31.1 44.0 35.9 42.4 36.5 37.4 C37.4 29.0 33.0 23.2 24 23.2 Z" fill="#23272e"/>
+                </svg>`
+            },
+            hi: {
+                code: "hi",
+                imageSrc: "../icons/hi.png",
+                pawColor: "#e07a38",
+                label: {
+                    ru: "Тигр",
+                    en: "Tiger",
+                    "zh-CN": "老虎",
+                    hi: "बाघ"
+                },
+                pawSvg: `<svg viewBox="0 0 48 52" aria-hidden="true">
+                    <path d="M10.0 14.5 L8.8 8.2 L12.0 13.6 Z" fill="#f5b07a"/>
+                    <path d="M18.6 11.6 L18.6 5.0 L21.0 11.0 Z" fill="#f5b07a"/>
+                    <path d="M27.8 11.8 L29.2 5.4 L30.0 12.2 Z" fill="#f5b07a"/>
+                    <path d="M36.2 14.8 L38.6 9.0 L37.8 15.8 Z" fill="#f5b07a"/>
+                    <ellipse cx="10.4" cy="19.2" rx="4.4" ry="5.4" transform="rotate(-16 10.4 19.2)" fill="#e07a38"/>
+                    <ellipse cx="19.0" cy="15.8" rx="4.9" ry="6.0" transform="rotate(-5 19.0 15.8)" fill="#e07a38"/>
+                    <ellipse cx="28.2" cy="16.0" rx="4.9" ry="6.0" transform="rotate(6 28.2 16.0)" fill="#e07a38"/>
+                    <ellipse cx="36.6" cy="19.6" rx="4.3" ry="5.3" transform="rotate(17 36.6 19.6)" fill="#e07a38"/>
+                    <path d="M24 23.8 C14.5 23.8 9.8 29.6 10.8 38.2 C11.4 43.2 16.8 44.6 24 42.6 C31.2 44.6 36.6 43.2 37.2 38.2 C38.2 29.6 33.5 23.8 24 23.8 Z" fill="#e07a38"/>
+                </svg>`
+            }
+        };
+
+        function resolveActiveAnimalId(lang = activeLang) {
+            return ANIMAL_PROFILES[lang] ? lang : "ru";
+        }
+
+        const languageGate = document.getElementById("language-gate");
+        const openLanguageGateBtn = document.getElementById("open-language-gate");
+        const currentLangBadge = document.getElementById("current-lang-badge");
+        const routeStatus = document.getElementById("route-status");
+        const pointsContainer = document.getElementById("points-container");
+        const locateButton = document.getElementById("locate-button");
+        const gpsStatus = document.getElementById("gps-status");
+
+        const routeToStartButton = document.getElementById("route-to-start-button");
+        const startRouteStatus = document.getElementById("start-route-status");
+        const externalMapsLinks = document.getElementById("external-maps-links");
+        const linkYandexMaps = document.getElementById("link-yandex-maps");
+        const linkAppleMaps = document.getElementById("link-apple-maps");
+        const linkGoogleMaps = document.getElementById("link-google-maps");
+
+        const wechatCoordsBox = document.createElement("div");
+        wechatCoordsBox.style.marginTop = "8px";
+        wechatCoordsBox.style.fontSize = "12px";
+        wechatCoordsBox.style.color = "#dcefff";
+        wechatCoordsBox.hidden = true;
+
+        const wechatCoordsText = document.createElement("div");
+        const wechatCoordsHint = document.createElement("div");
+        wechatCoordsHint.style.marginTop = "4px";
+        wechatCoordsHint.style.color = "#ffe3b3";
+
+        const wechatCopyBtn = document.createElement("button");
+        wechatCopyBtn.type = "button";
+        wechatCopyBtn.className = "point-mini-action-btn";
+        wechatCopyBtn.style.marginTop = "6px";
+
+        wechatCoordsBox.appendChild(wechatCoordsText);
+        wechatCoordsBox.appendChild(wechatCopyBtn);
+        wechatCoordsBox.appendChild(wechatCoordsHint);
+        externalMapsLinks?.parentNode?.insertBefore(wechatCoordsBox, externalMapsLinks.nextSibling);
+
+        const arrivalToast = document.getElementById("arrival-toast");
+        const arrivalToastTitle = document.getElementById("arrival-toast-title");
+        const arrivalToastSubtitle = document.getElementById("arrival-toast-subtitle");
+        const arrivalToastClose = document.getElementById("arrival-toast-close");
+
+        const completionModal = document.getElementById("completion-modal");
+        const completionFxCanvas = document.getElementById("completion-fx-canvas");
+        const postcardBadgeEl = document.getElementById("postcard-badge");
+        const postcardTitleEl = document.getElementById("postcard-title");
+        const postcardSubtitleEl = document.getElementById("postcard-subtitle");
+        const postcardStatVisitedEl = document.getElementById("postcard-stat-visited");
+        const postcardStatSkippedEl = document.getElementById("postcard-stat-skipped");
+        const postcardStatRemainingEl = document.getElementById("postcard-stat-remaining");
+        const postcardFeedbackEl = document.getElementById("postcard-feedback");
+        const postcardDownloadBtn = document.getElementById("postcard-download-btn");
+        const postcardShareBtn = document.getElementById("postcard-share-btn");
+        const postcardCloseBtn = document.getElementById("postcard-close-btn");
+
+        const lightbox = document.getElementById("photo-lightbox");
+        const lightboxImage = document.getElementById("lightbox-image");
+        const lightboxClose = document.getElementById("lightbox-close");
+
+        function t(keyPath, params = {}) {
+            const raw = activeDict ? translate(activeDict, keyPath, params) : "";
+            const template = raw || FALLBACK_WALK_STRINGS[keyPath] || "";
+            return template.replace(/\{(\w+)\}/g, (_, token) =>
+                token in params ? String(params[token]) : `{${token}}`
+            );
+        }
+
+        async function safeLoadLocale(lang) {
+            try {
+                return await loadLocale(lang);
+            } catch (error) {
+                console.error("Ошибка загрузки словаря:", error);
+                return {};
+            }
+        }
+
+        async function findCatalogEntry(slug) {
+            try {
+                const res = await fetch(new URL("../data/catalog/walks.json", import.meta.url));
+                if (!res.ok) return null;
+                const catalog = await res.json();
+                return catalog.walks?.find((item) => item.slug === slug) || null;
+            } catch {
+                return null;
+            }
+        }
+
+        async function safeLoadWalk(slug, lang) {
+            const entry = await findCatalogEntry(slug);
+
+            if (entry && entry.accessType === "paid" && !hasWalkAccess(entry)) {
+                const lockedTitle =
+                    entry.title?.[lang] ||
+                    entry.title?.ru ||
+                    slug;
+
+                openPaywallModal({
+                    slug: entry.slug || slug,
+                    title: lockedTitle,
+                    priceRub: entry.price ?? 500,
+                    onUnlocked: () => {
+                        window.location.reload();
+                    }
+                });
+
+                return {
+                    walkId: entry.walkId || `walk-${slug}`,
+                    walkVersion: entry.walkVersion || 1,
+                    slug,
+                    status: "locked",
+                    accessType: "paid",
+                    title: lockedTitle,
+                    description:
+                        entry.shortDescription?.[lang] ||
+                        entry.shortDescription?.ru ||
+                        "",
+                    mapDefaults: {
+                        center: FALLBACK_LENIN_CENTER,
+                        zoom: FALLBACK_LENIN_ZOOM
+                    },
+                    settings: {
+                        hidePassedTrack: true
+                    },
+                    points: []
+                };
+            }
+
+            try {
+                return await loadWalk(slug, lang);
+            } catch (error) {
+                const isComingSoon = entry && (!entry.dataPath || entry.status === "coming_soon");
+                if (!isComingSoon) {
+                    console.error("Ошибка загрузки прогулки:", error);
+                }
+
+                const title =
+                    entry?.title?.[lang] ||
+                    entry?.title?.ru ||
+                    (isComingSoon ? t("walk.inDevelopmentSoon") : t("walk.errorTitle"));
+
+                const description =
+                    entry?.shortDescription?.[lang] ||
+                    entry?.shortDescription?.ru ||
+                    (isComingSoon ? t("walk.comingSoonDescription") : t("walk.errorDescription"));
+
+                return {
+                    walkId: entry?.walkId || `walk-${slug}`,
+                    walkVersion: entry?.walkVersion || 1,
+                    slug,
+                    status: entry?.status || "error",
+                    accessType: entry?.accessType || "free",
+                    title,
+                    description,
+                    mapDefaults: {
+                        center: FALLBACK_LENIN_CENTER,
+                        zoom: FALLBACK_LENIN_ZOOM
+                    },
+                    settings: {
+                        hidePassedTrack: true
+                    },
+                    points: []
+                };
+            }
+        }
+
+        let urlLang = "";
+        try {
+            urlLang = new URLSearchParams(window.location.search).get("lang") || "";
+        } catch {
+            urlLang = "";
+        }
+
+        const hadSavedLangAtStart = Boolean(getSavedLanguage());
+        const enteredFromWeChat = isWeChatBrowser();
+        let activeLang = getActiveLanguage();
+        let activeDict = await safeLoadLocale(activeLang);
+        let activeWalk = null;
+        let progressStore = null;
+        let lastUserCoords = null;
+        let watchId = null;
+        let hasCenteredOnUser = false;
+        let lastRouteMetrics = null;
+        let fullRouteLatLngs = [];
+        let activeWalkingLatLngs = [];
+        let startRouteLatLngs = [];
+        let walkingPawsLayerGroup = null;
+        let startPawsLayerGroup = null;
+        let routeToStartActive = false;
+        let preferredTargetStopId = null;
+        let lastRoutedOrigin = null;
+        let lastRoutedTargetStopId = null;
+        let lastRouteToStartSummary = null;
+        let routeToStartSeq = 0;
+        let lightboxPreviousElement = null;
+        let arrivalToastTimer = null;
+        let completionShownForCurrentRun = false;
+        let fxAnimationFrameId = null;
+        let fxStopTimeoutId = null;
+        let activeAudioElement = null;
+
+        const collapsedStopIds = new Set();
+        const expandedStopIds = new Set();
+        const galleryCleanups = [];
+        const audioCleanups = [];
+
+        function stopActiveAudio() {
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement = null;
+            }
+        }
+
+        function formatAudioTime(seconds) {
+            if (!Number.isFinite(seconds) || seconds < 0) {
+                return "0:00";
+            }
+            const totalSec = Math.floor(seconds);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${mins}:${String(secs).padStart(2, "0")}`;
+        }
+
+        function resolveAssetFromRoutePage(path) {
+            if (!path) {
+                return "";
+            }
+            if (/^(https?:|data:|blob:|\.\.\/|\/)/.test(path)) {
+                return path;
+            }
+            return "../" + path.replace(/^\.\//, "");
+        }
+
+        function formatDistance(meters) {
+            if (!Number.isFinite(meters)) {
+                return "";
+            }
+            if (meters < 1000) {
+                return t("walk.distanceMeters", { m: Math.round(meters) });
+            }
+            return t("walk.distanceKm", { km: (meters / 1000).toFixed(2) });
+        }
+
+        function getMapScaleMetrics(currentMap) {
+            const zoom = typeof currentMap?.getZoom === "function" ? currentMap.getZoom() : 15;
+            const factor = Math.max(0.68, Math.min(1.38, 1 + (zoom - 15) * 0.11));
+            const markerSize = Math.round(42 * factor);
+            const pawSize = Math.round(22 * factor);
+            const lateralOffsetPx = Math.round(6.8 * factor);
+            const stepDistancePx = Math.round(pawSize * 2.5);
+            return {
+                zoom,
+                factor,
+                markerSize,
+                pawSize,
+                lateralOffsetPx,
+                stepDistancePx
+            };
+        }
+
+        function buildAnimalMarkerIcon(animalId, currentMap) {
+            const profile = ANIMAL_PROFILES[animalId] || ANIMAL_PROFILES.ru;
+            const { markerSize } = getMapScaleMetrics(currentMap);
+            const altName = profile.label[activeLang] || profile.label.ru;
+            return L.divIcon({
+                className: "animal-user-marker",
+                html: `<img class="animal-face-cutout" src="${profile.imageSrc}" alt="${altName}">`,
+                iconSize: [markerSize, markerSize],
+                iconAnchor: [Math.round(markerSize / 2), Math.round(markerSize / 2)],
+                popupAnchor: [0, -Math.round(markerSize / 2) - 2]
+            });
+        }
+
+        function renderPawPrintsAlongLatLngs(targetGroup, latLngs, currentMap, options = {}) {
+            if (!targetGroup || !currentMap) {
+                return;
+            }
+            targetGroup.clearLayers();
+
+            if (!Array.isArray(latLngs) || latLngs.length < 2) {
+                return;
+            }
+
+            const animalId = resolveActiveAnimalId(activeLang);
+            const profile = ANIMAL_PROFILES[animalId] || ANIMAL_PROFILES.ru;
+            const { pawSize, lateralOffsetPx, stepDistancePx } = getMapScaleMetrics(currentMap);
+            const pawSvg = profile.pawSvg;
+
+            const pts = latLngs.map(([lat, lng]) => currentMap.latLngToLayerPoint([lat, lng]));
+
+            let accumulated = 0;
+            let stepIndex = 0;
+
+            for (let i = 0; i < pts.length - 1; i++) {
+                const a = pts[i];
+                const b = pts[i + 1];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const segPx = Math.hypot(dx, dy);
+
+                if (!Number.isFinite(segPx) || segPx < 0.5) {
+                    continue;
+                }
+
+                const bearingDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+                const ux = dx / segPx;
+                const uy = dy / segPx;
+                const perpX = -uy;
+                const perpY = ux;
+
+                let cursorPx = stepDistancePx - accumulated;
+                while (cursorPx <= segPx) {
+                    const side = stepIndex % 2 === 0 ? -1 : 1;
+                    const shiftedPt = L.point(
+                        a.x + ux * cursorPx + perpX * lateralOffsetPx * side,
+                        a.y + uy * cursorPx + perpY * lateralOffsetPx * side
+                    );
+                    const shiftedLatLng = currentMap.layerPointToLatLng(shiftedPt);
+
+                    const pawIcon = L.divIcon({
+                        className: "paw-print-marker",
+                        html: `<div class="paw-print-inner" style="transform: rotate(${bearingDeg.toFixed(1)}deg); opacity: ${options.opacity ?? 0.95};">${pawSvg}</div>`,
+                        iconSize: [pawSize, pawSize],
+                        iconAnchor: [Math.round(pawSize / 2), Math.round(pawSize / 2)]
+                    });
+
+                    L.marker(shiftedLatLng, {
+                        icon: pawIcon,
+                        interactive: false,
+                        zIndexOffset: options.zIndexOffset ?? 400
+                    }).addTo(targetGroup);
+
+                    stepIndex++;
+                    cursorPx += stepDistancePx;
+                }
+
+                accumulated = segPx - (cursorPx - stepDistancePx);
+            }
+        }
+
+        function refreshAllMapAnimalVisuals() {
+            if (typeof map === "undefined") {
+                return;
+            }
+            const animalId = resolveActiveAnimalId(activeLang);
+
+            if (typeof userMarker !== "undefined" && userMarker && lastUserCoords) {
+                userMarker.setIcon(buildAnimalMarkerIcon(animalId, map));
+            }
+
+            if (walkingPawsLayerGroup) {
+                renderPawPrintsAlongLatLngs(walkingPawsLayerGroup, activeWalkingLatLngs, map, {
+                    opacity: 0.95,
+                    zIndexOffset: 420
+                });
+            }
+
+            if (startPawsLayerGroup) {
+                if (routeToStartActive && startRouteLatLngs.length >= 2) {
+                    renderPawPrintsAlongLatLngs(startPawsLayerGroup, startRouteLatLngs, map, {
+                        opacity: 0.96,
+                        zIndexOffset: 460
+                    });
+                } else {
+                    startPawsLayerGroup.clearLayers();
+                }
+            }
+        }
+
+        function getSortedWalkPoints() {
+            const points = activeWalk?.points;
+            if (!Array.isArray(points) || points.length === 0) {
+                return [];
+            }
+            return [...points].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+        }
+
+        function isValidPointCoords(point) {
+            return Boolean(
+                point?.coordinates &&
+                Number.isFinite(point.coordinates.lat) &&
+                Number.isFinite(point.coordinates.lng)
+            );
+        }
+
+        function getNextUnvisitedPoint(afterStopId = null) {
+            const sorted = getSortedWalkPoints().filter(isValidPointCoords);
+            if (sorted.length === 0) {
+                return null;
+            }
+
+            if (preferredTargetStopId) {
+                const preferred = sorted.find((pt) => pt.stopId === preferredTargetStopId);
+                if (preferred) {
+                    const st = progressStore ? progressStore.getStopState(preferred.stopId) : null;
+                    if (!st || st.visitStatus !== "visited") {
+                        return preferred;
+                    }
+                    preferredTargetStopId = null;
+                }
+            }
+
+            if (afterStopId) {
+                const idx = sorted.findIndex((pt) => pt.stopId === afterStopId);
+                if (idx >= 0) {
+                    for (let i = idx + 1; i < sorted.length; i++) {
+                        const st = progressStore ? progressStore.getStopState(sorted[i].stopId) : null;
+                        if (!st || st.visitStatus !== "visited") {
+                            return sorted[i];
+                        }
+                    }
+                }
+            }
+
+            const firstUnvisited = sorted.find((pt) => {
+                const st = progressStore ? progressStore.getStopState(pt.stopId) : null;
+                return !st || st.visitStatus !== "visited";
+            });
+
+            return firstUnvisited || null;
+        }
+
+        function getNavigationTargetPoint() {
+            return getNextUnvisitedPoint();
+        }
+
+        function getFirstWalkPoint() {
+            return getNavigationTargetPoint();
+        }
+
+        function getNavigationOriginCoords(targetPoint) {
+            if (
+                lastUserCoords &&
+                Number.isFinite(lastUserCoords.lat) &&
+                Number.isFinite(lastUserCoords.lng)
+            ) {
+                return {
+                    lat: lastUserCoords.lat,
+                    lng: lastUserCoords.lng,
+                    isLiveUser: true
+                };
+            }
+
+            const sorted = getSortedWalkPoints().filter(isValidPointCoords);
+            if (sorted.length > 0 && targetPoint) {
+                const idx = sorted.findIndex((pt) => pt.stopId === targetPoint.stopId);
+                if (idx > 0) {
+                    const prev = sorted[idx - 1];
+                    return {
+                        lat: prev.coordinates.lat,
+                        lng: prev.coordinates.lng,
+                        isLiveUser: false
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        function clearRouteToStartLayer() {
+            startRouteLatLngs = [];
+            if (startPawsLayerGroup) {
+                startPawsLayerGroup.clearLayers();
+            }
+            lastRoutedOrigin = null;
+            lastRoutedTargetStopId = null;
+            lastRouteToStartSummary = null;
+        }
+
+        function syncRouteToStartButtonUi() {
+            if (!routeToStartButton) {
+                return;
+            }
+            const targetPoint = getNavigationTargetPoint();
+            routeToStartButton.classList.toggle("is-active", routeToStartActive && Boolean(targetPoint));
+
+            if (!targetPoint) {
+                routeToStartButton.disabled = true;
+                routeToStartButton.textContent = t("walk.routeToStartAllDone");
+                return;
+            }
+
+            routeToStartButton.disabled = false;
+            const orderLabel = String(targetPoint.order ?? 1);
+            routeToStartButton.textContent = routeToStartActive
+                ? t("walk.routeToStartHide", { order: orderLabel, title: targetPoint.title })
+                : t("walk.routeToStartButton", { order: orderLabel, title: targetPoint.title });
+        }
+
+        function updateExternalMapsLinks() {
+            const targetPoint = getNavigationTargetPoint();
+            if (!targetPoint) {
+                if (externalMapsLinks) {
+                    externalMapsLinks.hidden = true;
+                }
+                wechatCoordsBox.hidden = true;
+                return;
+            }
+
+            const destLat = targetPoint.coordinates.lat;
+            const destLng = targetPoint.coordinates.lng;
+            const coordsStr = `${destLat.toFixed(6)}, ${destLng.toFixed(6)}`;
+
+            if (isWeChatBrowser()) {
+                if (externalMapsLinks) {
+                    externalMapsLinks.hidden = true;
+                }
+                wechatCoordsBox.hidden = false;
+                wechatCoordsText.textContent = `${targetPoint.order}. ${targetPoint.title}: ${coordsStr}`;
+                wechatCopyBtn.textContent = t("walk.wechatCopyCoords");
+                wechatCoordsHint.textContent = t("walk.wechatNavHint");
+                wechatCopyBtn.onclick = async () => {
+                    try {
+                        await navigator.clipboard.writeText(coordsStr);
+                        wechatCopyBtn.textContent = t("walk.wechatCoordsCopied");
+                    } catch {
+                        wechatCoordsText.textContent = `${targetPoint.order}. ${targetPoint.title}: ${coordsStr}`;
+                    }
+                };
+                return;
+            }
+
+            wechatCoordsBox.hidden = true;
+            if (externalMapsLinks) {
+                externalMapsLinks.hidden = false;
+            }
+
+            const hasUser = Boolean(
+                lastUserCoords &&
+                Number.isFinite(lastUserCoords.lat) &&
+                Number.isFinite(lastUserCoords.lng)
+            );
+
+            if (linkYandexMaps) {
+                linkYandexMaps.textContent = t("walk.externalYandexMaps");
+                linkYandexMaps.href = hasUser
+                    ? `https://yandex.ru/maps/?rtext=${lastUserCoords.lat},${lastUserCoords.lng}~${destLat},${destLng}&rtt=pd`
+                    : `https://yandex.ru/maps/?pt=${destLng},${destLat}&z=16&l=map`;
+            }
+
+            if (linkAppleMaps) {
+                linkAppleMaps.textContent = t("walk.externalAppleMaps");
+                linkAppleMaps.href = hasUser
+                    ? `https://maps.apple.com/?saddr=${lastUserCoords.lat},${lastUserCoords.lng}&daddr=${destLat},${destLng}&dirflg=w`
+                    : `https://maps.apple.com/?daddr=${destLat},${destLng}&dirflg=w`;
+            }
+
+            if (linkGoogleMaps) {
+                linkGoogleMaps.textContent = t("walk.externalGoogleMaps");
+                linkGoogleMaps.href = hasUser
+                    ? `https://www.google.com/maps/dir/?api=1&origin=${lastUserCoords.lat},${lastUserCoords.lng}&destination=${destLat},${destLng}&travelmode=walking`
+                    : `https://www.google.com/maps/search/?api=1&query=${destLat},${destLng}`;
+            }
+        }
+
+        function renderRouteToStartStatusText() {
+            if (!startRouteStatus) {
+                return;
+            }
+            const targetPoint = getNavigationTargetPoint();
+            if (!targetPoint) {
+                startRouteStatus.textContent = getSortedWalkPoints().length > 0
+                    ? t("walk.routeToStartAllDone")
+                    : "";
+                return;
+            }
+            if (!routeToStartActive) {
+                startRouteStatus.textContent = "";
+                return;
+            }
+            if (!lastRouteToStartSummary) {
+                return;
+            }
+            const params = {
+                order: String(targetPoint.order ?? 1),
+                title: targetPoint.title,
+                distance: formatDistance(lastRouteToStartSummary.distanceMeters),
+                min: lastRouteToStartSummary.minutes
+            };
+            if (lastRouteToStartSummary.mode === "foot") {
+                startRouteStatus.textContent = t("walk.routeToStartReady", params);
+            } else if (lastRouteToStartSummary.mode === "fallback") {
+                startRouteStatus.textContent = t("walk.routeToStartFallback", params);
+            }
+        }
+
+        function fitMapToStartRoute(originLat, originLng, destLat, destLng) {
+            if (typeof map === "undefined" || !Array.isArray(startRouteLatLngs) || startRouteLatLngs.length < 2) {
+                return;
+            }
+            try {
+                const bounds = L.latLngBounds(startRouteLatLngs).extend([
+                    [originLat, originLng],
+                    [destLat, destLng]
+                ]);
+                map.fitBounds(bounds, { padding: [42, 42], maxZoom: 16 });
+            } catch (_) {}
+        }
+
+        async function updateRouteToStart({ force = false, fitView = false } = {}) {
+            const targetPoint = getNavigationTargetPoint();
+            if (!targetPoint) {
+                routeToStartActive = false;
+                routeToStartSeq++;
+                clearRouteToStartLayer();
+                syncRouteToStartButtonUi();
+                updateExternalMapsLinks();
+                renderRouteToStartStatusText();
+                return;
+            }
+
+            if (!routeToStartActive) {
+                syncRouteToStartButtonUi();
+                updateExternalMapsLinks();
+                renderRouteToStartStatusText();
+                return;
+            }
+
+            syncRouteToStartButtonUi();
+            updateExternalMapsLinks();
+
+            const origin = getNavigationOriginCoords(targetPoint);
+            if (!origin) {
+                if (startRouteStatus) {
+                    startRouteStatus.textContent = t("walk.routeToStartNeedGps", {
+                        order: String(targetPoint.order ?? 1),
+                        title: targetPoint.title
+                    });
+                }
+                if (typeof startLiveGps === "function") {
+                    startLiveGps();
+                }
+                return;
+            }
+
+            const originLat = origin.lat;
+            const originLng = origin.lng;
+            const destLat = targetPoint.coordinates.lat;
+            const destLng = targetPoint.coordinates.lng;
+            const targetChanged = lastRoutedTargetStopId !== targetPoint.stopId;
+
+            if (!force && !targetChanged && lastRoutedOrigin && startRouteLatLngs.length >= 2) {
+                const movedMeters = calculateDistanceMeters(
+                    lastRoutedOrigin.lat,
+                    lastRoutedOrigin.lng,
+                    originLat,
+                    originLng
+                );
+                if (movedMeters < 25) {
+                    if (fitView) {
+                        fitMapToStartRoute(originLat, originLng, destLat, destLng);
+                    }
+                    return;
+                }
+            }
+
+            const seq = ++routeToStartSeq;
+            if (startRouteStatus && (!lastRouteToStartSummary || targetChanged)) {
+                startRouteStatus.textContent = t("walk.routeToStartBuilding", {
+                    order: String(targetPoint.order ?? 1),
+                    title: targetPoint.title
+                });
+            }
+
+            const controller = new AbortController();
+            const timeoutId = window.setTimeout(() => controller.abort(), 7500);
+
+            try {
+                if (calculateDistanceMeters(originLat, originLng, destLat, destLng) > 150000) {
+                    throw new Error("Too far for pedestrian routing");
+                }
+                const url = `https://router.project-osrm.org/route/v1/foot/${originLng.toFixed(5)},${originLat.toFixed(5)};${destLng},${destLat}?overview=full&geometries=geojson`;
+                const response = await fetch(url, { signal: controller.signal });
+                window.clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    throw new Error("OSRM HTTP error");
+                }
+                const data = await response.json();
+                const route = data?.routes?.[0];
+                if (!route?.geometry?.coordinates?.length) {
+                    throw new Error("Empty OSRM geometry");
+                }
+                if (seq !== routeToStartSeq || !routeToStartActive) {
+                    return;
+                }
+
+                startRouteLatLngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+                refreshAllMapAnimalVisuals();
+
+                lastRoutedOrigin = { lat: originLat, lng: originLng };
+                lastRoutedTargetStopId = targetPoint.stopId;
+                const distanceMeters = Number(route.distance) ||
+                    calculateDistanceMeters(originLat, originLng, destLat, destLng);
+                const minutes = Math.max(
+                    1,
+                    Math.round((Number(route.duration) || distanceMeters / 80) / 60)
+                );
+
+                lastRouteToStartSummary = {
+                    mode: "foot",
+                    distanceMeters,
+                    minutes
+                };
+                renderRouteToStartStatusText();
+                if (fitView) {
+                    fitMapToStartRoute(originLat, originLng, destLat, destLng);
+                }
+            } catch (_) {
+                window.clearTimeout(timeoutId);
+                if (seq !== routeToStartSeq || !routeToStartActive) {
+                    return;
+                }
+
+                startRouteLatLngs = [
+                    [originLat, originLng],
+                    [destLat, destLng]
+                ];
+                refreshAllMapAnimalVisuals();
+
+                lastRoutedOrigin = { lat: originLat, lng: originLng };
+                lastRoutedTargetStopId = targetPoint.stopId;
+                const straightMeters = calculateDistanceMeters(originLat, originLng, destLat, destLng);
+                lastRouteToStartSummary = {
+                    mode: "fallback",
+                    distanceMeters: straightMeters
+                };
+                renderRouteToStartStatusText();
+                if (fitView) {
+                    fitMapToStartRoute(originLat, originLng, destLat, destLng);
+                }
+            }
+        }
+
+        function initRouteToStartUi() {
+            const firstPoint = getFirstWalkPoint();
+            const hasAnyPoints = getSortedWalkPoints().length > 0;
+            if (!routeToStartButton) {
+                return;
+            }
+            if (!hasAnyPoints) {
+                routeToStartButton.hidden = true;
+                if (externalMapsLinks) {
+                    externalMapsLinks.hidden = true;
+                }
+                wechatCoordsBox.hidden = true;
+                return;
+            }
+            routeToStartButton.hidden = false;
+            syncRouteToStartButtonUi();
+            updateExternalMapsLinks();
+            renderRouteToStartStatusText();
+            if (!firstPoint) {
+                clearRouteToStartLayer();
+            }
+        }
+
+        if (routeToStartButton) {
+            routeToStartButton.addEventListener("click", async () => {
+                if (!getNavigationTargetPoint()) {
+                    return;
+                }
+
+                if (routeToStartActive) {
+                    routeToStartActive = false;
+                    routeToStartSeq++;
+                    clearRouteToStartLayer();
+                    syncRouteToStartButtonUi();
+                    renderRouteToStartStatusText();
+                    return;
+                }
+
+                routeToStartActive = true;
+                syncRouteToStartButtonUi();
+                await updateRouteToStart({ force: true, fitView: true });
+            });
+        }
+
+        function stopCompletionEffects() {
+            if (fxAnimationFrameId !== null) {
+                window.cancelAnimationFrame(fxAnimationFrameId);
+                fxAnimationFrameId = null;
+            }
+            if (fxStopTimeoutId !== null) {
+                window.clearTimeout(fxStopTimeoutId);
+                fxStopTimeoutId = null;
+            }
+            if (completionFxCanvas) {
+                const ctx = completionFxCanvas.getContext("2d");
+                if (ctx) {
+                    ctx.clearRect(0, 0, completionFxCanvas.width, completionFxCanvas.height);
+                }
+            }
+        }
+
+        function startCompletionEffects() {
+            stopCompletionEffects();
+            if (!completionFxCanvas) {
+                return;
+            }
+            const reducedMotion = window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reducedMotion) {
+                return;
+            }
+
+            const ctx = completionFxCanvas.getContext("2d");
+            if (!ctx) {
+                return;
+            }
+
+            const resizeCanvas = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                completionFxCanvas.width = Math.floor(window.innerWidth * dpr);
+                completionFxCanvas.height = Math.floor(window.innerHeight * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            resizeCanvas();
+
+            const sparks = [];
+            const palette = ["#67f5c4", "#72c6ff", "#c49bff", "#ffe184"];
+
+            const spawnBurst = (cx, cy) => {
+                for (let i = 0; i < 24; i++) {
+                    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
+                    const speed = 1.4 + Math.random() * 3.4;
+                    sparks.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.5,
+                        alpha: 1,
+                        size: 2 + Math.random() * 2.2,
+                        color: palette[Math.floor(Math.random() * palette.length)]
+                    });
+                }
+            };
+
+            const startTime = performance.now();
+            let lastBurstTime = 0;
+
+            const renderFrame = (now) => {
+                const elapsed = now - startTime;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                ctx.clearRect(0, 0, w, h);
+
+                const waveShift = elapsed * 0.0014;
+                const auroraGrad = ctx.createLinearGradient(0, 0, w, h * 0.55);
+                auroraGrad.addColorStop(0, "rgba(71, 232, 184, 0.20)");
+                auroraGrad.addColorStop(0.5, "rgba(100, 197, 255, 0.22)");
+                auroraGrad.addColorStop(1, "rgba(182, 134, 255, 0.16)");
+
+                ctx.save();
+                ctx.fillStyle = auroraGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.22);
+                for (let x = 0; x <= w; x += 36) {
+                    const y = h * 0.16 + Math.sin(x * 0.008 + waveShift) * 26;
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(w, h * 0.36);
+                for (let x = w; x >= 0; x -= 36) {
+                    const y = h * 0.32 + Math.cos(x * 0.007 - waveShift) * 24;
+                    ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                if (elapsed < 3600 && now - lastBurstTime > 650) {
+                    lastBurstTime = now;
+                    spawnBurst(
+                        w * (0.2 + Math.random() * 0.6),
+                        h * (0.18 + Math.random() * 0.28)
+                    );
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += 0.045;
+                    s.alpha -= 0.018;
+
+                    if (s.alpha <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, s.alpha);
+                    ctx.fillStyle = s.color;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                if (elapsed < 4400 || sparks.length > 0) {
+                    fxAnimationFrameId = window.requestAnimationFrame(renderFrame);
+                } else {
+                    ctx.clearRect(0, 0, w, h);
+                    fxAnimationFrameId = null;
+                }
+            };
+
+            fxAnimationFrameId = window.requestAnimationFrame(renderFrame);
+            fxStopTimeoutId = window.setTimeout(() => {
+                stopCompletionEffects();
+            }, 4600);
+        }
+
+        function updatePostcardContent() {
+            if (!completionModal) {
+                return;
+            }
+            const summary = progressStore
+                ? progressStore.getSummary()
+                : { total: 0, visited: 0, skipped: 0, remaining: 0 };
+            const isFull = summary.total > 0 && summary.remaining === 0;
+
+            postcardBadgeEl.textContent = t("walk.postcardBadge");
+            postcardTitleEl.textContent = isFull
+                ? t("walk.postcardTitleFull")
+                : t("walk.postcardTitlePartial");
+            postcardSubtitleEl.textContent = isFull
+                ? t("walk.postcardSubtitleFull")
+                : t("walk.postcardSubtitlePartial");
+
+            postcardStatVisitedEl.textContent = t("walk.postcardStatVisited", {
+                visited: summary.visited,
+                total: summary.total
+            });
+            postcardStatSkippedEl.textContent = t("walk.postcardStatSkipped", {
+                skipped: summary.skipped
+            });
+            postcardStatRemainingEl.textContent = t("walk.postcardStatRemaining", {
+                remaining: summary.remaining
+            });
+
+            postcardDownloadBtn.textContent = t("walk.postcardDownload");
+            postcardShareBtn.textContent = t("walk.postcardShare");
+            postcardCloseBtn.textContent = t("walk.postcardClose");
+        }
+
+        function openCompletionModal(withEffects = true) {
+            if (!completionModal) {
+                return;
+            }
+            if (postcardFeedbackEl) {
+                postcardFeedbackEl.textContent = "";
+            }
+            updatePostcardContent();
+            completionModal.hidden = false;
+            if (withEffects) {
+                startCompletionEffects();
+            }
+        }
+
+        function closeCompletionModal() {
+            if (!completionModal || completionModal.hidden) {
+                return;
+            }
+            completionModal.hidden = true;
+            stopCompletionEffects();
+        }
+
+        if (postcardCloseBtn) {
+            postcardCloseBtn.addEventListener("click", closeCompletionModal);
+        }
+        if (completionModal) {
+            completionModal.addEventListener("click", (event) => {
+                if (event.target === completionModal) {
+                    closeCompletionModal();
+                }
+            });
+        }
+
+        function buildPostcardPngDataUrl() {
+            const summary = progressStore
+                ? progressStore.getSummary()
+                : { total: 0, visited: 0, skipped: 0, remaining: 0 };
+            const canvas = document.createElement("canvas");
+            canvas.width = 1080;
+            canvas.height = 1350;
+            const ctx = canvas.getContext("2d");
+
+            const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+            bg.addColorStop(0, "#06162a");
+            bg.addColorStop(0.55, "#0d2e52");
+            bg.addColorStop(1, "#071a30");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 1080, 1350);
+
+            const aurora = ctx.createRadialGradient(540, 260, 40, 540, 280, 520);
+            aurora.addColorStop(0, "rgba(74, 235, 188, 0.32)");
+            aurora.addColorStop(0.55, "rgba(105, 198, 255, 0.22)");
+            aurora.addColorStop(1, "rgba(105, 198, 255, 0)");
+            ctx.fillStyle = aurora;
+            ctx.fillRect(0, 0, 1080, 750);
+
+            ctx.strokeStyle = "rgba(165, 226, 255, 0.45)";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(56, 56, 968, 1238);
+
+            ctx.fillStyle = "#9de4ff";
+            ctx.font = "700 24px sans-serif";
+            ctx.fillText(t("walk.postcardBadge"), 108, 150);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "800 54px sans-serif";
+            ctx.fillText(activeWalk?.title || "Северный пульс", 108, 240);
+
+            ctx.fillStyle = "#cbe8ff";
+            ctx.font = "500 30px sans-serif";
+            ctx.fillText(
+                summary.remaining === 0
+                    ? t("walk.postcardTitleFull")
+                    : t("walk.postcardTitlePartial"),
+                108,
+                310
+            );
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "600 34px sans-serif";
+            ctx.fillText(
+                t("walk.postcardStatVisited", {
+                    visited: summary.visited,
+                    total: summary.total
+                }),
+                108,
+                440
+            );
+            ctx.fillText(
+                t("walk.postcardStatSkipped", { skipped: summary.skipped }),
+                108,
+                500
+            );
+
+            const sortedPoints = [...(activeWalk?.points || [])].sort((a, b) => a.order - b.order);
+            sortedPoints.forEach((pt, idx) => {
+                const st = progressStore ? progressStore.getStopState(pt.stopId) : { visitStatus: "not_visited" };
+                const mark =
+                    st.visitStatus === "visited"
+                        ? "✓"
+                        : st.visitStatus === "skipped"
+                        ? "–"
+                        : "•";
+                const y = 620 + idx * 72;
+                ctx.fillStyle = "#e7f4ff";
+                ctx.font = "600 28px sans-serif";
+                ctx.fillText(`${mark} ${pt.order}. ${pt.title}`, 108, y);
+            });
+
+            ctx.fillStyle = "#9ec8eb";
+            ctx.font = "500 24px sans-serif";
+            ctx.fillText(
+                `${t("home.footerLocation")} · ${new Date().toLocaleDateString()}`,
+                108,
+                1210
+            );
+
+            return canvas.toDataURL("image/png");
+        }
+
+        if (postcardDownloadBtn) {
+            postcardDownloadBtn.addEventListener("click", () => {
+                const dataUrl = buildPostcardPngDataUrl();
+                const link = document.createElement("a");
+                link.href = dataUrl;
+                link.download = `severny-puls-${activeWalk?.slug || activeSlug}-postcard.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        }
+
+        if (postcardShareBtn) {
+            postcardShareBtn.addEventListener("click", async () => {
+                const summary = progressStore
+                    ? progressStore.getSummary()
+                    : { total: 0, visited: 0, skipped: 0, remaining: 0 };
+                const shareText = t("walk.postcardShareText", {
+                    walkTitle: activeWalk?.title || "Северный пульс",
+                    visited: summary.visited,
+                    total: summary.total,
+                    skipped: summary.skipped
+                });
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: activeWalk?.title || "Северный пульс",
+                            text: shareText
+                        });
+                        return;
+                    } catch {}
+                }
+
+                try {
+                    await navigator.clipboard.writeText(shareText);
+                    if (postcardFeedbackEl) {
+                        postcardFeedbackEl.textContent = t("walk.postcardCopied");
+                    }
+                } catch {
+                    if (postcardFeedbackEl) {
+                        postcardFeedbackEl.textContent = shareText;
+                    }
+                }
+            });
+        }
+
+        function checkAutoCompletionTrigger() {
+            if (!progressStore) {
+                return;
+            }
+            const summary = progressStore.getSummary();
+            const isCompleted = summary.total > 0 && summary.remaining === 0;
+            if (!isCompleted) {
+                completionShownForCurrentRun = false;
+                return;
+            }
+            if (!completionShownForCurrentRun) {
+                completionShownForCurrentRun = true;
+                openCompletionModal(true);
+            }
+        }
+
+        function updateLanguageUi(lang) {
+            document.documentElement.lang = lang;
+
+            const meta = SUPPORTED_LANGUAGES.find((item) => item.code === lang);
+            if (currentLangBadge && meta) {
+                currentLangBadge.textContent = meta.short;
+            }
+
+            if (languageGate) {
+                languageGate.querySelectorAll(".language-choice-btn").forEach((btn) => {
+                    const selected = btn.dataset.lang === lang;
+                    btn.classList.toggle("is-active", selected);
+                    btn.setAttribute("aria-pressed", selected ? "true" : "false");
+                });
+            }
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el && text) {
+                    el.textContent = text;
+                }
+            };
+
+            setText("language-gate-title", t("languageGate.brand"));
+            // Пока язык не выбран, приглашение остаётся на всех четырёх языках
+            if (getSavedLanguage()) {
+                setText("language-gate-welcome", t("languageGate.welcome"));
+                setText("language-gate-hint", t("languageGate.hint"));
+            }
+            if (watchId === null && gpsStatus) {
+                gpsStatus.textContent = t("walk.gpsIdle");
+            }
+
+            setText("walk-logo", t("home.logo"));
+            setText("walk-hero-subtitle", t("walk.heroSubtitle"));
+            setText("see-points-button", t("walk.seePointsButton"));
+            setText("points-heading", t("walk.pointsHeading"));
+            setText("points-description", t("walk.pointsDescription"));
+            setText("map-note", t("walk.mapNote"));
+            setText("back-home-button", t("walk.backHomeButton"));
+            setText("walk-footer-copyright", t("home.footerCopyright"));
+
+            if (arrivalToastTitle) {
+                arrivalToastTitle.textContent = t("walk.arrivalTitle");
+            }
+            if (arrivalToastClose) {
+                arrivalToastClose.textContent = t("walk.arrivalClose");
+            }
+
+            if (locateButton) {
+                locateButton.textContent = watchId !== null
+                    ? t("walk.locateButtonTracking")
+                    : t("walk.locateButton");
+            }
+
+            syncRouteToStartButtonUi();
+            updateExternalMapsLinks();
+            renderRouteToStartStatusText();
+
+            if (openLanguageGateBtn) {
+                openLanguageGateBtn.setAttribute("aria-label", t("home.changeLanguageLabel"));
+            }
+
+            if (lightbox) {
+                lightbox.setAttribute("aria-label", t("walk.lightboxDialogLabel"));
+            }
+
+            if (lightboxClose) {
+                lightboxClose.setAttribute("aria-label", t("walk.lightboxCloseLabel"));
+            }
+
+            updatePostcardContent();
+        }
+
+        function showLanguageGate() {
+            if (!languageGate) {
+                return;
+            }
+            languageGate.hidden = false;
+            document.body.style.overflow = "hidden";
+        }
+
+        function hideLanguageGate() {
+            if (!languageGate) {
+                return;
+            }
+            languageGate.hidden = true;
+            document.body.style.overflow = "";
+        }
+
+        if (!hadSavedLangAtStart && !enteredFromWeChat && !isSupportedLanguage(urlLang)) {
+            showLanguageGate();
+        } else {
+            hideLanguageGate();
+        }
+
+        function showArrivalNotification(point) {
+            if (!arrivalToast) {
+                return;
+            }
+            if (arrivalToastTimer !== null) {
+                window.clearTimeout(arrivalToastTimer);
+                arrivalToastTimer = null;
+            }
+            arrivalToastTitle.textContent = t("walk.arrivalTitle");
+            arrivalToastSubtitle.textContent = t("walk.arrivalSubtitle", {
+                order: String(point.order).padStart(2, "0"),
+                title: point.title
+            });
+            arrivalToast.hidden = false;
+
+            arrivalToastTimer = window.setTimeout(() => {
+                arrivalToast.hidden = true;
+            }, 8000);
+        }
+
+        if (arrivalToastClose) {
+            arrivalToastClose.addEventListener("click", () => {
+                arrivalToast.hidden = true;
+            });
+        }
+
+        function getNextTargetStopId(sortedPoints) {
+            const unvisited = sortedPoints.filter((pt) => {
+                const st = progressStore.getStopState(pt.stopId);
+                return st.visitStatus === "not_visited";
+            });
+
+            if (unvisited.length === 0) {
+                return null;
+            }
+
+            if (lastUserCoords) {
+                let nearest = unvisited[0];
+                let bestDist = Infinity;
+                unvisited.forEach((pt) => {
+                    const d = calculateDistanceMeters(
+                        lastUserCoords.lat,
+                        lastUserCoords.lng,
+                        pt.coordinates.lat,
+                        pt.coordinates.lng
+                    );
+                    if (d < bestDist) {
+                        bestDist = d;
+                        nearest = pt;
+                    }
+                });
+                return nearest.stopId;
+            }
+
+            return unvisited[0].stopId;
+        }
+
+        function openLightbox(src, alt, sourceElement) {
+            lightboxPreviousElement = sourceElement;
+            lightboxImage.src = src;
+            lightboxImage.alt = alt;
+            lightbox.hidden = false;
+            document.body.style.overflow = "hidden";
+            lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+            if (lightbox.hidden) {
+                return;
+            }
+            lightbox.hidden = true;
+            lightboxImage.src = "";
+            document.body.style.overflow = "";
+            if (lightboxPreviousElement && document.contains(lightboxPreviousElement)) {
+                lightboxPreviousElement.focus();
+            }
+        }
+
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                if (!lightbox.hidden) {
+                    closeLightbox();
+                } else if (completionModal && !completionModal.hidden) {
+                    closeCompletionModal();
+                }
+            }
+        });
+
+        function buildGallerySlides(point, lang) {
+            if (Array.isArray(point.photoItems) && point.photoItems.length > 0) {
+                return [...point.photoItems]
+                    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+                    .map((item) => ({
+                        src: resolveAssetFromRoutePage(item.src),
+                        alt:
+                            item.caption?.[lang] ||
+                            item.caption?.ru ||
+                            point.title
+                    }))
+                    .filter((item) => Boolean(item.src));
+            }
+
+            if (Array.isArray(point.photos) && point.photos.length > 0) {
+                return point.photos
+                    .map((src) => ({
+                        src: resolveAssetFromRoutePage(src),
+                        alt: point.title
+                    }))
+                    .filter((item) => Boolean(item.src));
+            }
+
+            return [];
+        }
+
+        function createPointGallery(point, lang) {
+            const slides = buildGallerySlides(point, lang);
+            if (slides.length === 0) {
+                return null;
+            }
+
+            const gallery = document.createElement("div");
+            gallery.className = "point-gallery";
+            gallery.setAttribute("aria-label", t("walk.galleryRegionLabel", { title: point.title }));
+            gallery.setAttribute("role", "region");
+            gallery.tabIndex = 0;
+
+            const image = document.createElement("img");
+            image.className = "point-gallery-image";
+            image.src = slides[0].src;
+            image.alt = slides[0].alt;
+            image.loading = "lazy";
+            image.decoding = "async";
+            image.tabIndex = 0;
+
+            const bottom = document.createElement("div");
+            bottom.className = "gallery-bottom";
+
+            const dotsContainer = document.createElement("div");
+            dotsContainer.className = "gallery-dots";
+            bottom.appendChild(dotsContainer);
+
+            gallery.appendChild(image);
+            if (slides.length > 1) {
+                gallery.appendChild(bottom);
+            }
+
+            let currentIndex = 0;
+            let autoTimer = null;
+            let transitionTimer = null;
+            let photoRequestId = 0;
+            let isPaused = false;
+            let touchStartX = null;
+            let suppressClickUntil = 0;
+
+            const dots = slides.map((_, index) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "gallery-dot";
+                dot.setAttribute("aria-label", t("walk.showPhotoLabel", { index: index + 1 }));
+                dot.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    showPhoto(index);
+                    restartAutoplay();
+                });
+                dotsContainer.appendChild(dot);
+                return dot;
+            });
+
+            function updateDots() {
+                dots.forEach((dot, dotIndex) => {
+                    const isActive = dotIndex === currentIndex;
+                    dot.classList.toggle("active", isActive);
+                    if (isActive) {
+                        dot.setAttribute("aria-current", "true");
+                    } else {
+                        dot.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            function showPhoto(index) {
+                currentIndex = (index + slides.length) % slides.length;
+                photoRequestId++;
+                const currentRequestId = photoRequestId;
+                const nextSlide = slides[currentIndex];
+
+                if (transitionTimer !== null) {
+                    window.clearTimeout(transitionTimer);
+                    transitionTimer = null;
+                }
+
+                updateDots();
+                image.classList.add("is-changing");
+
+                transitionTimer = window.setTimeout(() => {
+                    const preloadedImage = new Image();
+                    preloadedImage.onload = () => {
+                        if (currentRequestId !== photoRequestId) {
+                            return;
+                        }
+                        image.onload = null;
+                        image.onerror = null;
+                        image.src = nextSlide.src;
+                        image.alt = nextSlide.alt;
+                        image.classList.remove("is-changing");
+                    };
+                    preloadedImage.onerror = () => {
+                        if (currentRequestId !== photoRequestId) {
+                            return;
+                        }
+                        image.classList.remove("is-changing");
+                        console.error("Не удалось загрузить фотографию:", nextSlide.src);
+                    };
+                    preloadedImage.src = nextSlide.src;
+                }, 180);
+            }
+
+            function stopAutoplay() {
+                if (autoTimer !== null) {
+                    window.clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            function startAutoplay() {
+                stopAutoplay();
+                if (isPaused || slides.length < 2 || document.hidden) {
+                    return;
+                }
+                autoTimer = window.setInterval(() => {
+                    showPhoto(currentIndex + 1);
+                }, 4000);
+            }
+
+            function restartAutoplay() {
+                startAutoplay();
+            }
+
+            gallery.addEventListener("mouseenter", () => {
+                isPaused = true;
+                stopAutoplay();
+            });
+            gallery.addEventListener("mouseleave", () => {
+                isPaused = false;
+                startAutoplay();
+            });
+            gallery.addEventListener("focusin", () => {
+                isPaused = true;
+                stopAutoplay();
+            });
+            gallery.addEventListener("focusout", (event) => {
+                if (!gallery.contains(event.relatedTarget)) {
+                    isPaused = false;
+                    startAutoplay();
+                }
+            });
+            gallery.addEventListener("keydown", (event) => {
+                if (slides.length < 2) {
+                    return;
+                }
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    showPhoto(currentIndex - 1);
+                    restartAutoplay();
+                } else if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    showPhoto(currentIndex + 1);
+                    restartAutoplay();
+                }
+            });
+            gallery.addEventListener("touchstart", (event) => {
+                if (event.touches.length === 1) {
+                    touchStartX = event.touches[0].clientX;
+                    isPaused = true;
+                    stopAutoplay();
+                }
+            }, { passive: true });
+            gallery.addEventListener("touchend", (event) => {
+                if (touchStartX === null) {
+                    return;
+                }
+                if (event.changedTouches.length) {
+                    const touchEndX = event.changedTouches[0].clientX;
+                    const difference = touchEndX - touchStartX;
+                    if (Math.abs(difference) > 40 && slides.length > 1) {
+                        suppressClickUntil = Date.now() + 350;
+                        if (difference < 0) {
+                            showPhoto(currentIndex + 1);
+                        } else {
+                            showPhoto(currentIndex - 1);
+                        }
+                    }
+                }
+                touchStartX = null;
+                isPaused = false;
+                startAutoplay();
+            }, { passive: true });
+
+            image.addEventListener("click", () => {
+                if (Date.now() < suppressClickUntil) {
+                    return;
+                }
+                isPaused = true;
+                stopAutoplay();
+                openLightbox(slides[currentIndex].src, slides[currentIndex].alt, image);
+            });
+            image.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    isPaused = true;
+                    stopAutoplay();
+                    openLightbox(slides[currentIndex].src, slides[currentIndex].alt, image);
+                }
+            });
+
+            const onVisibilityChange = () => {
+                if (document.hidden) {
+                    stopAutoplay();
+                } else {
+                    startAutoplay();
+                }
+            };
+            document.addEventListener("visibilitychange", onVisibilityChange);
+
+            galleryCleanups.push(() => {
+                stopAutoplay();
+                if (transitionTimer !== null) {
+                    window.clearTimeout(transitionTimer);
+                }
+                document.removeEventListener("visibilitychange", onVisibilityChange);
+            });
+
+            updateDots();
+            startAutoplay();
+            return gallery;
+        }
+
+        function createPointAudioPlayer(point, stopState) {
+            const audioStatus = point.audioBlock?.status || "none";
+            const audioSrc = resolveAssetFromRoutePage(point.audio);
+
+            if (audioStatus === "ready" && audioSrc) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "point-audio-player";
+
+                const header = document.createElement("div");
+                header.className = "point-audio-header";
+
+                const titleSpan = document.createElement("span");
+                titleSpan.textContent = t("walk.audioGuideTitle");
+                header.appendChild(titleSpan);
+
+                const listenedBadge = document.createElement("span");
+                listenedBadge.className = "point-audio-listened-badge";
+                listenedBadge.textContent = t("walk.audioListenedBadge");
+                listenedBadge.hidden = !stopState.audioListened;
+                header.appendChild(listenedBadge);
+
+                const controls = document.createElement("div");
+                controls.className = "point-audio-controls";
+
+                const playBtn = document.createElement("button");
+                playBtn.type = "button";
+                playBtn.className = "point-audio-play-btn";
+                playBtn.textContent = "▶";
+                playBtn.setAttribute("aria-label", t("walk.audioPlayLabel"));
+
+                const timeline = document.createElement("div");
+                timeline.className = "point-audio-timeline";
+
+                const seekInput = document.createElement("input");
+                seekInput.type = "range";
+                seekInput.className = "point-audio-seek";
+                seekInput.min = "0";
+                seekInput.max = "100";
+                seekInput.step = "0.1";
+                seekInput.value = "0";
+                seekInput.setAttribute("aria-label", t("walk.audioSeekLabel"));
+
+                const timesRow = document.createElement("div");
+                timesRow.className = "point-audio-times";
+
+                const currentTimeEl = document.createElement("span");
+                currentTimeEl.textContent = "0:00";
+
+                const durationEl = document.createElement("span");
+                durationEl.textContent = "0:00";
+
+                timesRow.appendChild(currentTimeEl);
+                timesRow.appendChild(durationEl);
+                timeline.appendChild(seekInput);
+                timeline.appendChild(timesRow);
+
+                controls.appendChild(playBtn);
+                controls.appendChild(timeline);
+
+                const errorEl = document.createElement("div");
+                errorEl.className = "point-audio-error";
+                errorEl.hidden = true;
+
+                wrapper.appendChild(header);
+                wrapper.appendChild(controls);
+                wrapper.appendChild(errorEl);
+
+                const audio = new Audio();
+                audio.preload = "metadata";
+                if (point.audioLoader) {
+                    point.audioLoader().then((url) => { audio.src = url; }).catch(() => {});
+                } else {
+                    audio.src = audioSrc;
+                }
+
+                let isSeeking = false;
+
+                function markAsListened() {
+                    if (!progressStore) {
+                        return;
+                    }
+                    const updated = progressStore.markAudioListened(point.stopId);
+                    if (updated.audioListened) {
+                        listenedBadge.hidden = false;
+                    }
+                }
+
+                playBtn.addEventListener("click", async () => {
+                    errorEl.hidden = true;
+                    if (audio.paused) {
+                        if (activeAudioElement && activeAudioElement !== audio) {
+                            activeAudioElement.pause();
+                        }
+                        activeAudioElement = audio;
+                        try {
+                            await audio.play();
+                        } catch (err) {
+                            console.error("Ошибка запуска аудиогида:", err);
+                            errorEl.textContent = t("walk.audioLoadError");
+                            errorEl.hidden = false;
+                        }
+                    } else {
+                        audio.pause();
+                    }
+                });
+
+                audio.addEventListener("play", () => {
+                    playBtn.textContent = "❚❚";
+                    playBtn.setAttribute("aria-label", t("walk.audioPauseLabel"));
+                    wrapper.classList.add("is-playing");
+                });
+
+                audio.addEventListener("pause", () => {
+                    playBtn.textContent = "▶";
+                    playBtn.setAttribute("aria-label", t("walk.audioPlayLabel"));
+                    wrapper.classList.remove("is-playing");
+                    if (activeAudioElement === audio) {
+                        activeAudioElement = null;
+                    }
+                });
+
+                audio.addEventListener("loadedmetadata", () => {
+                    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                        seekInput.max = String(audio.duration);
+                        durationEl.textContent = formatAudioTime(audio.duration);
+                    }
+                });
+
+                audio.addEventListener("timeupdate", () => {
+                    if (!isSeeking) {
+                        seekInput.value = String(audio.currentTime);
+                    }
+                    currentTimeEl.textContent = formatAudioTime(audio.currentTime);
+
+                    if (
+                        Number.isFinite(audio.duration) &&
+                        audio.duration > 0 &&
+                        audio.currentTime / audio.duration >= 0.8
+                    ) {
+                        markAsListened();
+                    }
+                });
+
+                audio.addEventListener("ended", () => {
+                    markAsListened();
+                    seekInput.value = "0";
+                    currentTimeEl.textContent = "0:00";
+                });
+
+                audio.addEventListener("error", () => {
+                    errorEl.textContent = t("walk.audioLoadError");
+                    errorEl.hidden = false;
+                });
+
+                seekInput.addEventListener("input", () => {
+                    isSeeking = true;
+                    currentTimeEl.textContent = formatAudioTime(Number(seekInput.value));
+                });
+
+                seekInput.addEventListener("change", () => {
+                    audio.currentTime = Number(seekInput.value);
+                    isSeeking = false;
+                });
+
+                audioCleanups.push(() => {
+                    audio.pause();
+                    audio.removeAttribute("src");
+                    audio.load();
+                    if (activeAudioElement === audio) {
+                        activeAudioElement = null;
+                    }
+                });
+
+                return wrapper;
+            }
+
+            if (audioStatus === "planned" || audioStatus === "ready") {
+                const audioBadge = document.createElement("div");
+                audioBadge.className = "point-audio-status";
+                audioBadge.textContent = t("walk.audioInDevelopment");
+                return audioBadge;
+            }
+
+            return null;
+        }
+
+        activeWalk = await safeLoadWalk(activeSlug, activeLang);
+        progressStore = new WalkProgressStore({
+            walkId: activeWalk.walkId,
+            walkVersion: activeWalk.walkVersion,
+            stops: activeWalk.points
+        });
+
+        updateLanguageUi(activeLang);
+        initRouteToStartUi();
+
+        document.title = `${activeWalk.title} — ${t("walk.pageTitleSuffix")}`;
+        document.getElementById("route-title").textContent = activeWalk.title;
+        document.getElementById("route-description").textContent = activeWalk.description;
+
+        function getWalkMapCenterAndZoom(walkData) {
+            const center =
+                Array.isArray(walkData?.mapDefaults?.center) &&
+                walkData.mapDefaults.center.length === 2 &&
+                Number.isFinite(walkData.mapDefaults.center[0]) &&
+                Number.isFinite(walkData.mapDefaults.center[1])
+                    ? walkData.mapDefaults.center
+                    : FALLBACK_LENIN_CENTER;
+
+            const zoom = Number.isFinite(walkData?.mapDefaults?.zoom)
+                ? walkData.mapDefaults.zoom
+                : FALLBACK_LENIN_ZOOM;
+
+            return { center, zoom };
+        }
+
+        function focusMapOnWalkDefaults(walkData) {
+            const { center, zoom } = getWalkMapCenterAndZoom(walkData);
+            map.setView(center, zoom);
+        }
+
+        const initialView = getWalkMapCenterAndZoom(activeWalk);
+        const map = L.map("map", {
+            minZoom: 12,
+            maxZoom: 18,
+            maxBounds: LOCAL_TILE_BOUNDS,
+            maxBoundsViscosity: 1.0
+        }).setView(initialView.center, initialView.zoom);
+        map.attributionControl.setPrefix(false);
+
+        let localTileLayer = null;
+
+        // Подробные тайлы 16–17 только вокруг маршрутов. Пока их нет, видна обычная карта.
+        const detailLayers = [
+            [[68.968, 33.070], [68.974, 33.083]],
+            [[68.983, 33.065], [68.996, 33.100]],
+            [[68.973, 33.055], [68.977, 33.064]]
+        ].map((bounds) => L.tileLayer("", { minZoom: 16, maxNativeZoom: 17, maxZoom: 18, bounds, zIndex: 2 }));
+
+        function applyLocalTileLayer(lang) {
+            detailLayers.forEach((layer) => layer.setUrl(getLocalTileConfig(lang).url).addTo(map));
+            const cfg = getLocalTileConfig(lang);
+            if (localTileLayer) {
+                map.removeLayer(localTileLayer);
+            }
+            localTileLayer = L.tileLayer(cfg.url, cfg.options).addTo(map);
+            if (typeof localTileLayer.bringToBack === "function") {
+                localTileLayer.bringToBack();
+            }
+        }
+
+        applyLocalTileLayer(activeLang);
+
+        walkingPawsLayerGroup = L.layerGroup().addTo(map);
+        startPawsLayerGroup = L.layerGroup().addTo(map);
+
+        map.on("zoomend", () => {
+            refreshAllMapAnimalVisuals();
+        });
+
+        const markersByStopId = new Map();
+
+        function renderMapMarkers(walkData) {
+            markersByStopId.forEach((marker) => map.removeLayer(marker));
+            markersByStopId.clear();
+
+            const sortedPoints = [...(walkData?.points || [])].sort((a, b) => a.order - b.order);
+            const { center: fallbackCenter } = getWalkMapCenterAndZoom(walkData);
+
+            // На «Ленине» все точки внутри одного корпуса: ставим метки в ряд по порядку
+            const inRow = new URLSearchParams(window.location.search).get("slug") === "icebreaker-lenin";
+            const rowStep = 32;
+
+            sortedPoints.forEach((point, index) => {
+                const lat = !inRow && Number.isFinite(point?.coordinates?.lat)
+                    ? point.coordinates.lat
+                    : fallbackCenter[0];
+                const lng = !inRow && Number.isFinite(point?.coordinates?.lng)
+                    ? point.coordinates.lng
+                    : fallbackCenter[1];
+                const size = inRow ? 30 : 36;
+                // сдвиг в пикселях, поэтому ряд не слипается при любом масштабе
+                // первые три точки «2 часов» стоят рядом: разводим в ряд
+                const nearStart = index < 3 && new URLSearchParams(window.location.search).get("slug") === "murmansk-2h";
+                const shift = inRow ? (index - (sortedPoints.length - 1) / 2) * rowStep : nearStart ? (index - 1) * 38 : 0;
+
+                const st = progressStore.getStopState(point.stopId);
+                const stateClass = st.visitStatus === "visited" ? "is-visited" : "";
+
+                const numberedIcon = L.divIcon({
+                    className: `numbered-map-marker ${inRow ? "is-row" : ""} ${stateClass}`.trim(),
+                    html: `<div>${point.order}</div>`,
+                    iconSize: [size, size],
+                    iconAnchor: [size / 2 - shift, size / 2],
+                    popupAnchor: [shift, -size / 2 - 2]
+                });
+
+                const marker = L.marker([lat, lng], {
+                    icon: numberedIcon,
+                    zIndexOffset: 1000
+                }).addTo(map);
+
+                const popup = document.createElement("div");
+                const popupTitle = document.createElement("strong");
+                popupTitle.textContent = t("walk.pointBadge", {
+                    order: String(point.order).padStart(2, "0")
+                });
+                const popupName = document.createElement("div");
+                popupName.textContent = point.title;
+
+                popup.appendChild(popupTitle);
+                popup.appendChild(popupName);
+                const go = document.createElement("button");
+                go.type = "button";
+                go.className = "map-go";
+                go.textContent = { ru: "Открыть точку ↓", en: "Open stop ↓", "zh-CN": "查看站点 ↓", hi: "स्टॉप खोलें ↓" }[localStorage.getItem("sp_lang")] || "Открыть точку ↓";
+                go.addEventListener("click", () => {
+                    map.closePopup();
+                    document.getElementById("points-container").children[index]?.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+                popup.appendChild(go);
+                marker.bindPopup(popup);
+                markersByStopId.set(point.stopId, marker);
+            });
+        }
+
+        function renderPointCards(walkData, lang) {
+            stopActiveAudio();
+
+            while (audioCleanups.length > 0) {
+                const cleanup = audioCleanups.pop();
+                if (typeof cleanup === "function") {
+                    cleanup();
+                }
+            }
+
+            while (galleryCleanups.length > 0) {
+                const cleanup = galleryCleanups.pop();
+                if (typeof cleanup === "function") {
+                    cleanup();
+                }
+            }
+
+            pointsContainer.innerHTML = "";
+            const sortedPoints = [...(walkData?.points || [])].sort((a, b) => a.order - b.order);
+
+            if (sortedPoints.length === 0 && walkData?.status === "coming_soon") {
+                const notice = document.createElement("article");
+                notice.className = "route-card";
+                const box = document.createElement("div");
+                box.className = "route-content";
+                const msg = document.createElement("div");
+                msg.className = "point-planned-note";
+                msg.textContent = `${walkData.title} — ${t("walk.inDevelopmentSoon")}`;
+                box.appendChild(msg);
+                notice.appendChild(box);
+                pointsContainer.appendChild(notice);
+                return;
+            }
+
+            const nextStopId = getNextTargetStopId(sortedPoints);
+
+            sortedPoints.forEach((point) => {
+                const st = progressStore.getStopState(point.stopId);
+                const isNext = point.stopId === nextStopId;
+                const isCollapsed = collapsedStopIds.has(point.stopId);
+                const isTextExpanded = expandedStopIds.has(point.stopId);
+
+                const article = document.createElement("article");
+                article.className = [
+                    "route-card",
+                    isNext ? "is-next-target" : "",
+                    isCollapsed ? "is-collapsed" : ""
+                ].filter(Boolean).join(" ");
+                article.id = `card-${point.stopId}`;
+
+                const content = document.createElement("div");
+                content.className = "route-content";
+
+                const cardTop = document.createElement("div");
+                cardTop.className = "point-card-top";
+
+                const label = document.createElement("div");
+                label.className = "route-label free";
+                label.textContent = t("walk.pointBadge", {
+                    order: String(point.order).padStart(2, "0")
+                });
+
+                const topActions = document.createElement("div");
+                topActions.className = "point-top-actions";
+
+                const visitBtn = document.createElement("button");
+                visitBtn.type = "button";
+                visitBtn.className = `point-mini-action-btn ${st.visitStatus === "visited" ? "is-active-state" : ""}`.trim();
+                visitBtn.textContent = st.visitStatus === "visited"
+                    ? t("walk.btnUnmarkVisited")
+                    : t("walk.btnMarkVisited");
+                visitBtn.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    const willBeVisited = st.visitStatus !== "visited";
+                    progressStore.markTextRead(point.stopId);
+                    progressStore.toggleVisited(point.stopId);
+                    if (willBeVisited) {
+                        collapsedStopIds.add(point.stopId);
+                        const followingUnvisited = getNextUnvisitedPoint(point.stopId);
+                        preferredTargetStopId = followingUnvisited ? followingUnvisited.stopId : null;
+                        routeToStartActive = Boolean(followingUnvisited);
+                    } else {
+                        collapsedStopIds.delete(point.stopId);
+                        preferredTargetStopId = null;
+                    }
+                    lastRoutedTargetStopId = null;
+                    lastRouteToStartSummary = null;
+                    syncAllProgressViews({ allowCompletionModal: true });
+                    updateRouteToStart({ force: true, fitView: Boolean(willBeVisited && getNavigationTargetPoint()) });
+                });
+
+                topActions.appendChild(visitBtn);
+
+                cardTop.appendChild(label);
+                cardTop.appendChild(topActions);
+
+                const title = document.createElement("h3");
+                title.className = `point-card-title ${isCollapsed ? "is-expandable" : ""}`.trim();
+                title.textContent = point.title;
+                if (isCollapsed) {
+                    title.addEventListener("click", () => {
+                        collapsedStopIds.delete(point.stopId);
+                        syncAllProgressViews({ allowCompletionModal: false });
+                    });
+                }
+
+                const collapsibleBody = document.createElement("div");
+                collapsibleBody.className = "point-collapsible-body";
+
+                const shortDescription = document.createElement("p");
+                shortDescription.className = "point-short-description";
+                shortDescription.textContent = point.description;
+
+                const gallery = createPointGallery(point, lang);
+
+                collapsibleBody.appendChild(shortDescription);
+
+                if (gallery) {
+                    collapsibleBody.appendChild(gallery);
+                }
+
+                const audioPlayerEl = createPointAudioPlayer(point, st);
+                if (audioPlayerEl) {
+                    collapsibleBody.appendChild(audioPlayerEl);
+                }
+
+                const hasTextContent =
+                    (point.fullTextBlock?.status === "ready" && Boolean(point.fullText)) ||
+                    point.fullTextBlock?.status === "planned";
+
+                if (hasTextContent) {
+                    const collapseId = `text-panel-${point.stopId}`;
+
+                    const toggleBtn = document.createElement("button");
+                    toggleBtn.type = "button";
+                    toggleBtn.className = "point-text-toggle";
+                    toggleBtn.setAttribute("aria-expanded", isTextExpanded ? "true" : "false");
+                    toggleBtn.setAttribute("aria-controls", collapseId);
+
+                    const toggleLabel = document.createElement("span");
+                    toggleLabel.textContent = isTextExpanded
+                        ? t("walk.textCollapseLabel")
+                        : t("walk.textExpandLabel");
+
+                    const chevron = document.createElement("span");
+                    chevron.className = "point-text-chevron";
+                    chevron.setAttribute("aria-hidden", "true");
+                    chevron.textContent = "▾";
+
+                    toggleBtn.appendChild(toggleLabel);
+                    toggleBtn.appendChild(chevron);
+
+                    const collapsibleBox = document.createElement("div");
+                    collapsibleBox.id = collapseId;
+                    collapsibleBox.className = "point-collapsible-text";
+                    collapsibleBox.hidden = !isTextExpanded;
+
+                    if (point.fullTextBlock?.status === "ready" && point.fullText) {
+                        const storyWrapper = document.createElement("div");
+                        storyWrapper.className = "point-story";
+
+                        point.fullText
+                            .split(/\n{2,}/)
+                            .map((paragraph) => paragraph.trim())
+                            .filter(Boolean)
+                            .forEach((paragraphText) => {
+                                const p = document.createElement("p");
+                                p.textContent = paragraphText;
+                                storyWrapper.appendChild(p);
+                            });
+
+                        collapsibleBox.appendChild(storyWrapper);
+                    } else if (point.fullTextBlock?.status === "planned") {
+                        const plannedBox = document.createElement("div");
+                        plannedBox.className = "point-planned-note";
+                        plannedBox.textContent = t("walk.textInDevelopment");
+                        collapsibleBox.appendChild(plannedBox);
+                    }
+
+                    toggleBtn.addEventListener("click", () => {
+                        const nextExpanded = !expandedStopIds.has(point.stopId);
+                        if (nextExpanded) {
+                            expandedStopIds.add(point.stopId);
+                            progressStore.markTextRead(point.stopId);
+                        } else {
+                            expandedStopIds.delete(point.stopId);
+                        }
+                        collapsibleBox.hidden = !nextExpanded;
+                        toggleBtn.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
+                        toggleLabel.textContent = nextExpanded
+                            ? t("walk.textCollapseLabel")
+                            : t("walk.textExpandLabel");
+                    });
+
+                    collapsibleBody.appendChild(toggleBtn);
+                    collapsibleBody.appendChild(collapsibleBox);
+                }
+
+                content.appendChild(cardTop);
+                content.appendChild(title);
+                content.appendChild(collapsibleBody);
+
+                article.appendChild(content);
+                pointsContainer.appendChild(article);
+            });
+        }
+
+        function syncAllProgressViews({ allowCompletionModal = false } = {}) {
+            renderMapMarkers(activeWalk);
+            renderPointCards(activeWalk, activeLang);
+            syncRouteToStartButtonUi();
+            updateExternalMapsLinks();
+            renderRouteToStartStatusText();
+            if (!getNavigationTargetPoint()) {
+                clearRouteToStartLayer();
+            }
+            if (allowCompletionModal) {
+                checkAutoCompletionTrigger();
+            }
+        }
+
+        syncAllProgressViews({ allowCompletionModal: false });
+        focusMapOnWalkDefaults(activeWalk);
+
+        async function loadWalkingRoute(walkData) {
+            if (!walkData?.points?.length && walkData?.status === "coming_soon") {
+                routeStatus.textContent = t("walk.inDevelopmentSoon");
+                return;
+            }
+
+            if (walkData?.status === "locked") {
+                routeStatus.textContent = "";
+                return;
+            }
+
+            // На ледоколе маршрут по карте не прокладываем
+            if (new URLSearchParams(window.location.search).get("slug") === "icebreaker-lenin") {
+                routeStatus.textContent = "";
+                return;
+            }
+
+            try {
+                if (!lastRouteMetrics) {
+                    routeStatus.textContent = t("walk.routeLoading");
+                }
+
+                const routeData = walkData?.routeGeometry;
+                if (!routeData) {
+                    throw new Error("Для прогулки не задана геометрия пешеходного маршрута.");
+                }
+
+                if (
+                    routeData.type !== "FeatureCollection" ||
+                    !Array.isArray(routeData.features) ||
+                    !routeData.features[0] ||
+                    !routeData.features[0].geometry
+                ) {
+                    throw new Error("Некорректная структура GeoJSON.");
+                }
+
+                const geometry = routeData.features[0].geometry;
+                if (
+                    geometry.type !== "LineString" ||
+                    !Array.isArray(geometry.coordinates) ||
+                    geometry.coordinates.length < 2
+                ) {
+                    throw new Error("В GeoJSON отсутствует корректная линия маршрута.");
+                }
+
+                fullRouteLatLngs = geometry.coordinates.map((coordinate) => {
+                    if (
+                        !Array.isArray(coordinate) ||
+                        coordinate.length < 2 ||
+                        !Number.isFinite(coordinate[0]) ||
+                        !Number.isFinite(coordinate[1])
+                    ) {
+                        throw new Error("Обнаружены некорректные координаты маршрута.");
+                    }
+                    return [coordinate[1], coordinate[0]];
+                });
+
+                activeWalkingLatLngs = [...fullRouteLatLngs];
+                map.fitBounds(L.latLngBounds(fullRouteLatLngs), { padding: [30, 30], maxZoom: 17, animate: false });
+                refreshAllMapAnimalVisuals();
+
+                const properties = routeData.features[0].properties || {};
+                const distanceMeters = Number(properties.distance_m);
+                const durationSeconds = Number(properties.duration_seconds);
+
+                if (
+                    !Number.isFinite(distanceMeters) ||
+                    distanceMeters <= 0 ||
+                    !Number.isFinite(durationSeconds) ||
+                    durationSeconds <= 0
+                ) {
+                    throw new Error("В GeoJSON отсутствуют корректные данные о расстоянии или времени.");
+                }
+
+                lastRouteMetrics = {
+                    km: (distanceMeters / 1000).toFixed(2),
+                    min: Math.round(durationSeconds / 60)
+                };
+
+                routeStatus.textContent = t("walk.routeLoaded", lastRouteMetrics);
+            } catch (error) {
+                console.error("Ошибка загрузки сохранённого маршрута:", error);
+                routeStatus.textContent = t("walk.routeError");
+            }
+        }
+
+        // Объявляем до загрузки маршрута: отрисовка следов уже обращается к userMarker
+        let userMarker = null;
+        let accuracyCircle = null;
+
+        await loadWalkingRoute(activeWalk);
+
+        const ARRIVAL_DEFAULT_RADIUS_M = 30;
+        const ARRIVAL_MAX_ACCURACY_M = 40;
+
+        function handlePositionUpdate(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            const accuracy = Math.round(position.coords.accuracy);
+            const userLocation = [lat, lng];
+            const animalId = resolveActiveAnimalId(activeLang);
+
+            const hadUserBefore = Boolean(lastUserCoords);
+            lastUserCoords = { lat, lng, accuracy };
+
+            if (!userMarker) {
+                userMarker = L.marker(userLocation, {
+                    icon: buildAnimalMarkerIcon(animalId, map),
+                    zIndexOffset: 1200
+                })
+                    .addTo(map)
+                    .bindPopup(t("walk.gpsYouAreHere"));
+            } else {
+                userMarker.setLatLng(userLocation);
+                userMarker.setIcon(buildAnimalMarkerIcon(animalId, map));
+            }
+
+            if (!accuracyCircle) {
+                accuracyCircle = L.circle(userLocation, {
+                    radius: position.coords.accuracy,
+                    color: "#38a9ff",
+                    fillColor: "#38a9ff",
+                    fillOpacity: 0.14,
+                    weight: 1.5
+                }).addTo(map);
+            } else {
+                accuracyCircle.setLatLng(userLocation);
+                accuracyCircle.setRadius(position.coords.accuracy);
+            }
+
+            if (!hasCenteredOnUser) {
+                focusMapOnWalkDefaults(activeWalk);
+                hasCenteredOnUser = true;
+            }
+
+            if (
+                fullRouteLatLngs.length > 1 &&
+                activeWalk.settings?.hidePassedTrack !== false
+            ) {
+                activeWalkingLatLngs = sliceRemainingRoute(fullRouteLatLngs, lat, lng);
+                refreshAllMapAnimalVisuals();
+            }
+
+            const sortedPoints = [...(activeWalk?.points || [])].sort((a, b) => a.order - b.order);
+            sortedPoints.forEach((point) => {
+                const distance = calculateDistanceMeters(
+                    lat,
+                    lng,
+                    point.coordinates.lat,
+                    point.coordinates.lng
+                );
+                const radius = Number.isFinite(point.triggerRadius)
+                    ? point.triggerRadius
+                    : ARRIVAL_DEFAULT_RADIUS_M;
+                const accuracyMeters = position.coords.accuracy;
+                const accuracyIsAcceptable =
+                    !Number.isFinite(accuracyMeters) ||
+                    accuracyMeters <= ARRIVAL_MAX_ACCURACY_M;
+                if (accuracyIsAcceptable && distance <= radius) {
+                    const isFirstTime = progressStore.markArrivalNotified(point.stopId);
+                    if (isFirstTime) {
+                        showArrivalNotification(point);
+                    }
+                }
+            });
+
+            gpsStatus.textContent = t("walk.gpsTracking", { accuracy });
+            updateExternalMapsLinks();
+            if (routeToStartActive) {
+                updateRouteToStart({ fitView: !hadUserBefore });
+            }
+        }
+
+        function startLiveGps() {
+            if (!navigator.geolocation) {
+                gpsStatus.textContent = t("walk.gpsUnsupported");
+                return;
+            }
+
+            if (watchId !== null) {
+                if (lastUserCoords) {
+                    map.setView([lastUserCoords.lat, lastUserCoords.lng], 17);
+                }
+                return;
+            }
+
+            gpsStatus.textContent = t("walk.gpsLocating");
+            locateButton.textContent = t("walk.locateButtonTracking");
+            locateButton.classList.add("is-tracking");
+
+            watchId = navigator.geolocation.watchPosition(
+                handlePositionUpdate,
+                (error) => {
+                    let key = "walk.gpsGenericError";
+                    if (error.code === 1) {
+                        key = "walk.gpsDenied";
+                        navigator.geolocation.clearWatch(watchId);
+                        watchId = null;
+                        locateButton.textContent = t("walk.locateButton");
+                        locateButton.classList.remove("is-tracking");
+                    } else if (error.code === 2) {
+                        key = "walk.gpsUnavailable";
+                    } else if (error.code === 3) {
+                        key = "walk.gpsTimeout";
+                    }
+                    gpsStatus.textContent = t(key);
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 3000
+                }
+            );
+        }
+
+        locateButton.addEventListener("click", () => {
+            if (!routeToStartActive && getNavigationTargetPoint()) {
+                routeToStartActive = true;
+                syncRouteToStartButtonUi();
+            }
+            startLiveGps();
+        });
+
+        window.addEventListener("beforeunload", () => {
+            stopActiveAudio();
+            if (watchId !== null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(watchId);
+            }
+        });
+
+        // Просим service worker сохранить аудио бесплатной прогулки для офлайна
+        function warmOfflineCache() {
+            if (!("serviceWorker" in navigator) || activeWalk?.accessType !== "free") {
+                return;
+            }
+            const audio = (activeWalk.points || [])
+                .map((point) => resolveAssetFromRoutePage(point.audio))
+                .filter(Boolean)
+                .map((src) => new URL(src, window.location.href).href);
+
+            navigator.serviceWorker.ready.then((registration) => {
+                registration.active?.postMessage({ type: "warm-offline", audio });
+            });
+        }
+
+        warmOfflineCache();
+
+        async function switchWalkLanguage(newLang) {
+            if (!newLang) {
+                return;
+            }
+            stopActiveAudio();
+            setSavedLanguage(newLang);
+            activeLang = newLang;
+            activeDict = await safeLoadLocale(activeLang);
+            activeWalk = await safeLoadWalk(activeSlug, activeLang);
+
+            applyLocalTileLayer(activeLang);
+            updateLanguageUi(activeLang);
+            initRouteToStartUi();
+            refreshAllMapAnimalVisuals();
+            document.title = `${activeWalk.title} — ${t("walk.pageTitleSuffix")}`;
+            document.getElementById("route-title").textContent = activeWalk.title;
+            document.getElementById("route-description").textContent = activeWalk.description;
+
+            syncAllProgressViews({ allowCompletionModal: false });
+            focusMapOnWalkDefaults(activeWalk);
+            warmOfflineCache();
+
+            if (lastRouteMetrics && routeStatus) {
+                routeStatus.textContent = t("walk.routeLoaded", lastRouteMetrics);
+            }
+            if (lastUserCoords && gpsStatus) {
+                gpsStatus.textContent = t("walk.gpsTracking", {
+                    accuracy: lastUserCoords.accuracy
+                });
+            }
+        }
+
+        if (languageGate) {
+            languageGate.querySelectorAll(".language-choice-btn").forEach((button) => {
+                button.addEventListener("click", async () => {
+                    const chosenLang = button.dataset.lang;
+                    await switchWalkLanguage(chosenLang);
+                    hideLanguageGate();
+                });
+            });
+        }
+
+        if (openLanguageGateBtn) {
+            openLanguageGateBtn.addEventListener("click", () => {
+                updateLanguageUi(activeLang);
+                showLanguageGate();
+            });
+        }
+
+    </script>
+
+    <!-- Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            const registerServiceWorker = () => {
+                navigator.serviceWorker.register("../sw.js").catch((error) => {
+                    console.error("Ошибка регистрации Service Worker:", error);
+                });
+            };
+            if (document.readyState === "complete") {
+                registerServiceWorker();
+            } else {
+                window.addEventListener("load", registerServiceWorker);
+            }
+        }
+    </script>
+
+<script>
+    // Прогулка «2 часа»: по умолчанию пешая, по желанию на машине
+    (() => {
+        if (new URLSearchParams(location.search).get("slug") !== "murmansk-2h") return;
+        const texts = { ru: "🚗 Пройти маршрут на машине", en: "🚗 Take this route by car", "zh-CN": "🚗 乘车游览这条路线", hi: "🚗 यह मार्ग कार से घूमें" };
+        const link = document.createElement("a");
+        link.href = "../index.html?ride=walk2h";
+        const update = () => { link.textContent = texts[localStorage.getItem("sp_lang")] || texts.ru; };
+        link.style.cssText = "display:block;margin:12px 0;padding:12px;border-radius:14px;border:1px solid #9ad9ff;color:#fff;text-align:center;text-decoration:none;";
+        update();
+        document.addEventListener("click", () => setTimeout(update, 100));
+        document.getElementById("points-container").before(link);
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гастромаршрут по Мурманску — Северный пульс</title>
+  <style>
+    :root {
+      --bg: #08111e;
+      --surface: #0f1d31;
+      --surface-2: #162944;
+      --text: #f3f7fc;
+      --muted: #9eb0c7;
+      --accent: #38bdf8;
+      --accent-gold: #f59e0b;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #122642 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 96px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(8, 17, 30, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #061322;
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .badge.unlocked {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    ul.clean-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ul.clean-list li + li {
+      margin-top: 8px;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .day-tab {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-tab.active {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #061322;
+      border-color: transparent;
+    }
+
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      padding: 12px 16px;
+      background: rgba(8, 17, 30, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+
+    .sticky-cta-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 220px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-waiter {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+      font-size: 14px;
+    }
+
+    /* Время, чек и бронь в один ряд, адрес на всю ширину под ними */
+    .meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .meta-grid > :nth-child(2) { grid-column: 1 / -1; order: 1; }
+    @media (max-width: 599px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+    .dish-desc:empty { display: none; }
+
+    .meta-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .dish-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dish-title {
+      font-weight: 700;
+    }
+
+    .dish-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dish-actions {
+      margin-top: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .waiter-phrase {
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 18px 0 22px;
+    }
+
+    .modal-hint {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" id="back-link" href="../index.html">← На главную</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="zh-CN">中文</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ЧАСТЬ 1: ВИТРИНА -->
+    <section id="teaser-section">
+      <div class="badge" id="teaser-badge"></div>
+      <h1 id="teaser-title"></h1>
+      <p class="subtitle" id="teaser-subtitle"></p>
+
+      <div class="card">
+        <h2 id="about-heading"></h2>
+        <p id="about-text" style="margin:0;"></p>
+      </div>
+
+      <div class="card">
+        <h2 id="inside-heading"></h2>
+        <ul class="clean-list" id="inside-list"></ul>
+      </div>
+    </section>
+
+    <!-- ЧАСТЬ 2: ПОЛНЫЙ ГИД ПОСЛЕ ОПЛАТЫ -->
+    <section id="full-section" class="hidden">
+      <div class="badge unlocked" id="full-badge"></div>
+      <div class="day-tabs" id="day-tabs" role="tablist"></div>
+      <div id="day-content"></div>
+
+      <div style="margin-top: 12px;">
+        <button class="btn-secondary" id="lock-again-btn" type="button"></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta" id="sticky-cta">
+    <div class="sticky-cta-inner">
+      <button class="btn-primary" id="unlock-btn" type="button"></button>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО «ПОКАЗАТЬ ОФИЦИАНТУ» -->
+  <div class="modal-backdrop" id="waiter-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-hint" id="waiter-modal-hint"></div>
+      <div class="waiter-phrase" id="waiter-phrase"></div>
+      <button class="btn-secondary" id="close-modal-btn" type="button"></button>
+    </div>
+  </div>
+
+  <script type="module" src="../js/source.js"></script>
+  <script type="module">
+    import { checkRouteAccess, lockProduct } from "../js/access.js";
+    import { fetchPaidJson, TEST_FREE } from "../js/access-control.js";
+    import { openPaywallModal } from "../js/paywall-modal.js";
+
+    const SUPPORTED_LANGS = ["ru", "en", "zh-CN", "hi"];
+    let guideData = null;
+    let currentLang = "ru";
+    let currentDayIndex = 0;
+    let isUnlocked = false;
+    let paidDays = null; // дни маршрута приходят с сервера только по коду доступа (paid/gastro-walk/data/gastro/days.json)
+
+    function productSlug() {
+      return (guideData && guideData.productSlug) || "gastro-walk";
+    }
+
+    async function loadPaidDays() {
+      try {
+        paidDays = await fetchPaidJson(productSlug(), "data/gastro/days.json");
+        isUnlocked = true;
+      } catch (err) {
+        console.warn("Платный контент недоступен:", err);
+        paidDays = null;
+        isUnlocked = false;
+      }
+    }
+
+    function applyLockState() {
+      document.getElementById("teaser-section").classList.toggle("hidden", isUnlocked);
+      document.getElementById("full-section").classList.toggle("hidden", !isUnlocked);
+      document.getElementById("sticky-cta").classList.toggle("hidden", isUnlocked);
+    }
+
+    function resolveInitialLang() {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
+      try {
+        const saved = localStorage.getItem("sp_lang");
+        if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      } catch {}
+      return "ru";
+    }
+
+    function setLang(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem("sp_lang", lang); } catch {}
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      render();
+    }
+
+    function openWaiterModal(phrase, hintText, closeText) {
+      document.getElementById("waiter-phrase").textContent = phrase;
+      document.getElementById("waiter-modal-hint").textContent = hintText;
+      document.getElementById("close-modal-btn").textContent = closeText;
+      document.getElementById("waiter-modal").classList.add("open");
+    }
+
+    function render() {
+      if (!guideData) return;
+      const d = guideData.locales[currentLang] || guideData.locales.ru;
+      const L = d.labels;
+
+      document.title = d.pageTitle;
+      document.getElementById("back-link").textContent = d.backToHome;
+
+      // Витрина
+      document.getElementById("teaser-badge").textContent = d.teaserBadge;
+      document.getElementById("teaser-title").textContent = d.teaserTitle;
+      document.getElementById("teaser-subtitle").textContent = d.teaserSubtitle;
+      document.getElementById("about-heading").textContent = d.aboutHeading;
+      document.getElementById("about-text").textContent = d.aboutText;
+      document.getElementById("inside-heading").textContent = d.insideHeading;
+
+      const insideList = document.getElementById("inside-list");
+      insideList.innerHTML = "";
+      d.insideItems.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        insideList.appendChild(li);
+      });
+
+      document.getElementById("unlock-btn").textContent = d.unlockButton;
+      document.getElementById("lock-again-btn").textContent = d.lockAgainButton;
+      document.getElementById("full-badge").textContent = d.fullBadge;
+
+      // Вкладки дней
+      const tabsEl = document.getElementById("day-tabs");
+      tabsEl.innerHTML = "";
+      const days = isUnlocked && paidDays ? (paidDays[currentLang] || paidDays.ru || []) : [];
+      if (currentDayIndex >= days.length) currentDayIndex = 0;
+
+      days.forEach((dayObj, idx) => {
+        const tabBtn = document.createElement("button");
+        tabBtn.type = "button";
+        tabBtn.className = "day-tab" + (idx === currentDayIndex ? " active" : "");
+        tabBtn.textContent = dayObj.tabTitle;
+        tabBtn.addEventListener("click", () => {
+          currentDayIndex = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        tabsEl.appendChild(tabBtn);
+      });
+
+      // Контент выбранного дня
+      const dayData = days[currentDayIndex];
+      const dayContainer = document.getElementById("day-content");
+      dayContainer.innerHTML = "";
+      if (!dayData) {
+        applyLockState();
+        return;
+      }
+
+      const h1 = document.createElement("h1");
+      h1.textContent = dayData.heading;
+      dayContainer.appendChild(h1);
+
+      const flowCard = document.createElement("div");
+      flowCard.className = "card";
+      flowCard.innerHTML = `<h2></h2><p style="margin:0;"></p>`;
+      flowCard.children[0].textContent = L.howDesigned;
+      flowCard.children[1].textContent = dayData.howDesigned;
+      dayContainer.appendChild(flowCard);
+
+      const beforeCard = document.createElement("div");
+      beforeCard.className = "card";
+      const beforeH2 = document.createElement("h2");
+      beforeH2.textContent = L.beforeGo;
+      const beforeUl = document.createElement("ul");
+      beforeUl.className = "clean-list";
+      dayData.beforeGo.forEach((txt) => {
+        const li = document.createElement("li");
+        li.textContent = txt;
+        beforeUl.appendChild(li);
+      });
+      beforeCard.appendChild(beforeH2);
+      beforeCard.appendChild(beforeUl);
+      dayContainer.appendChild(beforeCard);
+
+      dayData.stops.forEach((stop) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const h2 = document.createElement("h2");
+        h2.textContent = stop.title;
+        card.appendChild(h2);
+
+        const grid = document.createElement("div");
+        grid.className = "meta-grid";
+        [
+          [L.time, stop.time],
+          [L.address, stop.address],
+          [L.avgBill, stop.avgBill],
+          [L.booking, stop.booking]
+        ].forEach(([k, v]) => {
+          const box = document.createElement("div");
+          box.className = "meta-box";
+          box.innerHTML = `<span class="meta-label"></span><span></span>`;
+          box.children[0].textContent = k;
+          box.children[1].textContent = v;
+          grid.appendChild(box);
+        });
+        card.appendChild(grid);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn-secondary";
+        copyBtn.textContent = L.copyAddress;
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(stop.addressRu || stop.address);
+            copyBtn.textContent = L.copied;
+            setTimeout(() => { copyBtn.textContent = L.copyAddress; }, 1600);
+          } catch {}
+        });
+        card.appendChild(copyBtn);
+
+        const atmH3 = document.createElement("h3");
+        atmH3.style.margin = "16px 0 6px";
+        atmH3.style.fontSize = "16px";
+        atmH3.textContent = L.atmosphere;
+        card.appendChild(atmH3);
+
+        const atmP = document.createElement("p");
+        atmP.style.margin = "0 0 12px";
+        atmP.textContent = stop.atmosphere;
+        card.appendChild(atmP);
+
+        const hitsH3 = document.createElement("h3");
+        hitsH3.style.margin = "12px 0 6px";
+        hitsH3.style.fontSize = "16px";
+        hitsH3.textContent = L.menuHits;
+        card.appendChild(hitsH3);
+
+        stop.dishes.forEach((dish) => {
+          const dCard = document.createElement("div");
+          dCard.className = "dish-item";
+
+          const dTitle = document.createElement("div");
+          dTitle.className = "dish-title";
+          dTitle.textContent = dish.name;
+
+          const dDesc = document.createElement("div");
+          dDesc.className = "dish-desc";
+          dDesc.textContent = dish.desc;
+
+          const actions = document.createElement("div");
+          actions.className = "dish-actions";
+
+          const wBtn = document.createElement("button");
+          wBtn.type = "button";
+          wBtn.className = "btn-waiter";
+          wBtn.textContent = L.showWaiter;
+          wBtn.addEventListener("click", () => {
+            openWaiterModal(dish.waiterText, L.waiterModalHint, L.close);
+          });
+
+          actions.appendChild(wBtn);
+          dCard.appendChild(dTitle);
+          dCard.appendChild(dDesc);
+          dCard.appendChild(actions);
+          card.appendChild(dCard);
+        });
+
+        dayContainer.appendChild(card);
+      });
+
+      applyLockState();
+    }
+
+    async function init() {
+      const res = await fetch("../data/gastro/guide.json", { cache: "no-store" });
+      guideData = await res.json();
+      if (TEST_FREE) {
+        guideData = JSON.parse(JSON.stringify(guideData).replaceAll("500 ₽", "0 ₽"));
+        guideData.priceRub = 0;
+      }
+
+      const access = await checkRouteAccess(productSlug());
+      if (access.unlocked) {
+        await loadPaidDays();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setLang(btn.dataset.lang));
+      });
+
+      // Окно ввода кода доступа: код проверяет сервер, без него платные дни не загружаются.
+      document.getElementById("unlock-btn").addEventListener("click", () => {
+        const d = guideData.locales[currentLang] || guideData.locales.ru;
+        openPaywallModal({
+          slug: productSlug(),
+          title: d.teaserTitle,
+          priceRub: guideData.priceRub,
+          onUnlocked: async () => {
+            await loadPaidDays();
+            render();
+          }
+        });
+      });
+
+      document.getElementById("lock-again-btn").addEventListener("click", () => {
+        lockProduct(productSlug());
+        paidDays = null;
+        isUnlocked = false;
+        render();
+      });
+
+      document.getElementById("close-modal-btn").addEventListener("click", () => {
+        document.getElementById("waiter-modal").classList.remove("open");
+      });
+
+      document.getElementById("waiter-modal").addEventListener("click", (e) => {
+        if (e.target.id === "waiter-modal") {
+          e.currentTarget.classList.remove("open");
+        }
+      });
+
+      setLang(resolveInitialLang());
+    }
+
+    init();
+  </script>
+</body>
+</html>
